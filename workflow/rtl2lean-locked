@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+workflow=$(dirname -- "$(readlink -f -- "$0")")
+native_root="$HOME/rtl2lean-20261217-4b138ea"
+native="$native_root/opencode-bin/rtl2lean"
+case "${1:-}" in
+    native)
+        shift
+        exec "$native" "$@"
+        ;;
+    example|doctor|verify|report)
+        exec "$HOME/UCEnterprise-main/rtl2lean-ai/rtl2lean-workflow" "$@"
+        ;;
+esac
+exec "$native_root/start.sh" "$native_root/.venv/bin/python" "$workflow/locked_verify.py" "$native" "$@"
