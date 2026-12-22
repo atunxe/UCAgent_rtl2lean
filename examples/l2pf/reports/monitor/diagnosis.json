@@ -1,0 +1,31 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/config_evidence.json",
+  "model_ir_sha256": "e75f26500d8d5fb4451bc8bc764571ce5ea0d61c7435ee605180a4588f4415a5",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p4_goal_flush_pointer",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:190:5",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p4_goal_flush_pointer_safe",
+      "cycle": 11
+    },
+    {
+      "id": "p5_goal_flush_storage",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:192:5",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p5_goal_flush_storage_safe",
+      "cycle": 11
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "top": "Pipeline",
+  "model_module": "Pipeline",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/L2TLBWrapper/DelayN_8.sv",
+    "checks/pipeline.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/pipeline.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/DelayN_8.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/DelayN_8.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/pipeline.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/pipeline.sv": "82db6ffc541d949612c2dfdcefa951689f118d1079d80afc708c9ec99b280533",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/DelayN_8.sv": "58f26f16ec61dcd4697f279f16651a4d65003d8284c594cd30b37c7841f990c9"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

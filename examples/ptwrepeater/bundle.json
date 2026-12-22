@@ -1,0 +1,116 @@
+{
+  "top": "PTWRepeaterNB",
+  "spec_lock_version": "1.4.0",
+  "spec_lock_sha256": "5645b7b5ce08db56a1256bc6a6cfe9483c310ea37e305460330ecb764b8f5fec",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 2,
+    "bounded_proven": 0,
+    "counterexample": 3,
+    "covered": 29,
+    "proven": 7,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "conflict": 2,
+    "counterexample": 3,
+    "partial": 5
+  },
+  "modeling_run": "existing locked project",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.4.0",
+  "original_spec_lock_sha256": "5645b7b5ce08db56a1256bc6a6cfe9483c310ea37e305460330ecb764b8f5fec",
+  "format": "MMU source review v1",
+  "component": "ptwrepeater",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "core",
+  "groups": {
+    "core": {
+      "scope": "full",
+      "top": "PTWRepeaterNB",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 7,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/core.f",
+      "model_module": "PTWRepeaterNB",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/core/result_proof.json",
+      "original_result_sha256": "466b6d63d5de9f78182e9802e59bb8118a921da1cde5e1ca7b08c8af4e6dde12",
+      "goal_origin": "locked"
+    },
+    "api": {
+      "scope": "slice",
+      "top": "Protocol",
+      "model": "model/api",
+      "evidence": "evidence/api",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 2,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 2,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/api.f",
+      "model_module": "Protocol",
+      "goals": "evidence/api/LeanGoals.lean",
+      "result": "certificates/api/result_proof.json",
+      "original_result_sha256": "6200b9e104e564bea03073d5a2a8109c16efa6bc080c2339120e4574b18f6ff9",
+      "certificate": "certificates/api/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "race": {
+      "scope": "slice",
+      "top": "Race",
+      "model": "model/race",
+      "evidence": "evidence/race",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 3,
+        "covered": 27,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/race.f",
+      "model_module": "Race",
+      "goals": "evidence/race/LeanGoals.lean",
+      "result": "certificates/race/result_proof.json",
+      "original_result_sha256": "a03dbeba956e64e8a56651e3ae6ab329c677605d36e6c1607d601f380307e83b",
+      "certificate": "certificates/race/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "existing_locked_project",
+  "original_model_provider": null
+}

@@ -1,0 +1,17 @@
+--- a/dtlb_prefetch/access/checks/top_access.sv
++++ b/dtlb_prefetch/access/checks/top_access.sv
+@@ -45,12 +45,12 @@
+ wire leaf=io_in_perm_v && (io_in_perm_r || io_in_perm_w || io_in_perm_x);
+ wire [2:0] fault=!en ? 0 : ((stage!=2 && io_in_perm_af) || (stage>=2 && io_in_gPerm_af)) ? 4 :
+   (stage!=2 && (io_in_perm_pf || (leaf && !s1_ok))) ? 2 : (stage>=2 && (io_in_gPerm_pf || !s2_ok)) ? 1 : 0;
+-wire [1:0] expected=!en ? 0 : stage<2 ? io_in_pbmt : stage==2 || io_in_gPbmt!=0 ? io_in_gPbmt : io_in_pbmt;
++wire [1:0] expected=!en ? 0 : stage<2 ? io_in_pbmt : stage==2 || io_in_pbmt==0 ? io_in_gPbmt : io_in_pbmt;
+ 
+ always @(posedge clock) begin
+   // description('[FG-CORE/FC-PERM/CK-ACCESS-FAULT] Load fault priority AF then leaf PF then guest PF with read and accessed permission.')
+   goal_fault: assert ({io_out_excp_af_ld,io_out_excp_pf_ld,io_out_excp_gpf_ld}==fault);
+-  // description('[FG-CORE/FC-TYPE/CK-PBMT] Nonzero S2 memory type takes priority for two-stage translation.')
++  // description('[FG-CORE/FC-TYPE/CK-PBMT] Nonzero VS-stage memory type takes priority for two-stage translation.')
+   goal_pbmt: assert (io_out_pbmt==expected);
+ end
+ endmodule

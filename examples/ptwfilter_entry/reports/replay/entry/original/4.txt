@@ -1,0 +1,22 @@
+CASE p5_goal_no_stale_completion
+t=0 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=1 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=2 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=3 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=4 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=5 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=6 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=7 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=8 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=9 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+t=10 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=1 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+t=11 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=1 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=1 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+t=12 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=1 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=2 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+t=13 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=1 io_ptw_req_0_valid=1 io_ptw_req_0_bits_vpn=3 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+t=14 io_flush=1 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=3 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+t=15 io_flush=0 io_ptw_resp_valid=1 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=3 io_refill=0 io_getGpa=1 io_hint_req_0_full=1 io_hint_resp_valid=0
+all port differences=0
+- @HOME@/cex-review.PStZ5r4k/test/ptwfilter_entry.sv:3034: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 96ps; walltime 0.000 s; speed 980.693 ns/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

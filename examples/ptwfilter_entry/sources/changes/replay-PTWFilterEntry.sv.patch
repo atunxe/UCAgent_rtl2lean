@@ -1,0 +1,11 @@
+--- a/PTWFilterEntry.sv
++++ b/PTWFilterEntry.sv
+@@ -1808,7 +1808,7 @@
+        ptwResp_EntryMatchVec_12,
+        ptwResp_EntryMatchVec_13,
+        ptwResp_EntryMatchVec_14,
+-       ptwResp_EntryMatchVec_15}) & io_ptw_resp_valid;
++       ptwResp_EntryMatchVec_15}) & io_ptw_resp_valid & ~io_flush;
+   wire [3:0]        _canenq_0_T = {v_0, v_1, v_2, v_3};
+   wire              enqvalid_0 =
+     io_tlb_req_0_valid & ~ptwResp_ReqMatchVec_0 & _entryIsMatchVec_0_T == 16'h0

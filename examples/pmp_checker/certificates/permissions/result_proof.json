@@ -1,0 +1,1415 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model",
+  "top": "Monitor",
+  "model_module": "Monitor",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/support_all.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p0_goal_fault0.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p1_goal_fault1.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p2_goal_fault2.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p3_goal_class0.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p4_goal_class1.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p5_goal_class2.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p6_goal_pmp0.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p7_goal_pmp1.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p8_goal_pmp2.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p9_goal_pma0.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p10_goal_pma1.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p11_goal_pma2.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p12_goal_cache.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p13_goal_atom.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p14_goal_match.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "support_all",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/support_all.lean",
+      "sha256": "97f3a4c794ded0c7a0773e250b6d17352f6c60a2c16c61335f15aef25b057ab5"
+    },
+    {
+      "module": "proof_p0_goal_fault0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p0_goal_fault0.lean",
+      "sha256": "15eba7f79ff9813fe3d4c6dd84866163bfa3640bb61b69d213c1d6192d229327"
+    },
+    {
+      "module": "proof_p1_goal_fault1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p1_goal_fault1.lean",
+      "sha256": "beb1fd50b21ce0124394d0072a76938c326fcf157def923928be8043b6cac1ad"
+    },
+    {
+      "module": "proof_p2_goal_fault2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p2_goal_fault2.lean",
+      "sha256": "890e55262f41751d997384375273b5a96c63bc7fdced738d596d0fb85f28cd4f"
+    },
+    {
+      "module": "proof_p3_goal_class0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p3_goal_class0.lean",
+      "sha256": "1255c56980e983c47f35c6d4b8ad0918111f5aacc36d1a56d51bb3a60faf9500"
+    },
+    {
+      "module": "proof_p4_goal_class1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p4_goal_class1.lean",
+      "sha256": "67dcc4c0708220193842a036790c5ffbc55f8cec484912fac86c4bfc45755f59"
+    },
+    {
+      "module": "proof_p5_goal_class2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p5_goal_class2.lean",
+      "sha256": "c8e4ae65d944cdb959ced29f2b093afedd90505e04c276444a6ee43a72ea634b"
+    },
+    {
+      "module": "proof_p6_goal_pmp0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p6_goal_pmp0.lean",
+      "sha256": "708e2c8ffc8f101e6d0bf5db5ed768d272e420a79fa71f2970984c269ac7662e"
+    },
+    {
+      "module": "proof_p7_goal_pmp1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p7_goal_pmp1.lean",
+      "sha256": "1db27371175ebf3e033fb6386286a3d43ee30ba42b88a0098e449341a8d74f5c"
+    },
+    {
+      "module": "proof_p8_goal_pmp2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p8_goal_pmp2.lean",
+      "sha256": "8abdc4fcdb191fa6aff40120452d8e81918f2eb7ce2ec98d19b2bebfb12d5738"
+    },
+    {
+      "module": "proof_p9_goal_pma0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p9_goal_pma0.lean",
+      "sha256": "b2cea56c33f63d592b675cdcf52e0bfe82088586e3602b57c1d6a20e810f12f4"
+    },
+    {
+      "module": "proof_p10_goal_pma1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p10_goal_pma1.lean",
+      "sha256": "6a53a3174aa3c2e77e64720f22e9824be6b90502d95eed02b8ef5ddb815f3e9f"
+    },
+    {
+      "module": "proof_p11_goal_pma2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p11_goal_pma2.lean",
+      "sha256": "88fb53a8e03094bc7dab334e50b65b9b8ce7ffe567a6cb8954dc614d50323944"
+    },
+    {
+      "module": "proof_p12_goal_cache",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p12_goal_cache.lean",
+      "sha256": "5e2f3b913d8a7e04df36c47db9564a727fb5cc291b76e9eae1e6263a102fdd92"
+    },
+    {
+      "module": "proof_p13_goal_atom",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p13_goal_atom.lean",
+      "sha256": "a0a02e79955fae8d9f616c517e6c1eaa36d0d7e259a266ad510b3a75f2139378"
+    },
+    {
+      "module": "proof_p14_goal_match",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p14_goal_match.lean",
+      "sha256": "0f2e7c542ec7853533f816708394ce2674ba5ec5fca7e1ad9f35af287ea29e70"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "support_all",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/support_all.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_p0_goal_fault0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p0_goal_fault0.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p1_goal_fault1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p1_goal_fault1.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p2_goal_fault2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p2_goal_fault2.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p3_goal_class0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p3_goal_class0.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p4_goal_class1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p4_goal_class1.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p5_goal_class2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p5_goal_class2.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p6_goal_pmp0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p6_goal_pmp0.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p7_goal_pmp1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p7_goal_pmp1.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p8_goal_pmp2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p8_goal_pmp2.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p9_goal_pma0",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p9_goal_pma0.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p10_goal_pma1",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p10_goal_pma1.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p11_goal_pma2",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p11_goal_pma2.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p12_goal_cache",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p12_goal_cache.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p13_goal_atom",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p13_goal_atom.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_p14_goal_match",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p14_goal_match.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 15,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_fault0",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:496:1",
+      "end_line": 496,
+      "instance": "Monitor",
+      "label": "goal_fault0",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 0 equals denial of joint grant for active opcodes",
+      "statement": "goal_fault0: assert (io_resp_ld == ((u[2:0]==0 || u[2:0]==4 || u[2:0]==7) && !(((u[14] && (u[6] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))) && ((u[16] && u[9]) || (!u[16] && u[17])) && (u[2:0]!=4 || ((u[16] && u[12]) || (!u[16] && u[17]))))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 496,
+        "column": 1,
+        "end_line": 496
+      },
+      "lean": {
+        "statement": "Model.p0_goal_fault0_safe",
+        "frame_predicate": "Model.p0_goal_fault0_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_fault0",
+        "trace": "RTL2LeanProofs.p0_goal_fault0_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_fault0_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_fault0_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_fault0",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p0_goal_fault0.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_fault1",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:498:1",
+      "end_line": 498,
+      "instance": "Monitor",
+      "label": "goal_fault1",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 1 equals denial of joint grant for active opcodes",
+      "statement": "goal_fault1: assert (io_resp_st == ((u[2:0]==1 || u[2:0]==5) && !(((u[14] && (u[7] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))) && ((u[16] && u[10]) || (!u[16] && u[17])) && (u[2:0]!=5 || ((u[16] && u[12]) || (!u[16] && u[17]))))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 498,
+        "column": 1,
+        "end_line": 498
+      },
+      "lean": {
+        "statement": "Model.p1_goal_fault1_safe",
+        "frame_predicate": "Model.p1_goal_fault1_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_fault1",
+        "trace": "RTL2LeanProofs.p1_goal_fault1_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_fault1_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_fault1_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p1_goal_fault1",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p1_goal_fault1.lean"
+        }
+      ]
+    },
+    {
+      "id": "p2_goal_fault2",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:500:1",
+      "end_line": 500,
+      "instance": "Monitor",
+      "label": "goal_fault2",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 2 equals denial of joint grant for active opcodes",
+      "statement": "goal_fault2: assert (io_resp_instr == ((u[2:0]==2 || u[2:0]==6 || u[2:0]==7) && !(((u[14] && (u[8] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))) && ((u[16] && u[11]) || (!u[16] && u[17])))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 500,
+        "column": 1,
+        "end_line": 500
+      },
+      "lean": {
+        "statement": "Model.p2_goal_fault2_safe",
+        "frame_predicate": "Model.p2_goal_fault2_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_fault2",
+        "trace": "RTL2LeanProofs.p2_goal_fault2_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_fault2_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_fault2_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p2_goal_fault2",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p2_goal_fault2.lean"
+        }
+      ]
+    },
+    {
+      "id": "p3_goal_class0",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:502:1",
+      "end_line": 502,
+      "instance": "Monitor",
+      "label": "goal_class0",
+      "description": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 0 observable on PMA miss and exclusive gating",
+      "statement": "goal_class0: assert ((u[17:16]!=0 || io_resp_ld==(u[2:0]==0 || u[2:0]==4 || u[2:0]==7)) && (!io_resp_ld || (u[2:0]==0 || u[2:0]==4 || u[2:0]==7)))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 502,
+        "column": 1,
+        "end_line": 502
+      },
+      "lean": {
+        "statement": "Model.p3_goal_class0_safe",
+        "frame_predicate": "Model.p3_goal_class0_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_class0",
+        "trace": "RTL2LeanProofs.p3_goal_class0_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_class0_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_class0_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p3_goal_class0",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p3_goal_class0.lean"
+        }
+      ]
+    },
+    {
+      "id": "p4_goal_class1",
+      "index": 4,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:504:1",
+      "end_line": 504,
+      "instance": "Monitor",
+      "label": "goal_class1",
+      "description": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 1 observable on PMA miss and exclusive gating",
+      "statement": "goal_class1: assert ((u[17:16]!=0 || io_resp_st==(u[2:0]==1 || u[2:0]==5)) && (!io_resp_st || (u[2:0]==1 || u[2:0]==5)))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 504,
+        "column": 1,
+        "end_line": 504
+      },
+      "lean": {
+        "statement": "Model.p4_goal_class1_safe",
+        "frame_predicate": "Model.p4_goal_class1_holds",
+        "theorem": "RTL2LeanProofs.p4_goal_class1",
+        "trace": "RTL2LeanProofs.p4_goal_class1_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p4_goal_class1_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p4_goal_class1_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p4_goal_class1",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p4_goal_class1.lean"
+        }
+      ]
+    },
+    {
+      "id": "p5_goal_class2",
+      "index": 5,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:506:1",
+      "end_line": 506,
+      "instance": "Monitor",
+      "label": "goal_class2",
+      "description": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 2 observable on PMA miss and exclusive gating",
+      "statement": "goal_class2: assert ((u[17:16]!=0 || io_resp_instr==(u[2:0]==2 || u[2:0]==6 || u[2:0]==7)) && (!io_resp_instr || (u[2:0]==2 || u[2:0]==6 || u[2:0]==7)))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 506,
+        "column": 1,
+        "end_line": 506
+      },
+      "lean": {
+        "statement": "Model.p5_goal_class2_safe",
+        "frame_predicate": "Model.p5_goal_class2_holds",
+        "theorem": "RTL2LeanProofs.p5_goal_class2",
+        "trace": "RTL2LeanProofs.p5_goal_class2_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p5_goal_class2_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p5_goal_class2_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p5_goal_class2",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p5_goal_class2.lean"
+        }
+      ]
+    },
+    {
+      "id": "p6_goal_pmp0",
+      "index": 6,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:508:1",
+      "end_line": 508,
+      "instance": "Monitor",
+      "label": "goal_pmp0",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 0 under PMA grant",
+      "statement": "goal_pmp0: assert (u[2:0]!=0 || !((u[16] && u[9]) || (!u[16] && u[17])) || io_resp_ld==!((u[14] && (u[6] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 508,
+        "column": 1,
+        "end_line": 508
+      },
+      "lean": {
+        "statement": "Model.p6_goal_pmp0_safe",
+        "frame_predicate": "Model.p6_goal_pmp0_holds",
+        "theorem": "RTL2LeanProofs.p6_goal_pmp0",
+        "trace": "RTL2LeanProofs.p6_goal_pmp0_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p6_goal_pmp0_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p6_goal_pmp0_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p6_goal_pmp0",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p6_goal_pmp0.lean"
+        }
+      ]
+    },
+    {
+      "id": "p7_goal_pmp1",
+      "index": 7,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:510:1",
+      "end_line": 510,
+      "instance": "Monitor",
+      "label": "goal_pmp1",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 1 under PMA grant",
+      "statement": "goal_pmp1: assert (u[2:0]!=1 || !((u[16] && u[10]) || (!u[16] && u[17])) || io_resp_st==!((u[14] && (u[7] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 510,
+        "column": 1,
+        "end_line": 510
+      },
+      "lean": {
+        "statement": "Model.p7_goal_pmp1_safe",
+        "frame_predicate": "Model.p7_goal_pmp1_holds",
+        "theorem": "RTL2LeanProofs.p7_goal_pmp1",
+        "trace": "RTL2LeanProofs.p7_goal_pmp1_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p7_goal_pmp1_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p7_goal_pmp1_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p7_goal_pmp1",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p7_goal_pmp1.lean"
+        }
+      ]
+    },
+    {
+      "id": "p8_goal_pmp2",
+      "index": 8,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:512:1",
+      "end_line": 512,
+      "instance": "Monitor",
+      "label": "goal_pmp2",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 2 under PMA grant",
+      "statement": "goal_pmp2: assert (u[2:0]!=2 || !((u[16] && u[11]) || (!u[16] && u[17])) || io_resp_instr==!((u[14] && (u[8] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 512,
+        "column": 1,
+        "end_line": 512
+      },
+      "lean": {
+        "statement": "Model.p8_goal_pmp2_safe",
+        "frame_predicate": "Model.p8_goal_pmp2_holds",
+        "theorem": "RTL2LeanProofs.p8_goal_pmp2",
+        "trace": "RTL2LeanProofs.p8_goal_pmp2_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p8_goal_pmp2_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p8_goal_pmp2_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p8_goal_pmp2",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p8_goal_pmp2.lean"
+        }
+      ]
+    },
+    {
+      "id": "p9_goal_pma0",
+      "index": 9,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:514:1",
+      "end_line": 514,
+      "instance": "Monitor",
+      "label": "goal_pma0",
+      "description": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 0 under PMP grant",
+      "statement": "goal_pma0: assert (u[2:0]!=0 || !((u[14] && (u[6] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))) || io_resp_ld==!((u[16] && u[9]) || (!u[16] && u[17])))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 514,
+        "column": 1,
+        "end_line": 514
+      },
+      "lean": {
+        "statement": "Model.p9_goal_pma0_safe",
+        "frame_predicate": "Model.p9_goal_pma0_holds",
+        "theorem": "RTL2LeanProofs.p9_goal_pma0",
+        "trace": "RTL2LeanProofs.p9_goal_pma0_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p9_goal_pma0_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p9_goal_pma0_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p9_goal_pma0",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p9_goal_pma0.lean"
+        }
+      ]
+    },
+    {
+      "id": "p10_goal_pma1",
+      "index": 10,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:516:1",
+      "end_line": 516,
+      "instance": "Monitor",
+      "label": "goal_pma1",
+      "description": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 1 under PMP grant",
+      "statement": "goal_pma1: assert (u[2:0]!=1 || !((u[14] && (u[7] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))) || io_resp_st==!((u[16] && u[10]) || (!u[16] && u[17])))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 516,
+        "column": 1,
+        "end_line": 516
+      },
+      "lean": {
+        "statement": "Model.p10_goal_pma1_safe",
+        "frame_predicate": "Model.p10_goal_pma1_holds",
+        "theorem": "RTL2LeanProofs.p10_goal_pma1",
+        "trace": "RTL2LeanProofs.p10_goal_pma1_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p10_goal_pma1_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p10_goal_pma1_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p10_goal_pma1",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p10_goal_pma1.lean"
+        }
+      ]
+    },
+    {
+      "id": "p11_goal_pma2",
+      "index": 11,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:518:1",
+      "end_line": 518,
+      "instance": "Monitor",
+      "label": "goal_pma2",
+      "description": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 2 under PMP grant",
+      "statement": "goal_pma2: assert (u[2:0]!=2 || !((u[14] && (u[8] || (u[4] && !u[5]))) || (!u[14] && (u[15] || u[4]))) || io_resp_instr==!((u[16] && u[11]) || (!u[16] && u[17])))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 518,
+        "column": 1,
+        "end_line": 518
+      },
+      "lean": {
+        "statement": "Model.p11_goal_pma2_safe",
+        "frame_predicate": "Model.p11_goal_pma2_holds",
+        "theorem": "RTL2LeanProofs.p11_goal_pma2",
+        "trace": "RTL2LeanProofs.p11_goal_pma2_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p11_goal_pma2_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p11_goal_pma2_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p11_goal_pma2",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p11_goal_pma2.lean"
+        }
+      ]
+    },
+    {
+      "id": "p12_goal_cache",
+      "index": 12,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:520:1",
+      "end_line": 520,
+      "instance": "Monitor",
+      "label": "goal_cache",
+      "description": "[FG-CORE/FC-MMIO/CK-MMIO] Cache inverse with no-match fallback",
+      "statement": "goal_cache: assert (io_resp_mmio==!((u[16] && u[13]) || (!u[16] && u[17])))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 520,
+        "column": 1,
+        "end_line": 520
+      },
+      "lean": {
+        "statement": "Model.p12_goal_cache_safe",
+        "frame_predicate": "Model.p12_goal_cache_holds",
+        "theorem": "RTL2LeanProofs.p12_goal_cache",
+        "trace": "RTL2LeanProofs.p12_goal_cache_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p12_goal_cache_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p12_goal_cache_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p12_goal_cache",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p12_goal_cache.lean"
+        }
+      ]
+    },
+    {
+      "id": "p13_goal_atom",
+      "index": 13,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:522:1",
+      "end_line": 522,
+      "instance": "Monitor",
+      "label": "goal_atom",
+      "description": "[FG-CORE/FC-ATOMIC/CK-ATOMIC] Atomic output and faults on disabled atomic commands",
+      "statement": "goal_atom: assert (io_resp_atomic==((u[16] && u[12]) || (!u[16] && u[17])) && (io_resp_atomic || ((u[2:0]!=4 || io_resp_ld) && (u[2:0]!=5 || io_resp_st))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 522,
+        "column": 1,
+        "end_line": 522
+      },
+      "lean": {
+        "statement": "Model.p13_goal_atom_safe",
+        "frame_predicate": "Model.p13_goal_atom_holds",
+        "theorem": "RTL2LeanProofs.p13_goal_atom",
+        "trace": "RTL2LeanProofs.p13_goal_atom_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p13_goal_atom_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p13_goal_atom_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p13_goal_atom",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p13_goal_atom.lean"
+        }
+      ]
+    },
+    {
+      "id": "p14_goal_match",
+      "index": 14,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:524:1",
+      "end_line": 524,
+      "instance": "Monitor",
+      "label": "goal_match",
+      "description": "[FG-CORE/FC-PMA-MATCH/CK-PMA-HIT] Zero address equal base PMA matches visible through cache and atomic",
+      "statement": "goal_match: assert (!u[13] || !u[12] || (io_resp_atomic && !io_resp_mmio)==(|u[17:16]))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv",
+        "line": 524,
+        "column": 1,
+        "end_line": 524
+      },
+      "lean": {
+        "statement": "Model.p14_goal_match_safe",
+        "frame_predicate": "Model.p14_goal_match_holds",
+        "theorem": "RTL2LeanProofs.p14_goal_match",
+        "trace": "RTL2LeanProofs.p14_goal_match_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p14_goal_match_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p14_goal_match_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p14_goal_match",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p14_goal_match.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "7c717bd0f13a7535d74be43012185922f8b698c4359d9633efe94f670a7370c1",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/lakefile.toml",
+      "sha256": "d7e1d02124faa6a6496d697cdd87d6fde84662e82d7ac8163dfdb93ddd8d218c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/manifest.json",
+      "sha256": "5976806192262e86bbcb598639400839ff69859810b978c119a8acadd11e1d0c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/model.ir.json",
+      "sha256": "61e0c9c6fc92df80b9dbbaf9e50170a92bf0d347a5502951ce0a806d52c695d8"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/Verification.lean",
+      "sha256": "fc065eebe51a5ac22e015a454b5850cb217aea71917adac412c51a9fd413739c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/Monitor.lean",
+      "sha256": "4b14830405f9821e00777b6335cc83e4bd49befbf7d796a7717b8a1b6ad4ed75"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 15,
+    "required": 15
+  },
+  "property_links": {
+    "p0_goal_fault0": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:496-496",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 0 equals denial of joint grant for active opcodes",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_fault1": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:498-498",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 1 equals denial of joint grant for active opcodes",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p2_goal_fault2": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:500-500",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 2 equals denial of joint grant for active opcodes",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p3_goal_class0": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:502-502",
+      "description": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 0 observable on PMA miss and exclusive gating",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/0"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p4_goal_class1": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:504-504",
+      "description": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 1 observable on PMA miss and exclusive gating",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/4/evidence/0"
+        ],
+        "refs": [
+          "#/properties/4",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/4/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p5_goal_class2": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:506-506",
+      "description": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 2 observable on PMA miss and exclusive gating",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/5/evidence/0"
+        ],
+        "refs": [
+          "#/properties/5",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/5/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p6_goal_pmp0": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:508-508",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 0 under PMA grant",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/6/evidence/0"
+        ],
+        "refs": [
+          "#/properties/6",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/6/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p7_goal_pmp1": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:510-510",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 1 under PMA grant",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/7/evidence/0"
+        ],
+        "refs": [
+          "#/properties/7",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/7/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p8_goal_pmp2": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:512-512",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 2 under PMA grant",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/8/evidence/0"
+        ],
+        "refs": [
+          "#/properties/8",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/8/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p9_goal_pma0": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:514-514",
+      "description": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 0 under PMP grant",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/9/evidence/0"
+        ],
+        "refs": [
+          "#/properties/9",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/9/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p10_goal_pma1": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:516-516",
+      "description": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 1 under PMP grant",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/10/evidence/0"
+        ],
+        "refs": [
+          "#/properties/10",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/10/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p11_goal_pma2": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:518-518",
+      "description": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 2 under PMP grant",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/11/evidence/0"
+        ],
+        "refs": [
+          "#/properties/11",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/11/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p12_goal_cache": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:520-520",
+      "description": "[FG-CORE/FC-MMIO/CK-MMIO] Cache inverse with no-match fallback",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/12/evidence/0"
+        ],
+        "refs": [
+          "#/properties/12",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/12/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p13_goal_atom": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:522-522",
+      "description": "[FG-CORE/FC-ATOMIC/CK-ATOMIC] Atomic output and faults on disabled atomic commands",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/13/evidence/0"
+        ],
+        "refs": [
+          "#/properties/13",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/13/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p14_goal_match": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv:524-524",
+      "description": "[FG-CORE/FC-PMA-MATCH/CK-PMA-HIT] Zero address equal base PMA matches visible through cache and atomic",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/14/evidence/0"
+        ],
+        "refs": [
+          "#/properties/14",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/14/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

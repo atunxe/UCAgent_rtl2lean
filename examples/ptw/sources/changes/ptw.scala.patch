@@ -1,0 +1,10 @@
+--- a/src/main/scala/xiangshan/cache/mmu/PageTableWalker.scala
++++ b/src/main/scala/xiangshan/cache/mmu/PageTableWalker.scala
+@@ -349,6 +349,7 @@
+   when (io.req.fire && io.req.bits.stage1Hit && (if (HasBitmapCheck) !jmp_bitmap_check_w else true.B)) {
+     idle := false.B
+     req_s2xlate := io.req.bits.req_info.s2xlate
++    vpn := io.req.bits.req_info.vpn
+     s_last_hptw_req := false.B
+     hptw_resp_stage2 := false.B
+     need_last_s2xlate := false.B

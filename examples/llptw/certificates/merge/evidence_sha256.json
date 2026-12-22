@@ -1,0 +1,6 @@
+{
+  "inventory": "d872faaf5cc1a9cded15f5e1a37682626c53aff58643cc103b0317f1e231c919",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/llptw/merge/evidence/proof_goal_join.lean": "a63faca61ea213d041a630840cf222a697243a273c5d9ee012745ab571dd400a"
+  }
+}

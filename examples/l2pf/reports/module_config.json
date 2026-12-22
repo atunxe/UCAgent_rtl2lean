@@ -1,0 +1,14 @@
+{
+  "top":"L2TlbPrefetch", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/outputs/L2TlbPrefetch_design_document_zh.md",
+  "filelist":"@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/inputs/L2TlbPrefetch/filelist.f",
+  "owners":{"CK-API-INPUT":"environment"},
+  "blockers":{
+    "CK-FLUSH":"P-FLUSH 第196行要求指针保持且不写入。握手与 flush 同拍时，指针和历史数据确实更新，尽管有效位清零。两条反例均已回放。",
+    "CK-API-INPUT":"二态输入无法检查采样沿稳定时间和 X/Z；原始无宏 initial 无法转换，采用 SYNTHESIS，环境需集成确认。"
+  },
+  "batches":[
+    {"name":"full","scope":"full","lock":"full.lock.json","inventory":"config_evidence.json"},
+    {"name":"monitor","scope":"slice","lock":"monitor/config_model.lock.json","inventory":"monitor/config_evidence.json"}
+  ]
+}

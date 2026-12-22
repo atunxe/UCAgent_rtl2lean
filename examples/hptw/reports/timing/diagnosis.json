@@ -1,0 +1,21 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/timing/config_evidence.json",
+  "model_ir_sha256": "2b79c959efbb4f5f945bd426b83aa5b6b70fc94c146b3a0f2220cb0a7e9d92a5",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p0_goal_pmp_address",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/timing/top_observe.sv:90:6",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p0_goal_pmp_address_safe",
+      "cycle": 7
+    }
+  ]
+}

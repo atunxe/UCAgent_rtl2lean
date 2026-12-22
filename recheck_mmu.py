@@ -23,16 +23,35 @@ def main():
     parser.add_argument("module")
     parser.add_argument("batch")
     parser.add_argument("--workflow", type=Path, default=ROOT / "workflow/rtl2lean-locked")
+    parser.add_argument("--example", action="store_true",
+                        help="use the self-contained examples/<module> package")
     args = parser.parse_args()
-    meta = read(ARCHIVE / "bundle.json")["modules"][args.module]["batches"][args.batch]
-    expected = read(ARCHIVE / meta["result"])
-    proofs = {p.name: p for p in (ARCHIVE / meta["evidence"]).rglob("*.lean")}
-    inventory = read(ARCHIVE / meta["evidence"] / "inventory.json")
+    if args.example:
+        if not args.module.isidentifier():
+            parser.error("invalid module name")
+        archive = ROOT / "examples" / args.module
+        groups = read(archive / "bundle.json")["groups"]
+        reports = archive / "reports"
+    else:
+        archive = ARCHIVE
+        groups = read(archive / "bundle.json")["modules"][args.module]["batches"]
+        reports = archive / "reports" / args.module
+    if args.batch not in groups:
+        parser.error("choose a check group from " + ", ".join(groups))
+    meta = groups[args.batch]
+    expected = read(archive / meta["result"])
+    evidence = archive / meta["evidence"]
+    proofs = {p.name: p for folder in ("helpers", "proofs")
+              for p in (evidence / folder).glob("*.lean")}
+    inventory = read(evidence / "inventory.json")
     with tempfile.TemporaryDirectory(prefix="mmu-recheck-") as tmp:
         work = Path(tmp)
         model = work / "model"
-        shutil.copytree(ARCHIVE / meta["model"], model)
-        source_index = read(ARCHIVE / "reports" / args.module / "path_index.json")
+        model.mkdir()
+        for path in (archive / meta["model"]).iterdir():
+            if path.is_file():
+                shutil.copyfile(path, model / path.name)
+        source_index = read(reports / "path_index.json")
         for key, rel in source_index.items():
             if not rel.startswith("sources/"):
                 continue
@@ -40,7 +59,7 @@ def main():
             if not target.is_relative_to(work):
                 raise ValueError("Source path escapes the temporary directory")
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ARCHIVE / rel, target)
+            shutil.copyfile(archive / rel, target)
         for path in model.glob("*.json"):
             path.write_bytes(path.read_bytes().replace(b"@PROJECTS@", str(work).encode()))
         cmd = [str(args.workflow.resolve()), "native", "prove", str(model), "--summary-only",

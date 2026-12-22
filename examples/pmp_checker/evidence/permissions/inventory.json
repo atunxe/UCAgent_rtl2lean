@@ -1,0 +1,82 @@
+[
+  {
+    "file": "support_all.lean",
+    "property": null,
+    "purpose": "Exhaustive 18 bit input proof"
+  },
+  {
+    "file": "proof_p0_goal_fault0.lean",
+    "property": "p0_goal_fault0",
+    "purpose": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 0 equals denial of joint grant for active opcodes"
+  },
+  {
+    "file": "proof_p1_goal_fault1.lean",
+    "property": "p1_goal_fault1",
+    "purpose": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 1 equals denial of joint grant for active opcodes"
+  },
+  {
+    "file": "proof_p2_goal_fault2.lean",
+    "property": "p2_goal_fault2",
+    "purpose": "[FG-CORE/FC-FAULT/CK-FAULT] Fault channel 2 equals denial of joint grant for active opcodes"
+  },
+  {
+    "file": "proof_p3_goal_class0.lean",
+    "property": "p3_goal_class0",
+    "purpose": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 0 observable on PMA miss and exclusive gating"
+  },
+  {
+    "file": "proof_p4_goal_class1.lean",
+    "property": "p4_goal_class1",
+    "purpose": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 1 observable on PMA miss and exclusive gating"
+  },
+  {
+    "file": "proof_p5_goal_class2.lean",
+    "property": "p5_goal_class2",
+    "purpose": "[FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS] Class 2 observable on PMA miss and exclusive gating"
+  },
+  {
+    "file": "proof_p6_goal_pmp0.lean",
+    "property": "p6_goal_pmp0",
+    "purpose": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 0 under PMA grant"
+  },
+  {
+    "file": "proof_p7_goal_pmp1.lean",
+    "property": "p7_goal_pmp1",
+    "purpose": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 1 under PMA grant"
+  },
+  {
+    "file": "proof_p8_goal_pmp2.lean",
+    "property": "p8_goal_pmp2",
+    "purpose": "[FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT] Expose PMP permission 2 under PMA grant"
+  },
+  {
+    "file": "proof_p9_goal_pma0.lean",
+    "property": "p9_goal_pma0",
+    "purpose": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 0 under PMP grant"
+  },
+  {
+    "file": "proof_p10_goal_pma1.lean",
+    "property": "p10_goal_pma1",
+    "purpose": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 1 under PMP grant"
+  },
+  {
+    "file": "proof_p11_goal_pma2.lean",
+    "property": "p11_goal_pma2",
+    "purpose": "[FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR] Expose PMA attribute 2 under PMP grant"
+  },
+  {
+    "file": "proof_p12_goal_cache.lean",
+    "property": "p12_goal_cache",
+    "purpose": "[FG-CORE/FC-MMIO/CK-MMIO] Cache inverse with no-match fallback"
+  },
+  {
+    "file": "proof_p13_goal_atom.lean",
+    "property": "p13_goal_atom",
+    "purpose": "[FG-CORE/FC-ATOMIC/CK-ATOMIC] Atomic output and faults on disabled atomic commands"
+  },
+  {
+    "file": "proof_p14_goal_match.lean",
+    "property": "p14_goal_match",
+    "purpose": "[FG-CORE/FC-PMA-MATCH/CK-PMA-HIT] Zero address equal base PMA matches visible through cache and atomic"
+  }
+]

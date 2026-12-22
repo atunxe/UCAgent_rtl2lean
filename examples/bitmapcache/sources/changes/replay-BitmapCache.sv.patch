@@ -1,0 +1,183 @@
+--- a/BitmapCache.sv
++++ b/BitmapCache.sv
+@@ -346,138 +346,138 @@
+       valid_1 <= 1'h0;
+     end
+     else begin
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h0)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h0)
+         state_vec_0 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h0)
+         state_vec_0 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h1)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h1)
+         state_vec_1 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h1)
+         state_vec_1 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h2)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h2)
+         state_vec_2 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h2)
+         state_vec_2 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h3)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h3)
+         state_vec_3 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h3)
+         state_vec_3 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h4)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h4)
+         state_vec_4 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h4)
+         state_vec_4 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h5)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h5)
+         state_vec_5 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h5)
+         state_vec_5 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h6)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h6)
+         state_vec_6 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h6)
+         state_vec_6 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h7)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h7)
+         state_vec_7 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h7)
+         state_vec_7 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h8)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h8)
+         state_vec_8 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h8)
+         state_vec_8 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h9)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h9)
+         state_vec_9 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h9)
+         state_vec_9 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'hA)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'hA)
+         state_vec_10 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'hA)
+         state_vec_10 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'hB)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'hB)
+         state_vec_11 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'hB)
+         state_vec_11 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'hC)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'hC)
+         state_vec_12 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'hC)
+         state_vec_12 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'hD)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'hD)
+         state_vec_13 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'hD)
+         state_vec_13 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'hE)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'hE)
+         state_vec_14 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'hE)
+         state_vec_14 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'hF)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'hF)
+         state_vec_15 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'hF)
+         state_vec_15 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h10)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h10)
+         state_vec_16 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h10)
+         state_vec_16 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h11)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h11)
+         state_vec_17 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h11)
+         state_vec_17 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h12)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h12)
+         state_vec_18 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h12)
+         state_vec_18 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h13)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h13)
+         state_vec_19 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h13)
+         state_vec_19 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h14)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h14)
+         state_vec_20 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h14)
+         state_vec_20 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h15)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h15)
+         state_vec_21 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h15)
+         state_vec_21 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h16)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h16)
+         state_vec_22 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h16)
+         state_vec_22 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h17)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h17)
+         state_vec_23 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h17)
+         state_vec_23 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h18)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h18)
+         state_vec_24 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h18)
+         state_vec_24 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h19)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h19)
+         state_vec_25 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h19)
+         state_vec_25 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h1A)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h1A)
+         state_vec_26 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h1A)
+         state_vec_26 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h1B)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h1B)
+         state_vec_27 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h1B)
+         state_vec_27 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h1C)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h1C)
+         state_vec_28 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h1C)
+         state_vec_28 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h1D)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h1D)
+         state_vec_29 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h1D)
+         state_vec_29 <= _state_vec_T_8;
+-      if (io_refill_valid & io_refill_bits_tag[10:6] == 5'h1E)
++      if (~flush & io_refill_valid & io_refill_bits_tag[10:6] == 5'h1E)
+         state_vec_30 <= _state_vec_T_17;
+       else if (_GEN_5 & data_1_tag[10:6] == 5'h1E)
+         state_vec_30 <= _state_vec_T_8;
+-      if (io_refill_valid & (&(io_refill_bits_tag[10:6])))
++      if (~flush & io_refill_valid & (&(io_refill_bits_tag[10:6])))
+         state_vec_31 <= _state_vec_T_17;
+       else if (_GEN_5 & (&(data_1_tag[10:6])))
+         state_vec_31 <= _state_vec_T_8;
+       bcv <=
+         io_csr_mbmc_BCLEAR
+           ? 128'h0
+-          : {128{io_refill_valid}} & 128'h1
++          : {128{~flush & io_refill_valid}} & 128'h1
+             << {121'h0, io_refill_bits_tag[10:6], bc_victimWay} | bcv;
+       stageDelay_valid_1cycle <= ~flush & bitmapcache_io_r_req_valid;
+       stageResp_valid_1cycle <= ~flush & stageResp_ready & valid_1;
+@@ -704,7 +704,7 @@
+     .io_r_resp_data_2_data            (_bitmapcache_io_r_resp_data_2_data),
+     .io_r_resp_data_3_tag             (_bitmapcache_io_r_resp_data_3_tag),
+     .io_r_resp_data_3_data            (_bitmapcache_io_r_resp_data_3_data),
+-    .io_w_req_valid                   (io_refill_valid),
++    .io_w_req_valid                   (~flush & io_refill_valid),
+     .io_w_req_bits_setIdx             (io_refill_bits_tag[10:6]),
+     .io_w_req_bits_data_0_tag         (io_refill_bits_tag[35:11]),
+     .io_w_req_bits_data_0_data        (io_refill_bits_data),

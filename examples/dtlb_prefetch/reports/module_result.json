@@ -1,0 +1,290 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "TLB_3",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace_20261209_224454/outputs/TLB_3_design_document_zh.md",
+  "rows": {
+    "CK-REQ-ACCEPT": {
+      "kind": "assume",
+      "requirement": "入口有效与地址稳定",
+      "line": 345,
+      "owner": "environment",
+      "evidence": [],
+      "blocker": null,
+      "status": "environment"
+    },
+    "CK-RESP-VALID": {
+      "kind": "assert",
+      "requirement": "响应有效等于上一拍请求有效",
+      "line": 346,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "ports",
+          "path": "FG-CORE/FC-RESP-CONTRACT/CK-RESP-VALID",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_latency",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-LOOKUP-PADDR": {
+      "kind": "assert",
+      "requirement": "翻译使能时 paddr 为 PPN 与低 12 位拼接",
+      "line": 347,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-MISS-DECIDE": {
+      "kind": "assert",
+      "requirement": "miss 与命中/翻译使能/异常条件一致",
+      "line": 348,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-PTW-REQ": {
+      "kind": "assert",
+      "requirement": "未命中未被满足时发出字段正确的请求",
+      "line": 349,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-PTW-BYPASS-REFILL": {
+      "kind": "assert",
+      "requirement": "旁路命中抑制重复请求，回填受失效阻止",
+      "line": 350,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-ACCESS-FAULT": {
+      "kind": "assert",
+      "requirement": "异常输出与权限参考一致",
+      "line": 351,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "access",
+          "path": "FG-CORE/FC-PERM/CK-ACCESS-FAULT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_fault",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "已证明 load 权限单元，未证明顶层选择及异常合并。",
+      "status": "conflict"
+    },
+    "CK-PBMT": {
+      "kind": "assert",
+      "requirement": "pbmt 按 S2 优先、否则 S1 选择",
+      "line": 352,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "access",
+          "path": "FG-CORE/FC-TYPE/CK-PBMT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p1_goal_pbmt",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "S1=1 S2=2 时双阶段输出 1，规格要求 S2 优先。Lean 切片反例，原 RTL 顶层旁路和回填命中均复现。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-SFENCE": {
+      "kind": "assert",
+      "requirement": "失效后匹配项不再命中，全局项保留",
+      "line": 353,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-REDIRECT": {
+      "kind": "assert",
+      "requirement": "重定向后过期 GPA 请求被清除或重放",
+      "line": 354,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位后响应有效与表项有效清零",
+      "line": 355,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "ports",
+          "path": "FG-CORE/FC-RESET/CK-RESET",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p1_goal_clear",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "响应有效清零已证，48 项有效位尚未全证。",
+      "status": "conflict"
+    },
+    "CK-PMP": {
+      "kind": "assert",
+      "requirement": "pmp 观察口镜像响应地址与 dmode",
+      "line": 356,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "ports",
+          "path": "FG-CORE/FC-PMP/CK-PMP",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p2_goal_mirror",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-COVER-WAIT": {
+      "kind": "cover",
+      "requirement": "PTW 等待条件可达",
+      "line": 357,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "reach",
+          "path": "FG-CORE/FC-PTW/CK-COVER-WAIT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_wait_req",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-COVER-CONFIG": {
+      "kind": "cover",
+      "requirement": "翻译使能与 s2xlate 配置可达",
+      "line": 358,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "reach",
+          "path": "FG-CORE/FC-CONFIG/CK-COVER-CONFIG",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p1_goal_config0",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p2_goal_config1",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p3_goal_config2",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p4_goal_config3",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p5_goal_config4",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "no_clock_obstacle_detected",
+    "exit_code": 0,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 0，锁存器 0"
+  },
+  "batches": {
+    "ports": {
+      "scope": "cone",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    },
+    "access": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    },
+    "reach": {
+      "scope": "slice",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 6,
+    "proven": 4,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "access"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

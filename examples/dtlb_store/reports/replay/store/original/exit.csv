@@ -1,0 +1,4 @@
+case,args,exit
+99,+kill=99,0
+6,+kill=6,0
+7,+kill=7,0

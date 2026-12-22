@@ -1,0 +1,20 @@
+--- a/PTWFilter.sv
++++ b/PTWFilter.sv
+@@ -1376,7 +1376,7 @@
+              ptwResp_OldMatchVec_6,
+              ptwResp_OldMatchVec_7});
+       tlb_req_0_valid_last_REG <=
+-        io_tlb_req_0_valid
++        io_tlb_req_0_valid & io_tlb_req_0_ready
+         & ~(ptwResp_valid & io_tlb_req_0_bits_s2xlate == ptwResp_s2xlate
+             & (_issue_filtered_T_1
+                  ? (_issue_filtered_noS2_hit_asid_hit_T | ptwResp_s1_entry_perm_g)
+@@ -1703,7 +1703,7 @@
+        | io_csr_priv_virt_changed),
+     .io_out (_flush_delay_io_out)
+   );
+-  assign io_tlb_req_0_ready = 5'(_GEN_7 + {4'h0, io_tlb_req_0_valid}) < 5'h9;
++  assign io_tlb_req_0_ready = 5'(_GEN_7 + {4'h0, do_enq} + {4'h0, io_tlb_req_0_valid}) < 5'h9;
+   assign io_tlb_resp_valid = ptwResp_valid;
+   assign io_tlb_resp_bits_data_s2xlate = ptwResp_s2xlate;
+   assign io_tlb_resp_bits_data_s1_entry_tag = ptwResp_s1_entry_tag;

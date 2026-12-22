@@ -1,0 +1,31 @@
+{
+  "component": "dtlb_prefetch",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "修正 VS 与 G 阶段属性选择顺序后，局部 SAT 检查通过。原规格与 Lean 检查器仍需同步重锁。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [
+    "C02"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C02",
+      "component": "dtlb_prefetch",
+      "category": "disposition",
+      "check": "CK-PBMT",
+      "title": "CK-PBMT",
+      "status": "参考模型已有修正",
+      "observation": "VS 优先的选择逻辑通过局部 SAT 检查。原锁和旧规格仍可报错，等待重锁。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+s= 0 cmd=0 addr=000000000000 pmp_a=10 mask=000000000000 hit=1 resp=00001 expected=00001
+s=11 cmd=0 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s= 1 cmd=0 addr=000000001000 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=11 cmd=0 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s= 2 cmd=0 addr=000038020000 pmp_a=11 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s= 3 cmd=0 addr=000038020000 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s= 4 cmd=0 addr=000038021000 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s= 5 cmd=0 addr=000038021000 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s= 6 cmd=7 addr=000000000000 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s= 7 cmd=0 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=1 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=2 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=3 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=4 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=5 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=6 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 7 cmd=7 addr=000000001000 pmp_a=00 mask=ffffffffffff hit=0 resp=00001 expected=00001
+s= 8 cmd=0 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s= 8 cmd=1 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=01010 expected=01010
+s= 8 cmd=2 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=00110 expected=00110
+s= 8 cmd=3 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=00010 expected=00010
+s= 8 cmd=4 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s= 8 cmd=5 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=01010 expected=01010
+s= 8 cmd=6 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=00110 expected=00110
+s= 8 cmd=7 addr=000000002000 pmp_a=00 mask=ffffffffffff hit=0 resp=10110 expected=10110
+s= 9 cmd=0 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=1 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=2 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=3 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=4 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=5 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=6 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s= 9 cmd=7 addr=000000000000 pmp_a=11 mask=000000000000 hit=1 resp=00001 expected=00001
+s=10 cmd=0 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=1 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=2 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=3 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=4 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=5 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=6 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=10 cmd=7 addr=000000003456 pmp_a=11 mask=ffffffffffff hit=1 resp=00001 expected=00001
+s=11 cmd=0 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s=11 cmd=1 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=01010 expected=01010
+s=11 cmd=2 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=00110 expected=00110
+s=11 cmd=3 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=00010 expected=00010
+s=11 cmd=4 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=10010 expected=10010
+s=11 cmd=5 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=01010 expected=01010
+s=11 cmd=6 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=00110 expected=00110
+s=11 cmd=7 addr=000000000000 pmp_a=00 mask=ffffffffffff hit=0 resp=10110 expected=10110
+- @HOME@/cex-review.PStZ5r4k/test/pmp.sv:18: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 49ps; walltime 0.000 s; speed 485.812 ns/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

@@ -1,0 +1,808 @@
+{
+  "version": 1,
+  "top": "PTWFilter",
+  "model_module": "PTWFilter",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/PTWFilter/DelayN_6.sv",
+    "checks/PTWFilter_checked.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv": "e37884910e9100bd741e90e35909f08aad0510adf0efd3b97f004cbaeb64c6ec",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv": "2974e300874a9b0873745582b8d995a81907d274866b97e143ae7787ee21ed25"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_env_hold",
+      "index": 0,
+      "kind": "assume",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1805:1",
+      "end_line": 1805,
+      "instance": "PTWFilter",
+      "label": "env_hold",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-INPUT] hold",
+      "statement": "env_hold: assume property (!stalled || reset || (io_tlb_req_0_valid && incoming==saved))",
+      "lean": {
+        "statement": "Model.p0_env_hold_constraint"
+      }
+    },
+    {
+      "id": "p1_goal_credit",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1807:1",
+      "end_line": 1807,
+      "instance": "PTWFilter",
+      "label": "goal_credit",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ACCEPT-READY] credit",
+      "statement": "goal_credit: assert property (io_tlb_req_0_ready == (counter<=7 || (counter==8 && !io_tlb_req_0_valid)))",
+      "lean": {
+        "statement": "Model.p1_goal_credit_safe",
+        "frame_predicate": "Model.p1_goal_credit_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_credit",
+        "trace": "RTL2LeanProofs.p1_goal_credit_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_credit_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_credit_bounded"
+      }
+    },
+    {
+      "id": "p2_goal_payload",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1809:1",
+      "end_line": 1809,
+      "instance": "PTWFilter",
+      "label": "goal_payload",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ENQ-PAYLOAD] payload",
+      "statement": "goal_payload: assert property (!run || !wrote || stored==queued)",
+      "lean": {
+        "statement": "Model.p2_goal_payload_safe",
+        "frame_predicate": "Model.p2_goal_payload_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_payload",
+        "trace": "RTL2LeanProofs.p2_goal_payload_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_payload_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_payload_bounded"
+      }
+    },
+    {
+      "id": "p3_goal_no_duplicate",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1811:1",
+      "end_line": 1811,
+      "instance": "PTWFilter",
+      "label": "goal_no_duplicate",
+      "description": "[FG-CORE/FC-FILTER/CK-DUP-FILTER] no duplicate",
+      "statement": "goal_no_duplicate: assert property (!run || !dup || !do_enq)",
+      "lean": {
+        "statement": "Model.p3_goal_no_duplicate_safe",
+        "frame_predicate": "Model.p3_goal_no_duplicate_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_no_duplicate",
+        "trace": "RTL2LeanProofs.p3_goal_no_duplicate_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_no_duplicate_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_no_duplicate_bounded"
+      }
+    },
+    {
+      "id": "p4_goal_head",
+      "index": 4,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1813:1",
+      "end_line": 1813,
+      "instance": "PTWFilter",
+      "label": "goal_head",
+      "description": "[FG-CORE/FC-ISSUE/CK-ISSUE-VALID] head",
+      "statement": "goal_head: assert property (!run || (io_ptw_req_0_valid == (vv[issPtr] && (issPtr!=enqPtr || mayFullIss) && inflight_counter!=8 && !issue_filtered) && (!io_ptw_req_0_valid || sent==front)))",
+      "lean": {
+        "statement": "Model.p4_goal_head_safe",
+        "frame_predicate": "Model.p4_goal_head_holds",
+        "theorem": "RTL2LeanProofs.p4_goal_head",
+        "trace": "RTL2LeanProofs.p4_goal_head_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p4_goal_head_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p4_goal_head_bounded"
+      }
+    },
+    {
+      "id": "p5_goal_strict_wait",
+      "index": 5,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1815:1",
+      "end_line": 1815,
+      "instance": "PTWFilter",
+      "label": "goal_strict_wait",
+      "description": "[FG-CORE/FC-ISSUE/CK-ISSUE-VALID] strict wait",
+      "statement": "goal_strict_wait: assert property (!run || !waitReq || (io_ptw_req_0_valid && sent==blocked))",
+      "lean": {
+        "statement": "Model.p5_goal_strict_wait_safe",
+        "frame_predicate": "Model.p5_goal_strict_wait_holds",
+        "theorem": "RTL2LeanProofs.p5_goal_strict_wait",
+        "trace": "RTL2LeanProofs.p5_goal_strict_wait_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p5_goal_strict_wait_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p5_goal_strict_wait_bounded"
+      }
+    },
+    {
+      "id": "p6_goal_balance",
+      "index": 6,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1817:1",
+      "end_line": 1817,
+      "instance": "PTWFilter",
+      "label": "goal_balance",
+      "description": "[FG-CORE/FC-ISSUE/CK-INFLIGHT-COUNT] balance",
+      "statement": "goal_balance: assert property (!run || {1'b0,inflight_counter}==expected)",
+      "lean": {
+        "statement": "Model.p6_goal_balance_safe",
+        "frame_predicate": "Model.p6_goal_balance_holds",
+        "theorem": "RTL2LeanProofs.p6_goal_balance",
+        "trace": "RTL2LeanProofs.p6_goal_balance_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p6_goal_balance_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p6_goal_balance_bounded"
+      }
+    },
+    {
+      "id": "p7_goal_limit",
+      "index": 7,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1819:1",
+      "end_line": 1819,
+      "instance": "PTWFilter",
+      "label": "goal_limit",
+      "description": "[FG-CORE/FC-ISSUE/CK-INFLIGHT-COUNT] limit",
+      "statement": "goal_limit: assert property (!run || inflight_counter<=8)",
+      "lean": {
+        "statement": "Model.p7_goal_limit_safe",
+        "frame_predicate": "Model.p7_goal_limit_holds",
+        "theorem": "RTL2LeanProofs.p7_goal_limit",
+        "trace": "RTL2LeanProofs.p7_goal_limit_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p7_goal_limit_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p7_goal_limit_bounded"
+      }
+    },
+    {
+      "id": "p8_goal_forward",
+      "index": 8,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1821:1",
+      "end_line": 1821,
+      "instance": "PTWFilter",
+      "label": "goal_forward",
+      "description": "[FG-CORE/FC-RESPONSE/CK-RESP-VALID] forward",
+      "statement": "goal_forward: assert property (!run || io_tlb_resp_valid==(hadHit && !d2))",
+      "lean": {
+        "statement": "Model.p8_goal_forward_safe",
+        "frame_predicate": "Model.p8_goal_forward_holds",
+        "theorem": "RTL2LeanProofs.p8_goal_forward",
+        "trace": "RTL2LeanProofs.p8_goal_forward_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p8_goal_forward_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p8_goal_forward_bounded"
+      }
+    },
+    {
+      "id": "p9_goal_data",
+      "index": 9,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1823:1",
+      "end_line": 1823,
+      "instance": "PTWFilter",
+      "label": "goal_data",
+      "description": "[FG-CORE/FC-RESPONSE/CK-RESP-DATA] data",
+      "statement": "goal_data: assert property (!run || !io_tlb_resp_valid || prior=={io_tlb_resp_bits_data_s2xlate,io_tlb_resp_bits_data_s1_entry_tag,io_tlb_resp_bits_data_s1_entry_asid,io_tlb_resp_bits_data_s1_entry_vmid,io_tlb_resp_bits_data_s1_entry_n,io_tlb_resp_bits_data_s1_entry_pbmt,io_tlb_resp_bits_data_s1_entry_perm_d,io_tlb_resp_bits_data_s1_entry_perm_a,io_tlb_resp_bits_data_s1_entry_perm_g,io_tlb_resp_bits_data_s1_entry_perm_u,io_tlb_resp_bits_data_s1_entry_perm_x,io_tlb_resp_bits_data_s1_entry_perm_w,io_tlb_resp_bits_data_s1_entry_perm_r,io_tlb_resp_bits_data_s1_entry_level,io_tlb_resp_bits_data_s1_entry_v,io_tlb_resp_bits_data_s1_entry_ppn,io_tlb_resp_bits_data_s1_addr_low,io_tlb_resp_bits_data_s1_ppn_low_0,io_tlb_resp_bits_data_s1_ppn_low_1,io_tlb_resp_bits_data_s1_ppn_low_2,io_tlb_resp_bits_data_s1_ppn_low_3,io_tlb_resp_bits_data_s1_ppn_low_4,io_tlb_resp_bits_data_s1_ppn_low_5,io_tlb_resp_bits_data_s1_ppn_low_6,io_tlb_resp_bits_data_s1_ppn_low_7,io_tlb_resp_bits_data_s1_valididx_0,io_tlb_resp_bits_data_s1_valididx_1,io_tlb_resp_bits_data_s1_valididx_2,io_tlb_resp_bits_data_s1_valididx_3,io_tlb_resp_bits_data_s1_valididx_4,io_tlb_resp_bits_data_s1_valididx_5,io_tlb_resp_bits_data_s1_valididx_6,io_tlb_resp_bits_data_s1_valididx_7,io_tlb_resp_bits_data_s1_pteidx_0,io_tlb_resp_bits_data_s1_pteidx_1,io_tlb_resp_bits_data_s1_pteidx_2,io_tlb_resp_bits_data_s1_pteidx_3,io_tlb_resp_bits_data_s1_pteidx_4,io_tlb_resp_bits_data_s1_pteidx_5,io_tlb_resp_bits_data_s1_pteidx_6,io_tlb_resp_bits_data_s1_pteidx_7,io_tlb_resp_bits_data_s1_pf,io_tlb_resp_bits_data_s1_af,io_tlb_resp_bits_data_s2_entry_tag,io_tlb_resp_bits_data_s2_entry_vmid,io_tlb_resp_bits_data_s2_entry_n,io_tlb_resp_bits_data_s2_entry_pbmt,io_tlb_resp_bits_data_s2_entry_ppn,io_tlb_resp_bits_data_s2_entry_perm_d,io_tlb_resp_bits_data_s2_entry_perm_a,io_tlb_resp_bits_data_s2_entry_perm_x,io_tlb_resp_bits_data_s2_entry_perm_w,io_tlb_resp_bits_data_s2_entry_perm_r,io_tlb_resp_bits_data_s2_entry_level,io_tlb_resp_bits_data_s2_gpf,io_tlb_resp_bits_data_s2_gaf})",
+      "lean": {
+        "statement": "Model.p9_goal_data_safe",
+        "frame_predicate": "Model.p9_goal_data_holds",
+        "theorem": "RTL2LeanProofs.p9_goal_data",
+        "trace": "RTL2LeanProofs.p9_goal_data_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p9_goal_data_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p9_goal_data_bounded"
+      }
+    },
+    {
+      "id": "p10_goal_clear",
+      "index": 10,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1825:1",
+      "end_line": 1825,
+      "instance": "PTWFilter",
+      "label": "goal_clear",
+      "description": "[FG-CORE/FC-RESPONSE/CK-RESP-DATA] clear",
+      "statement": "goal_clear: assert property (!run || !(|(vv & cleared)))",
+      "lean": {
+        "statement": "Model.p10_goal_clear_safe",
+        "frame_predicate": "Model.p10_goal_clear_holds",
+        "theorem": "RTL2LeanProofs.p10_goal_clear",
+        "trace": "RTL2LeanProofs.p10_goal_clear_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p10_goal_clear_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p10_goal_clear_bounded"
+      }
+    },
+    {
+      "id": "p11_goal_priority",
+      "index": 11,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1827:1",
+      "end_line": 1827,
+      "instance": "PTWFilter",
+      "label": "goal_priority",
+      "description": "[FG-CORE/FC-RESPONSE/CK-GETGPA] priority",
+      "statement": "goal_priority: assert property (!run || !io_tlb_resp_valid || io_tlb_resp_bits_data_getGpa==gpa)",
+      "lean": {
+        "statement": "Model.p11_goal_priority_safe",
+        "frame_predicate": "Model.p11_goal_priority_holds",
+        "theorem": "RTL2LeanProofs.p11_goal_priority",
+        "trace": "RTL2LeanProofs.p11_goal_priority_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p11_goal_priority_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p11_goal_priority_bounded"
+      }
+    },
+    {
+      "id": "p12_goal_timing",
+      "index": 12,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1829:1",
+      "end_line": 1829,
+      "instance": "PTWFilter",
+      "label": "goal_timing",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH] timing",
+      "statement": "goal_timing: assert property (!run || (flushNow==d2 && (!d2 || !io_tlb_resp_valid)))",
+      "lean": {
+        "statement": "Model.p12_goal_timing_safe",
+        "frame_predicate": "Model.p12_goal_timing_holds",
+        "theorem": "RTL2LeanProofs.p12_goal_timing",
+        "trace": "RTL2LeanProofs.p12_goal_timing_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p12_goal_timing_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p12_goal_timing_bounded"
+      }
+    },
+    {
+      "id": "p13_goal_purge",
+      "index": 13,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1831:1",
+      "end_line": 1831,
+      "instance": "PTWFilter",
+      "label": "goal_purge",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH] purge",
+      "statement": "goal_purge: assert property (!cancelled || emptyState)",
+      "lean": {
+        "statement": "Model.p13_goal_purge_safe",
+        "frame_predicate": "Model.p13_goal_purge_holds",
+        "theorem": "RTL2LeanProofs.p13_goal_purge",
+        "trace": "RTL2LeanProofs.p13_goal_purge_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p13_goal_purge_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p13_goal_purge_bounded"
+      }
+    },
+    {
+      "id": "p14_goal_no_stale",
+      "index": 14,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1833:1",
+      "end_line": 1833,
+      "instance": "PTWFilter",
+      "label": "goal_no_stale",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH] no stale",
+      "statement": "goal_no_stale: assert property (!cancelled || !io_tlb_resp_valid)",
+      "lean": {
+        "statement": "Model.p14_goal_no_stale_safe",
+        "frame_predicate": "Model.p14_goal_no_stale_holds",
+        "theorem": "RTL2LeanProofs.p14_goal_no_stale",
+        "trace": "RTL2LeanProofs.p14_goal_no_stale_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p14_goal_no_stale_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p14_goal_no_stale_bounded"
+      }
+    },
+    {
+      "id": "p15_goal_reset_state",
+      "index": 15,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1835:1",
+      "end_line": 1835,
+      "instance": "PTWFilter",
+      "label": "goal_reset_state",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET] reset state",
+      "statement": "goal_reset_state: assert property (!wasReset || (emptyState && !io_tlb_resp_valid))",
+      "lean": {
+        "statement": "Model.p15_goal_reset_state_safe",
+        "frame_predicate": "Model.p15_goal_reset_state_holds",
+        "theorem": "RTL2LeanProofs.p15_goal_reset_state",
+        "trace": "RTL2LeanProofs.p15_goal_reset_state_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p15_goal_reset_state_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p15_goal_reset_state_bounded"
+      }
+    },
+    {
+      "id": "p16_goal_context0",
+      "index": 16,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1837:1",
+      "end_line": 1840,
+      "instance": "PTWFilter",
+      "label": "goal_context0",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context0",
+      "statement": "goal_context0: assert property (!run || !io_ptw_resp_valid || !hits[0] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p16_goal_context0_safe",
+        "frame_predicate": "Model.p16_goal_context0_holds",
+        "theorem": "RTL2LeanProofs.p16_goal_context0",
+        "trace": "RTL2LeanProofs.p16_goal_context0_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p16_goal_context0_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p16_goal_context0_bounded"
+      }
+    },
+    {
+      "id": "p17_goal_context1",
+      "index": 17,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1842:1",
+      "end_line": 1845,
+      "instance": "PTWFilter",
+      "label": "goal_context1",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context1",
+      "statement": "goal_context1: assert property (!run || !io_ptw_resp_valid || !hits[1] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p17_goal_context1_safe",
+        "frame_predicate": "Model.p17_goal_context1_holds",
+        "theorem": "RTL2LeanProofs.p17_goal_context1",
+        "trace": "RTL2LeanProofs.p17_goal_context1_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p17_goal_context1_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p17_goal_context1_bounded"
+      }
+    },
+    {
+      "id": "p18_goal_context2",
+      "index": 18,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1847:1",
+      "end_line": 1850,
+      "instance": "PTWFilter",
+      "label": "goal_context2",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context2",
+      "statement": "goal_context2: assert property (!run || !io_ptw_resp_valid || !hits[2] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p18_goal_context2_safe",
+        "frame_predicate": "Model.p18_goal_context2_holds",
+        "theorem": "RTL2LeanProofs.p18_goal_context2",
+        "trace": "RTL2LeanProofs.p18_goal_context2_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p18_goal_context2_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p18_goal_context2_bounded"
+      }
+    },
+    {
+      "id": "p19_goal_context3",
+      "index": 19,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1852:1",
+      "end_line": 1855,
+      "instance": "PTWFilter",
+      "label": "goal_context3",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context3",
+      "statement": "goal_context3: assert property (!run || !io_ptw_resp_valid || !hits[3] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p19_goal_context3_safe",
+        "frame_predicate": "Model.p19_goal_context3_holds",
+        "theorem": "RTL2LeanProofs.p19_goal_context3",
+        "trace": "RTL2LeanProofs.p19_goal_context3_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p19_goal_context3_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p19_goal_context3_bounded"
+      }
+    },
+    {
+      "id": "p20_goal_context4",
+      "index": 20,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1857:1",
+      "end_line": 1860,
+      "instance": "PTWFilter",
+      "label": "goal_context4",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context4",
+      "statement": "goal_context4: assert property (!run || !io_ptw_resp_valid || !hits[4] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p20_goal_context4_safe",
+        "frame_predicate": "Model.p20_goal_context4_holds",
+        "theorem": "RTL2LeanProofs.p20_goal_context4",
+        "trace": "RTL2LeanProofs.p20_goal_context4_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p20_goal_context4_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p20_goal_context4_bounded"
+      }
+    },
+    {
+      "id": "p21_goal_context5",
+      "index": 21,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1862:1",
+      "end_line": 1865,
+      "instance": "PTWFilter",
+      "label": "goal_context5",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context5",
+      "statement": "goal_context5: assert property (!run || !io_ptw_resp_valid || !hits[5] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p21_goal_context5_safe",
+        "frame_predicate": "Model.p21_goal_context5_holds",
+        "theorem": "RTL2LeanProofs.p21_goal_context5",
+        "trace": "RTL2LeanProofs.p21_goal_context5_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p21_goal_context5_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p21_goal_context5_bounded"
+      }
+    },
+    {
+      "id": "p22_goal_context6",
+      "index": 22,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1867:1",
+      "end_line": 1870,
+      "instance": "PTWFilter",
+      "label": "goal_context6",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context6",
+      "statement": "goal_context6: assert property (!run || !io_ptw_resp_valid || !hits[6] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p22_goal_context6_safe",
+        "frame_predicate": "Model.p22_goal_context6_holds",
+        "theorem": "RTL2LeanProofs.p22_goal_context6",
+        "trace": "RTL2LeanProofs.p22_goal_context6_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p22_goal_context6_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p22_goal_context6_bounded"
+      }
+    },
+    {
+      "id": "p23_goal_context7",
+      "index": 23,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1872:1",
+      "end_line": 1875,
+      "instance": "PTWFilter",
+      "label": "goal_context7",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] context7",
+      "statement": "goal_context7: assert property (!run || !io_ptw_resp_valid || !hits[7] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "lean": {
+        "statement": "Model.p23_goal_context7_safe",
+        "frame_predicate": "Model.p23_goal_context7_holds",
+        "theorem": "RTL2LeanProofs.p23_goal_context7",
+        "trace": "RTL2LeanProofs.p23_goal_context7_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p23_goal_context7_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p23_goal_context7_bounded"
+      }
+    },
+    {
+      "id": "p24_goal_empty",
+      "index": 24,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1877:1",
+      "end_line": 1877,
+      "instance": "PTWFilter",
+      "label": "goal_empty",
+      "description": "[FG-CORE/FC-ACCEPT/CK-COVER-BOUNDARY] empty",
+      "statement": "goal_empty: cover property (run && accept && counter==0)",
+      "lean": {
+        "statement": "Model.p24_goal_empty_reachable",
+        "frame_predicate": "Model.p24_goal_empty_hit",
+        "theorem": "RTL2LeanProofs.p24_goal_empty",
+        "trace": "RTL2LeanProofs.p24_goal_empty_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p25_goal_near",
+      "index": 25,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1879:1",
+      "end_line": 1879,
+      "instance": "PTWFilter",
+      "label": "goal_near",
+      "description": "[FG-CORE/FC-ACCEPT/CK-COVER-BOUNDARY] near",
+      "statement": "goal_near: cover property (run && accept && counter==7)",
+      "lean": {
+        "statement": "Model.p25_goal_near_reachable",
+        "frame_predicate": "Model.p25_goal_near_hit",
+        "theorem": "RTL2LeanProofs.p25_goal_near",
+        "trace": "RTL2LeanProofs.p25_goal_near_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p26_goal_full",
+      "index": 26,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1881:1",
+      "end_line": 1881,
+      "instance": "PTWFilter",
+      "label": "goal_full",
+      "description": "[FG-CORE/FC-ACCEPT/CK-COVER-BOUNDARY] full",
+      "statement": "goal_full: cover property (run && counter==8 && wrote)",
+      "lean": {
+        "statement": "Model.p26_goal_full_reachable",
+        "frame_predicate": "Model.p26_goal_full_hit",
+        "theorem": "RTL2LeanProofs.p26_goal_full",
+        "trace": "RTL2LeanProofs.p26_goal_full_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p27_goal_full_accept",
+      "index": 27,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1883:1",
+      "end_line": 1883,
+      "instance": "PTWFilter",
+      "label": "goal_full_accept",
+      "description": "[FG-CORE/FC-ACCEPT/CK-COVER-BOUNDARY] full accept",
+      "statement": "goal_full_accept: cover property (run && accept && counter==8)",
+      "lean": {
+        "statement": "Model.p27_goal_full_accept_reachable",
+        "frame_predicate": "Model.p27_goal_full_accept_hit",
+        "theorem": "RTL2LeanProofs.p27_goal_full_accept",
+        "trace": "RTL2LeanProofs.p27_goal_full_accept_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p28_goal_wait",
+      "index": 28,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1885:1",
+      "end_line": 1885,
+      "instance": "PTWFilter",
+      "label": "goal_wait",
+      "description": "[FG-CORE/FC-ISSUE/CK-COVER-BACKPRESSURE] wait",
+      "statement": "goal_wait: cover property (run && io_ptw_req_0_valid && !io_ptw_req_0_ready)",
+      "lean": {
+        "statement": "Model.p28_goal_wait_reachable",
+        "frame_predicate": "Model.p28_goal_wait_hit",
+        "theorem": "RTL2LeanProofs.p28_goal_wait",
+        "trace": "RTL2LeanProofs.p28_goal_wait_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p29_goal_queue",
+      "index": 29,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1887:1",
+      "end_line": 1887,
+      "instance": "PTWFilter",
+      "label": "goal_queue",
+      "description": "[FG-CORE/FC-FILTER/CK-COVER-FILTER] queue",
+      "statement": "goal_queue: cover property (run && dup && !do_enq)",
+      "lean": {
+        "statement": "Model.p29_goal_queue_reachable",
+        "frame_predicate": "Model.p29_goal_queue_hit",
+        "theorem": "RTL2LeanProofs.p29_goal_queue",
+        "trace": "RTL2LeanProofs.p29_goal_queue_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p30_goal_recent",
+      "index": 30,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1889:1",
+      "end_line": 1889,
+      "instance": "PTWFilter",
+      "label": "goal_recent",
+      "description": "[FG-CORE/FC-FILTER/CK-COVER-FILTER] recent",
+      "statement": "goal_recent: cover property (run && accept && io_tlb_resp_valid && io_tlb_req_0_bits_vpn==0 && io_tlb_req_0_bits_s2xlate==0 && io_tlb_resp_bits_data_s2xlate==0 && io_tlb_resp_bits_data_s1_entry_tag==0 && io_tlb_resp_bits_data_s1_valididx_0 && (io_tlb_resp_bits_data_s1_entry_perm_g || io_tlb_resp_bits_data_s1_entry_asid==io_csr_satp_asid))",
+      "lean": {
+        "statement": "Model.p30_goal_recent_reachable",
+        "frame_predicate": "Model.p30_goal_recent_hit",
+        "theorem": "RTL2LeanProofs.p30_goal_recent",
+        "trace": "RTL2LeanProofs.p30_goal_recent_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p31_goal_pass",
+      "index": 31,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1891:1",
+      "end_line": 1891,
+      "instance": "PTWFilter",
+      "label": "goal_pass",
+      "description": "[FG-CORE/FC-FILTER/CK-COVER-FILTER] pass",
+      "statement": "goal_pass: cover property (run && accepted && do_enq)",
+      "lean": {
+        "statement": "Model.p31_goal_pass_reachable",
+        "frame_predicate": "Model.p31_goal_pass_hit",
+        "theorem": "RTL2LeanProofs.p31_goal_pass",
+        "trace": "RTL2LeanProofs.p31_goal_pass_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p32_goal_flush0",
+      "index": 32,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1893:1",
+      "end_line": 1893,
+      "instance": "PTWFilter",
+      "label": "goal_flush0",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-RECOVERY] flush0",
+      "statement": "goal_flush0: cover property (run && d2 && flushNow && inflight_counter==0)",
+      "lean": {
+        "statement": "Model.p32_goal_flush0_reachable",
+        "frame_predicate": "Model.p32_goal_flush0_hit",
+        "theorem": "RTL2LeanProofs.p32_goal_flush0",
+        "trace": "RTL2LeanProofs.p32_goal_flush0_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p33_goal_flush1",
+      "index": 33,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1895:1",
+      "end_line": 1895,
+      "instance": "PTWFilter",
+      "label": "goal_flush1",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-RECOVERY] flush1",
+      "statement": "goal_flush1: cover property (run && d2 && flushNow && inflight_counter==1)",
+      "lean": {
+        "statement": "Model.p33_goal_flush1_reachable",
+        "frame_predicate": "Model.p33_goal_flush1_hit",
+        "theorem": "RTL2LeanProofs.p33_goal_flush1",
+        "trace": "RTL2LeanProofs.p33_goal_flush1_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p34_goal_flush8",
+      "index": 34,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1897:1",
+      "end_line": 1897,
+      "instance": "PTWFilter",
+      "label": "goal_flush8",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-RECOVERY] flush8",
+      "statement": "goal_flush8: cover property (run && d2 && flushNow && inflight_counter==8)",
+      "lean": {
+        "statement": "Model.p34_goal_flush8_reachable",
+        "frame_predicate": "Model.p34_goal_flush8_hit",
+        "theorem": "RTL2LeanProofs.p34_goal_flush8",
+        "trace": "RTL2LeanProofs.p34_goal_flush8_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p35_goal_collision",
+      "index": 35,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1899:1",
+      "end_line": 1899,
+      "instance": "PTWFilter",
+      "label": "goal_collision",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH] collision",
+      "statement": "goal_collision: cover property (run && d2 && io_ptw_resp_valid && |hits)",
+      "lean": {
+        "statement": "Model.p35_goal_collision_reachable",
+        "frame_predicate": "Model.p35_goal_collision_hit",
+        "theorem": "RTL2LeanProofs.p35_goal_collision",
+        "trace": "RTL2LeanProofs.p35_goal_collision_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p36_goal_gpa_hit",
+      "index": 36,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1901:1",
+      "end_line": 1901,
+      "instance": "PTWFilter",
+      "label": "goal_gpa_hit",
+      "description": "[FG-CORE/FC-RESPONSE/CK-GETGPA] gpa hit",
+      "statement": "goal_gpa_hit: cover property (run && io_tlb_resp_valid && io_tlb_resp_bits_data_getGpa)",
+      "lean": {
+        "statement": "Model.p36_goal_gpa_hit_reachable",
+        "frame_predicate": "Model.p36_goal_gpa_hit_hit",
+        "theorem": "RTL2LeanProofs.p36_goal_gpa_hit",
+        "trace": "RTL2LeanProofs.p36_goal_gpa_hit_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p37_goal_miss",
+      "index": 37,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1903:1",
+      "end_line": 1903,
+      "instance": "PTWFilter",
+      "label": "goal_miss",
+      "description": "[FG-CORE/FC-RESPONSE/CK-RESP-VALID] miss",
+      "statement": "goal_miss: cover property (run && io_ptw_resp_valid && !(|hits) && |vv)",
+      "lean": {
+        "statement": "Model.p37_goal_miss_reachable",
+        "frame_predicate": "Model.p37_goal_miss_hit",
+        "theorem": "RTL2LeanProofs.p37_goal_miss",
+        "trace": "RTL2LeanProofs.p37_goal_miss_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p38_goal_both",
+      "index": 38,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1905:1",
+      "end_line": 1905,
+      "instance": "PTWFilter",
+      "label": "goal_both",
+      "description": "[FG-CORE/FC-ISSUE/CK-INFLIGHT-COUNT] both",
+      "statement": "goal_both: cover property (run && issue && io_ptw_resp_valid)",
+      "lean": {
+        "statement": "Model.p38_goal_both_reachable",
+        "frame_predicate": "Model.p38_goal_both_hit",
+        "theorem": "RTL2LeanProofs.p38_goal_both",
+        "trace": "RTL2LeanProofs.p38_goal_both_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p39_goal_global",
+      "index": 39,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1907:1",
+      "end_line": 1907,
+      "instance": "PTWFilter",
+      "label": "goal_global",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-LIVE] global",
+      "statement": "goal_global: cover property (run && io_ptw_resp_valid && |hits && io_ptw_resp_bits_s1_entry_perm_g && io_ptw_resp_bits_s1_entry_asid!=io_csr_satp_asid)",
+      "lean": {
+        "statement": "Model.p39_goal_global_reachable",
+        "frame_predicate": "Model.p39_goal_global_hit",
+        "theorem": "RTL2LeanProofs.p39_goal_global",
+        "trace": "RTL2LeanProofs.p39_goal_global_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

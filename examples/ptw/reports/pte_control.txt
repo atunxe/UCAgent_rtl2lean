@@ -1,0 +1,4 @@
+original free vpn 0x10 ppn_hi 0x20000 X 0 1
+original held vpn 0x10 ppn_hi 0x0 X 0 0
+context free vpn 0x8 ppn_hi 0x20000 X 0 1
+context held vpn 0x8 ppn_hi 0x0 X 0 0

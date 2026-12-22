@@ -1,0 +1,86 @@
+{
+  "component": "ptwfilter",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "候选消除了旧回填及第九笔丢失。冲刷后迟到返回仍令计数从 0 变为 15，等待请求仍可被撤销。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "N01",
+    "N02"
+  ],
+  "disposition_ids": [
+    "X04",
+    "X05"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "N01",
+      "component": "ptwfilter",
+      "category": "open",
+      "check": "CK-INFLIGHT-COUNT",
+      "title": "冲刷后迟到的返回使在途计数下溢",
+      "status": "候选仍复现",
+      "observation": "t6 已发出一笔，t8 冲刷清空，t9 旧返回到达且计数为 0，t10 变成 15，超过容量 8。原版和候选版一致。",
+      "assessment": "没有请求握手而响应有效时就减一。冲刷清零后没有区分返回所属代次。两条断言来自同一轨迹。 先确认父级能否隔离旧响应。允许迟到时按已发事务认领，覆盖旧返回与新发同拍、同键重用和 0–8 上界。",
+      "rtl": "PTWFilter:1081,1343-1360",
+      "scala": "Repeater:487-496,648-658",
+      "evidence": [
+        "reports/replay/ptwfilter/rtl/p6_goal_balance.txt",
+        "reports/replay/ptwfilter/candidate/p6_goal_balance.txt",
+        "reports/replay/ptwfilter/rtl/p7_goal_limit.txt",
+        "reports/replay/ptwfilter/candidate/p7_goal_limit.txt"
+      ]
+    },
+    {
+      "id": "N02",
+      "component": "ptwfilter",
+      "category": "open",
+      "check": "CK-ISSUE-VALID",
+      "title": "冲刷解除前的等待请求被撤销",
+      "status": "候选仍复现",
+      "observation": "t6–8 的 valid=1、ready=0，t8 冲刷生效，t9 未握手就撤销 valid。两版一致。",
+      "assessment": "发射依赖有效槽和指针。冲刷会清空队列，严格保持断言仍要求继续呈现。 定义取消与保持的优先级。分别检查无冲刷背压保持和合法取消后不会完成旧请求。",
+      "rtl": "PTWFilter:1057,1343-1350,1765",
+      "scala": "Repeater:581-585,648-658",
+      "evidence": [
+        "reports/replay/ptwfilter/rtl/p5_goal_strict_wait.txt",
+        "reports/replay/ptwfilter/candidate/p5_goal_strict_wait.txt"
+      ]
+    },
+    {
+      "id": "X04",
+      "component": "ptwfilter",
+      "category": "disposition",
+      "check": "CK-ENQ-PAYLOAD",
+      "title": "CK-ENQ-PAYLOAD",
+      "status": "候选定向通过",
+      "observation": "原来接收 9 发出 8，预留槽位后接收 9 发出 9。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    },
+    {
+      "id": "X05",
+      "component": "ptwfilter",
+      "category": "disposition",
+      "check": "CK-FLUSH",
+      "title": "CK-FLUSH",
+      "status": "候选定向通过",
+      "observation": "冲刷沿匹配的旧返回在 t9 不再产生有效回填。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/replay/ptwfilter/candidate/p14_goal_no_stale.txt",
+        "reports/remap.csv",
+        "reports/combined.csv"
+      ]
+    }
+  ]
+}

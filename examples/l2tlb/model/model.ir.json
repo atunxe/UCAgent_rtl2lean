@@ -1,0 +1,2203 @@
+{
+  "version": 1,
+  "top": "Gate",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "inputs": [
+    {
+      "name": "_mem_arb_io_out_bits_addr",
+      "bits": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "_mem_arb_io_out_bits_id",
+      "bits": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "_mem_arb_io_out_valid",
+      "bits": [
+        7
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "auto_out_a_ready",
+      "bits": [
+        6
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "flush",
+      "bits": [
+        5
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_wfi_wfiReq",
+      "bits": [
+        4
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "reset",
+      "bits": [
+        3
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "waiting",
+      "bits": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "auto_out_a_bits_address",
+      "bits": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "auto_out_a_bits_source",
+      "bits": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "auto_out_a_valid",
+      "bits": [
+        77
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_wfi_wfiSafe",
+      "bits": [
+        76
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "registers": [
+    {
+      "bit": 76,
+      "next": 119,
+      "init": null,
+      "aliases": [
+        {
+          "name": "io_wfi_wfiSafe",
+          "index": 0
+        },
+        {
+          "name": "io_wfi_wfiSafe_delay.REG",
+          "index": 0
+        },
+        {
+          "name": "io_wfi_wfiSafe_delay.io_out",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 78,
+      "next": 28,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 20
+        }
+      ]
+    },
+    {
+      "bit": 79,
+      "next": 29,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 21
+        }
+      ]
+    },
+    {
+      "bit": 80,
+      "next": 30,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 22
+        }
+      ]
+    },
+    {
+      "bit": 81,
+      "next": 31,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 23
+        }
+      ]
+    },
+    {
+      "bit": 82,
+      "next": 32,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 24
+        }
+      ]
+    },
+    {
+      "bit": 83,
+      "next": 33,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 25
+        }
+      ]
+    },
+    {
+      "bit": 84,
+      "next": 34,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 26
+        }
+      ]
+    },
+    {
+      "bit": 85,
+      "next": 35,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 27
+        }
+      ]
+    },
+    {
+      "bit": 86,
+      "next": 36,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 28
+        }
+      ]
+    },
+    {
+      "bit": 87,
+      "next": 37,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 29
+        }
+      ]
+    },
+    {
+      "bit": 88,
+      "next": 38,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 30
+        }
+      ]
+    },
+    {
+      "bit": 89,
+      "next": 39,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 31
+        }
+      ]
+    },
+    {
+      "bit": 90,
+      "next": 40,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 32
+        }
+      ]
+    },
+    {
+      "bit": 91,
+      "next": 41,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 33
+        }
+      ]
+    },
+    {
+      "bit": 92,
+      "next": 42,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 34
+        }
+      ]
+    },
+    {
+      "bit": 93,
+      "next": 43,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 35
+        }
+      ]
+    },
+    {
+      "bit": 94,
+      "next": 44,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 36
+        }
+      ]
+    },
+    {
+      "bit": 95,
+      "next": 45,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 37
+        }
+      ]
+    },
+    {
+      "bit": 96,
+      "next": 46,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 38
+        }
+      ]
+    },
+    {
+      "bit": 97,
+      "next": 47,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 39
+        }
+      ]
+    },
+    {
+      "bit": 98,
+      "next": 48,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 40
+        }
+      ]
+    },
+    {
+      "bit": 99,
+      "next": 49,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 41
+        }
+      ]
+    },
+    {
+      "bit": 100,
+      "next": 50,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 42
+        }
+      ]
+    },
+    {
+      "bit": 101,
+      "next": 51,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 43
+        }
+      ]
+    },
+    {
+      "bit": 102,
+      "next": 52,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 44
+        }
+      ]
+    },
+    {
+      "bit": 103,
+      "next": 53,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 45
+        }
+      ]
+    },
+    {
+      "bit": 104,
+      "next": 54,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 46
+        }
+      ]
+    },
+    {
+      "bit": 105,
+      "next": 55,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 47
+        }
+      ]
+    },
+    {
+      "bit": 106,
+      "next": 56,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 48
+        }
+      ]
+    },
+    {
+      "bit": 107,
+      "next": 57,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 49
+        }
+      ]
+    },
+    {
+      "bit": 108,
+      "next": 58,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 50
+        }
+      ]
+    },
+    {
+      "bit": 109,
+      "next": 59,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 51
+        }
+      ]
+    },
+    {
+      "bit": 111,
+      "next": 110,
+      "init": 0,
+      "aliases": [
+        {
+          "name": "withdrawn",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 113,
+      "next": 112,
+      "init": 0,
+      "aliases": [
+        {
+          "name": "due",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 115,
+      "next": 114,
+      "init": 0,
+      "aliases": [
+        {
+          "name": "asked",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 117,
+      "next": 116,
+      "init": 0,
+      "aliases": [
+        {
+          "name": "stalled",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 118,
+      "next": 4,
+      "init": null,
+      "aliases": [
+        {
+          "name": "_wfiReq_delay_io_out",
+          "index": 0
+        },
+        {
+          "name": "wfiReq_delay.REG",
+          "index": 0
+        },
+        {
+          "name": "wfiReq_delay.io_out",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 120,
+      "next": "0",
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "bit": 121,
+      "next": "0",
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "bit": 122,
+      "next": "0",
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "bit": 123,
+      "next": "0",
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 3
+        }
+      ]
+    },
+    {
+      "bit": 124,
+      "next": "0",
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 4
+        }
+      ]
+    },
+    {
+      "bit": 125,
+      "next": "0",
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 5
+        }
+      ]
+    },
+    {
+      "bit": 126,
+      "next": 14,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 6
+        }
+      ]
+    },
+    {
+      "bit": 127,
+      "next": 15,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 7
+        }
+      ]
+    },
+    {
+      "bit": 128,
+      "next": 16,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 8
+        }
+      ]
+    },
+    {
+      "bit": 129,
+      "next": 17,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 9
+        }
+      ]
+    },
+    {
+      "bit": 130,
+      "next": 18,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 10
+        }
+      ]
+    },
+    {
+      "bit": 131,
+      "next": 19,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 11
+        }
+      ]
+    },
+    {
+      "bit": 132,
+      "next": 20,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 12
+        }
+      ]
+    },
+    {
+      "bit": 133,
+      "next": 21,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 13
+        }
+      ]
+    },
+    {
+      "bit": 134,
+      "next": 22,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 14
+        }
+      ]
+    },
+    {
+      "bit": 135,
+      "next": 23,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 15
+        }
+      ]
+    },
+    {
+      "bit": 136,
+      "next": 24,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 16
+        }
+      ]
+    },
+    {
+      "bit": 137,
+      "next": 25,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 17
+        }
+      ]
+    },
+    {
+      "bit": 138,
+      "next": 26,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 18
+        }
+      ]
+    },
+    {
+      "bit": 139,
+      "next": 27,
+      "init": null,
+      "aliases": [
+        {
+          "name": "payload",
+          "index": 19
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "bit": 147,
+      "op": "or",
+      "args": [
+        60,
+        61
+      ]
+    },
+    {
+      "bit": 155,
+      "op": "xor",
+      "args": [
+        126,
+        14
+      ]
+    },
+    {
+      "bit": 156,
+      "op": "xor",
+      "args": [
+        127,
+        15
+      ]
+    },
+    {
+      "bit": 157,
+      "op": "xor",
+      "args": [
+        128,
+        16
+      ]
+    },
+    {
+      "bit": 158,
+      "op": "xor",
+      "args": [
+        129,
+        17
+      ]
+    },
+    {
+      "bit": 159,
+      "op": "xor",
+      "args": [
+        130,
+        18
+      ]
+    },
+    {
+      "bit": 160,
+      "op": "xor",
+      "args": [
+        131,
+        19
+      ]
+    },
+    {
+      "bit": 161,
+      "op": "xor",
+      "args": [
+        132,
+        20
+      ]
+    },
+    {
+      "bit": 162,
+      "op": "xor",
+      "args": [
+        133,
+        21
+      ]
+    },
+    {
+      "bit": 163,
+      "op": "xor",
+      "args": [
+        134,
+        22
+      ]
+    },
+    {
+      "bit": 164,
+      "op": "xor",
+      "args": [
+        135,
+        23
+      ]
+    },
+    {
+      "bit": 165,
+      "op": "xor",
+      "args": [
+        136,
+        24
+      ]
+    },
+    {
+      "bit": 166,
+      "op": "xor",
+      "args": [
+        137,
+        25
+      ]
+    },
+    {
+      "bit": 167,
+      "op": "xor",
+      "args": [
+        138,
+        26
+      ]
+    },
+    {
+      "bit": 168,
+      "op": "xor",
+      "args": [
+        139,
+        27
+      ]
+    },
+    {
+      "bit": 169,
+      "op": "xor",
+      "args": [
+        78,
+        28
+      ]
+    },
+    {
+      "bit": 170,
+      "op": "xor",
+      "args": [
+        79,
+        29
+      ]
+    },
+    {
+      "bit": 171,
+      "op": "xor",
+      "args": [
+        80,
+        30
+      ]
+    },
+    {
+      "bit": 172,
+      "op": "xor",
+      "args": [
+        81,
+        31
+      ]
+    },
+    {
+      "bit": 173,
+      "op": "xor",
+      "args": [
+        82,
+        32
+      ]
+    },
+    {
+      "bit": 174,
+      "op": "xor",
+      "args": [
+        83,
+        33
+      ]
+    },
+    {
+      "bit": 175,
+      "op": "xor",
+      "args": [
+        84,
+        34
+      ]
+    },
+    {
+      "bit": 176,
+      "op": "xor",
+      "args": [
+        85,
+        35
+      ]
+    },
+    {
+      "bit": 177,
+      "op": "xor",
+      "args": [
+        86,
+        36
+      ]
+    },
+    {
+      "bit": 178,
+      "op": "xor",
+      "args": [
+        87,
+        37
+      ]
+    },
+    {
+      "bit": 179,
+      "op": "xor",
+      "args": [
+        88,
+        38
+      ]
+    },
+    {
+      "bit": 180,
+      "op": "xor",
+      "args": [
+        89,
+        39
+      ]
+    },
+    {
+      "bit": 181,
+      "op": "xor",
+      "args": [
+        90,
+        40
+      ]
+    },
+    {
+      "bit": 182,
+      "op": "xor",
+      "args": [
+        91,
+        41
+      ]
+    },
+    {
+      "bit": 183,
+      "op": "xor",
+      "args": [
+        92,
+        42
+      ]
+    },
+    {
+      "bit": 184,
+      "op": "xor",
+      "args": [
+        93,
+        43
+      ]
+    },
+    {
+      "bit": 185,
+      "op": "xor",
+      "args": [
+        94,
+        44
+      ]
+    },
+    {
+      "bit": 186,
+      "op": "xor",
+      "args": [
+        95,
+        45
+      ]
+    },
+    {
+      "bit": 187,
+      "op": "xor",
+      "args": [
+        96,
+        46
+      ]
+    },
+    {
+      "bit": 188,
+      "op": "xor",
+      "args": [
+        97,
+        47
+      ]
+    },
+    {
+      "bit": 189,
+      "op": "xor",
+      "args": [
+        98,
+        48
+      ]
+    },
+    {
+      "bit": 190,
+      "op": "xor",
+      "args": [
+        99,
+        49
+      ]
+    },
+    {
+      "bit": 191,
+      "op": "xor",
+      "args": [
+        100,
+        50
+      ]
+    },
+    {
+      "bit": 192,
+      "op": "xor",
+      "args": [
+        101,
+        51
+      ]
+    },
+    {
+      "bit": 193,
+      "op": "xor",
+      "args": [
+        102,
+        52
+      ]
+    },
+    {
+      "bit": 194,
+      "op": "xor",
+      "args": [
+        103,
+        53
+      ]
+    },
+    {
+      "bit": 195,
+      "op": "xor",
+      "args": [
+        104,
+        54
+      ]
+    },
+    {
+      "bit": 196,
+      "op": "xor",
+      "args": [
+        105,
+        55
+      ]
+    },
+    {
+      "bit": 197,
+      "op": "xor",
+      "args": [
+        106,
+        56
+      ]
+    },
+    {
+      "bit": 198,
+      "op": "xor",
+      "args": [
+        107,
+        57
+      ]
+    },
+    {
+      "bit": 199,
+      "op": "xor",
+      "args": [
+        108,
+        58
+      ]
+    },
+    {
+      "bit": 200,
+      "op": "xor",
+      "args": [
+        109,
+        59
+      ]
+    },
+    {
+      "bit": 202,
+      "op": "not",
+      "args": [
+        118
+      ]
+    },
+    {
+      "bit": 203,
+      "op": "not",
+      "args": [
+        5
+      ]
+    },
+    {
+      "bit": 205,
+      "op": "or",
+      "args": [
+        120,
+        121
+      ]
+    },
+    {
+      "bit": 206,
+      "op": "or",
+      "args": [
+        122,
+        123
+      ]
+    },
+    {
+      "bit": 207,
+      "op": "or",
+      "args": [
+        124,
+        125
+      ]
+    },
+    {
+      "bit": 256,
+      "op": "or",
+      "args": [
+        62,
+        63
+      ]
+    },
+    {
+      "bit": 257,
+      "op": "or",
+      "args": [
+        64,
+        65
+      ]
+    },
+    {
+      "bit": 258,
+      "op": "or",
+      "args": [
+        66,
+        67
+      ]
+    },
+    {
+      "bit": 259,
+      "op": "or",
+      "args": [
+        68,
+        69
+      ]
+    },
+    {
+      "bit": 260,
+      "op": "or",
+      "args": [
+        70,
+        71
+      ]
+    },
+    {
+      "bit": 261,
+      "op": "or",
+      "args": [
+        72,
+        73
+      ]
+    },
+    {
+      "bit": 262,
+      "op": "or",
+      "args": [
+        74,
+        75
+      ]
+    },
+    {
+      "bit": 270,
+      "op": "not",
+      "args": [
+        113
+      ]
+    },
+    {
+      "bit": 271,
+      "op": "not",
+      "args": [
+        115
+      ]
+    },
+    {
+      "bit": 272,
+      "op": "not",
+      "args": [
+        117
+      ]
+    },
+    {
+      "bit": 274,
+      "op": "not",
+      "args": [
+        6
+      ]
+    },
+    {
+      "bit": 275,
+      "op": "not",
+      "args": [
+        3
+      ]
+    },
+    {
+      "bit": 282,
+      "op": "and",
+      "args": [
+        113,
+        76
+      ]
+    },
+    {
+      "bit": 146,
+      "op": "or",
+      "args": [
+        147,
+        62
+      ]
+    },
+    {
+      "bit": 208,
+      "op": "or",
+      "args": [
+        155,
+        156
+      ]
+    },
+    {
+      "bit": 209,
+      "op": "or",
+      "args": [
+        157,
+        158
+      ]
+    },
+    {
+      "bit": 210,
+      "op": "or",
+      "args": [
+        159,
+        160
+      ]
+    },
+    {
+      "bit": 211,
+      "op": "or",
+      "args": [
+        161,
+        162
+      ]
+    },
+    {
+      "bit": 212,
+      "op": "or",
+      "args": [
+        163,
+        164
+      ]
+    },
+    {
+      "bit": 213,
+      "op": "or",
+      "args": [
+        165,
+        166
+      ]
+    },
+    {
+      "bit": 214,
+      "op": "or",
+      "args": [
+        167,
+        168
+      ]
+    },
+    {
+      "bit": 215,
+      "op": "or",
+      "args": [
+        169,
+        170
+      ]
+    },
+    {
+      "bit": 216,
+      "op": "or",
+      "args": [
+        171,
+        172
+      ]
+    },
+    {
+      "bit": 217,
+      "op": "or",
+      "args": [
+        173,
+        174
+      ]
+    },
+    {
+      "bit": 218,
+      "op": "or",
+      "args": [
+        175,
+        176
+      ]
+    },
+    {
+      "bit": 219,
+      "op": "or",
+      "args": [
+        177,
+        178
+      ]
+    },
+    {
+      "bit": 220,
+      "op": "or",
+      "args": [
+        179,
+        180
+      ]
+    },
+    {
+      "bit": 221,
+      "op": "or",
+      "args": [
+        181,
+        182
+      ]
+    },
+    {
+      "bit": 222,
+      "op": "or",
+      "args": [
+        183,
+        184
+      ]
+    },
+    {
+      "bit": 223,
+      "op": "or",
+      "args": [
+        185,
+        186
+      ]
+    },
+    {
+      "bit": 224,
+      "op": "or",
+      "args": [
+        187,
+        188
+      ]
+    },
+    {
+      "bit": 225,
+      "op": "or",
+      "args": [
+        189,
+        190
+      ]
+    },
+    {
+      "bit": 226,
+      "op": "or",
+      "args": [
+        191,
+        192
+      ]
+    },
+    {
+      "bit": 227,
+      "op": "or",
+      "args": [
+        193,
+        194
+      ]
+    },
+    {
+      "bit": 228,
+      "op": "or",
+      "args": [
+        195,
+        196
+      ]
+    },
+    {
+      "bit": 229,
+      "op": "or",
+      "args": [
+        197,
+        198
+      ]
+    },
+    {
+      "bit": 230,
+      "op": "or",
+      "args": [
+        199,
+        200
+      ]
+    },
+    {
+      "bit": 201,
+      "op": "and",
+      "args": [
+        7,
+        203
+      ]
+    },
+    {
+      "bit": 231,
+      "op": "or",
+      "args": [
+        205,
+        206
+      ]
+    },
+    {
+      "bit": 263,
+      "op": "or",
+      "args": [
+        147,
+        256
+      ]
+    },
+    {
+      "bit": 264,
+      "op": "or",
+      "args": [
+        257,
+        258
+      ]
+    },
+    {
+      "bit": 265,
+      "op": "or",
+      "args": [
+        259,
+        260
+      ]
+    },
+    {
+      "bit": 266,
+      "op": "or",
+      "args": [
+        261,
+        262
+      ]
+    },
+    {
+      "bit": 278,
+      "op": "or",
+      "args": [
+        270,
+        76
+      ]
+    },
+    {
+      "bit": 114,
+      "op": "and",
+      "args": [
+        275,
+        4
+      ]
+    },
+    {
+      "bit": 288,
+      "op": "and",
+      "args": [
+        275,
+        117
+      ]
+    },
+    {
+      "bit": 289,
+      "op": "and",
+      "args": [
+        275,
+        115
+      ]
+    },
+    {
+      "bit": 145,
+      "op": "or",
+      "args": [
+        146,
+        63
+      ]
+    },
+    {
+      "bit": 232,
+      "op": "or",
+      "args": [
+        207,
+        208
+      ]
+    },
+    {
+      "bit": 233,
+      "op": "or",
+      "args": [
+        209,
+        210
+      ]
+    },
+    {
+      "bit": 234,
+      "op": "or",
+      "args": [
+        211,
+        212
+      ]
+    },
+    {
+      "bit": 235,
+      "op": "or",
+      "args": [
+        213,
+        214
+      ]
+    },
+    {
+      "bit": 236,
+      "op": "or",
+      "args": [
+        215,
+        216
+      ]
+    },
+    {
+      "bit": 237,
+      "op": "or",
+      "args": [
+        217,
+        218
+      ]
+    },
+    {
+      "bit": 238,
+      "op": "or",
+      "args": [
+        219,
+        220
+      ]
+    },
+    {
+      "bit": 239,
+      "op": "or",
+      "args": [
+        221,
+        222
+      ]
+    },
+    {
+      "bit": 240,
+      "op": "or",
+      "args": [
+        223,
+        224
+      ]
+    },
+    {
+      "bit": 241,
+      "op": "or",
+      "args": [
+        225,
+        226
+      ]
+    },
+    {
+      "bit": 242,
+      "op": "or",
+      "args": [
+        227,
+        228
+      ]
+    },
+    {
+      "bit": 243,
+      "op": "or",
+      "args": [
+        229,
+        230
+      ]
+    },
+    {
+      "bit": 77,
+      "op": "and",
+      "args": [
+        201,
+        202
+      ]
+    },
+    {
+      "bit": 267,
+      "op": "or",
+      "args": [
+        263,
+        264
+      ]
+    },
+    {
+      "bit": 268,
+      "op": "or",
+      "args": [
+        265,
+        266
+      ]
+    },
+    {
+      "bit": 287,
+      "op": "and",
+      "args": [
+        288,
+        115
+      ]
+    },
+    {
+      "bit": 144,
+      "op": "or",
+      "args": [
+        145,
+        64
+      ]
+    },
+    {
+      "bit": 244,
+      "op": "or",
+      "args": [
+        231,
+        232
+      ]
+    },
+    {
+      "bit": 245,
+      "op": "or",
+      "args": [
+        233,
+        234
+      ]
+    },
+    {
+      "bit": 246,
+      "op": "or",
+      "args": [
+        235,
+        236
+      ]
+    },
+    {
+      "bit": 247,
+      "op": "or",
+      "args": [
+        237,
+        238
+      ]
+    },
+    {
+      "bit": 248,
+      "op": "or",
+      "args": [
+        239,
+        240
+      ]
+    },
+    {
+      "bit": 249,
+      "op": "or",
+      "args": [
+        241,
+        242
+      ]
+    },
+    {
+      "bit": 273,
+      "op": "not",
+      "args": [
+        77
+      ]
+    },
+    {
+      "bit": 284,
+      "op": "and",
+      "args": [
+        111,
+        77
+      ]
+    },
+    {
+      "bit": 290,
+      "op": "and",
+      "args": [
+        275,
+        77
+      ]
+    },
+    {
+      "bit": 269,
+      "op": "or",
+      "args": [
+        267,
+        268
+      ]
+    },
+    {
+      "bit": 286,
+      "op": "and",
+      "args": [
+        287,
+        203
+      ]
+    },
+    {
+      "bit": 143,
+      "op": "or",
+      "args": [
+        144,
+        65
+      ]
+    },
+    {
+      "bit": 250,
+      "op": "or",
+      "args": [
+        244,
+        245
+      ]
+    },
+    {
+      "bit": 251,
+      "op": "or",
+      "args": [
+        246,
+        247
+      ]
+    },
+    {
+      "bit": 252,
+      "op": "or",
+      "args": [
+        248,
+        249
+      ]
+    },
+    {
+      "bit": 279,
+      "op": "or",
+      "args": [
+        271,
+        273
+      ]
+    },
+    {
+      "bit": 285,
+      "op": "and",
+      "args": [
+        284,
+        6
+      ]
+    },
+    {
+      "bit": 116,
+      "op": "and",
+      "args": [
+        290,
+        274
+      ]
+    },
+    {
+      "bit": 277,
+      "op": "not",
+      "args": [
+        269
+      ]
+    },
+    {
+      "bit": 110,
+      "op": "and",
+      "args": [
+        286,
+        273
+      ]
+    },
+    {
+      "bit": 142,
+      "op": "or",
+      "args": [
+        143,
+        66
+      ]
+    },
+    {
+      "bit": 253,
+      "op": "or",
+      "args": [
+        250,
+        251
+      ]
+    },
+    {
+      "bit": 254,
+      "op": "or",
+      "args": [
+        252,
+        243
+      ]
+    },
+    {
+      "bit": 283,
+      "op": "and",
+      "args": [
+        279,
+        278
+      ]
+    },
+    {
+      "bit": 112,
+      "op": "and",
+      "args": [
+        289,
+        277
+      ]
+    },
+    {
+      "bit": 140,
+      "op": "or",
+      "args": [
+        142,
+        67
+      ]
+    },
+    {
+      "bit": 255,
+      "op": "or",
+      "args": [
+        253,
+        254
+      ]
+    },
+    {
+      "bit": 141,
+      "op": "or",
+      "args": [
+        140,
+        68
+      ]
+    },
+    {
+      "bit": 276,
+      "op": "not",
+      "args": [
+        255
+      ]
+    },
+    {
+      "bit": 154,
+      "op": "or",
+      "args": [
+        141,
+        69
+      ]
+    },
+    {
+      "bit": 280,
+      "op": "and",
+      "args": [
+        77,
+        276
+      ]
+    },
+    {
+      "bit": 153,
+      "op": "or",
+      "args": [
+        154,
+        70
+      ]
+    },
+    {
+      "bit": 281,
+      "op": "or",
+      "args": [
+        272,
+        280
+      ]
+    },
+    {
+      "bit": 152,
+      "op": "or",
+      "args": [
+        153,
+        71
+      ]
+    },
+    {
+      "bit": 151,
+      "op": "or",
+      "args": [
+        152,
+        72
+      ]
+    },
+    {
+      "bit": 150,
+      "op": "or",
+      "args": [
+        151,
+        73
+      ]
+    },
+    {
+      "bit": 148,
+      "op": "or",
+      "args": [
+        150,
+        74
+      ]
+    },
+    {
+      "bit": 149,
+      "op": "or",
+      "args": [
+        148,
+        75
+      ]
+    },
+    {
+      "bit": 204,
+      "op": "not",
+      "args": [
+        149
+      ]
+    },
+    {
+      "bit": 119,
+      "op": "and",
+      "args": [
+        118,
+        204
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_format",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:52:5",
+      "end_line": 52,
+      "instance": "Gate",
+      "label": "goal_format",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] Valid reads are aligned and retain the selected source.",
+      "statement": "goal_format: assert (!auto_out_a_valid || (auto_out_a_bits_address[5:0]==0 && auto_out_a_bits_source==_mem_arb_io_out_bits_id))",
+      "enable": 275,
+      "condition": "1"
+    },
+    {
+      "id": "p1_goal_hold",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:54:5",
+      "end_line": 54,
+      "instance": "Gate",
+      "label": "goal_hold",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] Backpressured requests stay valid with unchanged payload.",
+      "statement": "goal_hold: assert (!stalled || (auto_out_a_valid && payload=={auto_out_a_bits_source,auto_out_a_bits_address}))",
+      "enable": 275,
+      "condition": 281
+    },
+    {
+      "id": "p2_goal_resume",
+      "index": 2,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:56:5",
+      "end_line": 56,
+      "instance": "Gate",
+      "label": "goal_resume",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] A request resumes following WFI withdrawal.",
+      "statement": "goal_resume: cover (withdrawn && auto_out_a_valid && auto_out_a_ready)",
+      "enable": 275,
+      "condition": 285
+    },
+    {
+      "id": "p3_goal_safe",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:58:5",
+      "end_line": 58,
+      "instance": "Gate",
+      "label": "goal_safe",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE] Block new reads after WFI and signal safety after drain.",
+      "statement": "goal_safe: assert ((!asked || !auto_out_a_valid) && (!due || io_wfi_wfiSafe))",
+      "enable": 275,
+      "condition": 283
+    },
+    {
+      "id": "p4_goal_idle",
+      "index": 4,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:60:5",
+      "end_line": 60,
+      "instance": "Gate",
+      "label": "goal_idle",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE] Empty pipeline reaches WFI safety.",
+      "statement": "goal_idle: cover (due && io_wfi_wfiSafe)",
+      "enable": 275,
+      "condition": 282
+    }
+  ]
+}

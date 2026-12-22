@@ -1,0 +1,26 @@
+negative group           0
+n=12 idx=0 req=001 ack=000 readones=000
+n=13 idx=0 req=001 ack=001 readones=000
+n=14 idx=0 req=001 ack=001 readones=000
+n=15 idx=0 req=001 ack=001 readones=000
+n=16 idx=0 req=001 ack=001 readones=000
+n=17 idx=0 req=001 ack=001 readones=000
+n=18 idx=0 req=001 ack=001 readones=000
+n=19 idx=0 req=001 ack=001 readones=000
+n=20 idx=0 req=001 ack=001 readones=000
+n=21 idx=0 req=001 ack=001 readones=000
+n=22 idx=0 req=001 ack=001 readones=000
+n=23 idx=0 req=001 ack=001 readones=000
+n=24 idx=0 req=001 ack=001 readones=000
+n=25 idx=0 req=001 ack=001 readones=000
+n=26 idx=0 req=001 ack=001 readones=000
+n=27 idx=0 req=001 ack=001 readones=000
+n=28 idx=0 req=001 ack=001 readones=000
+n=29 idx=0 req=000 ack=001 readones=000
+n=30 idx=0 req=000 ack=000 readones=000
+n=31 idx=0 req=000 ack=000 readones=000
+RESULT acc=0 done=0 issues=0 returns=0 peak=0 full=0 stall=0 pf=0 rotations=0 filtered=0 hits=0 consecutive=0 ack=17 rd=0
+maxmq=0
+[241] %Fatal: wrapper.sv:577: Assertion failed in tb: unselected ack
+%Error: @HOME@/cex-review.PStZ5r4k/test/wrapper.sv:577: Verilog $stop
+Aborting...

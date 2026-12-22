@@ -1,0 +1,118 @@
+{
+  "top": "TLB_3",
+  "spec_lock_version": "1.4.0",
+  "spec_lock_sha256": "2286b290858eeb8ebb8c414f1fa8d0c25baf78a59663d5a07b6e8cae7ce3adcb",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 6,
+    "proven": 4,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "environment": 1,
+    "partial": 4,
+    "missing": 6,
+    "conflict": 2,
+    "counterexample": 1
+  },
+  "modeling_run": "existing locked project",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.4.0",
+  "original_spec_lock_sha256": "2286b290858eeb8ebb8c414f1fa8d0c25baf78a59663d5a07b6e8cae7ce3adcb",
+  "format": "MMU source review v1",
+  "component": "dtlb_prefetch",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "ports",
+  "groups": {
+    "ports": {
+      "scope": "cone",
+      "top": "PortCheck",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 3,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/ports.f",
+      "model_module": "PortCheck",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/ports/result_proof.json",
+      "original_result_sha256": "424fbae0518547c4b39f0d64cf7fc6fd613914a4469c8dde2e3bbac6d538b860",
+      "goal_origin": "derived_rtl_index"
+    },
+    "access": {
+      "scope": "slice",
+      "top": "AccessCheck",
+      "model": "model/access",
+      "evidence": "evidence/access",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 0,
+        "proven": 1,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/access.f",
+      "model_module": "AccessCheck",
+      "goals": "evidence/access/LeanGoals.lean",
+      "result": "certificates/access/result_proof.json",
+      "original_result_sha256": "ad87294efaf8c944985d5056a6ba210925921cbd68dc32b8c4805c7324a1cfcb",
+      "certificate": "certificates/access/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "reach": {
+      "scope": "slice",
+      "top": "Reach",
+      "model": "model/reach",
+      "evidence": "evidence/reach",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 6,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/reach.f",
+      "model_module": "Reach",
+      "goals": "evidence/reach/LeanGoals.lean",
+      "result": "certificates/reach/result_proof.json",
+      "original_result_sha256": "555670793bd0a6eb00c8f4dc502477930cb42b24578b32c6782bc49c6ec156be",
+      "certificate": "certificates/reach/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "existing_locked_project",
+  "original_model_provider": null
+}

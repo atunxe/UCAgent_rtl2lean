@@ -1,0 +1,55 @@
+t=0 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000000 ptr=0 hist=0000 slot0=0000000000
+t=1 reset=0 in=1 vpn=3fffffffff ready=0 flush=00000 valid=0 payload=0000000000 ptr=0 hist=0000 slot0=0000000000
+t=2 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=1 payload=0000000000 ptr=0 hist=0000 slot0=0000000000
+t=3 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=1 payload=0000000000 ptr=0 hist=0000 slot0=0000000000
+t=4 reset=0 in=1 vpn=0000000000 ready=1 flush=00000 valid=1 payload=0000000000 ptr=0 hist=0000 slot0=0000000000
+t=5 reset=0 in=1 vpn=0000000008 ready=1 flush=00000 valid=1 payload=0000000008 ptr=1 hist=0001 slot0=0000000000
+t=6 reset=0 in=1 vpn=0000000010 ready=1 flush=00000 valid=1 payload=0000000010 ptr=2 hist=0011 slot0=0000000000
+t=7 reset=0 in=0 vpn=0000000000 ready=1 flush=00000 valid=1 payload=0000000018 ptr=3 hist=0111 slot0=0000000000
+t=8 reset=0 in=1 vpn=3fffffffff ready=0 flush=00000 valid=0 payload=0000000018 ptr=0 hist=1111 slot0=0000000000
+t=9 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=0 payload=0000000000 ptr=0 hist=1111 slot0=0000000000
+t=10 reset=0 in=0 vpn=0000000000 ready=1 flush=00001 valid=1 payload=0000000020 ptr=0 hist=1111 slot0=0000000000
+t=11 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000020 ptr=1 hist=0000 slot0=0000000020
+REPRODUCED: pointer 0->1, slot0 0->32, valid flags clear
+t=12 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=13 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=14 reset=0 in=1 vpn=0000000008 ready=0 flush=00000 valid=0 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=15 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=1 payload=0000000010 ptr=0 hist=0000 slot0=0000000020
+t=16 reset=0 in=1 vpn=0000000010 ready=1 flush=00001 valid=1 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=17 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=0 payload=0000000018 ptr=1 hist=0000 slot0=0000000020
+t=18 reset=0 in=1 vpn=0000000020 ready=1 flush=00000 valid=1 payload=0000000020 ptr=1 hist=0000 slot0=0000000020
+t=19 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=20 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=21 reset=0 in=1 vpn=0000000008 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=22 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=1 payload=0000000010 ptr=0 hist=0000 slot0=0000000020
+t=23 reset=0 in=1 vpn=0000000010 ready=1 flush=00010 valid=1 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=24 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=0 payload=0000000018 ptr=1 hist=0000 slot0=0000000020
+t=25 reset=0 in=1 vpn=0000000020 ready=1 flush=00000 valid=1 payload=0000000020 ptr=1 hist=0000 slot0=0000000020
+t=26 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=27 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=28 reset=0 in=1 vpn=0000000008 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=29 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=1 payload=0000000010 ptr=0 hist=0000 slot0=0000000020
+t=30 reset=0 in=1 vpn=0000000010 ready=1 flush=00100 valid=1 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=31 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=0 payload=0000000018 ptr=1 hist=0000 slot0=0000000020
+t=32 reset=0 in=1 vpn=0000000020 ready=1 flush=00000 valid=1 payload=0000000020 ptr=1 hist=0000 slot0=0000000020
+t=33 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=34 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=35 reset=0 in=1 vpn=0000000008 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=36 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=1 payload=0000000010 ptr=0 hist=0000 slot0=0000000020
+t=37 reset=0 in=1 vpn=0000000010 ready=1 flush=01000 valid=1 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=38 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=0 payload=0000000018 ptr=1 hist=0000 slot0=0000000020
+t=39 reset=0 in=1 vpn=0000000020 ready=1 flush=00000 valid=1 payload=0000000020 ptr=1 hist=0000 slot0=0000000020
+t=40 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=41 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=42 reset=0 in=1 vpn=0000000008 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=43 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=1 payload=0000000010 ptr=0 hist=0000 slot0=0000000020
+t=44 reset=0 in=1 vpn=0000000010 ready=1 flush=10000 valid=1 payload=0000000020 ptr=0 hist=0000 slot0=0000000020
+t=45 reset=0 in=1 vpn=0000000018 ready=0 flush=00000 valid=0 payload=0000000018 ptr=1 hist=0000 slot0=0000000020
+t=46 reset=0 in=1 vpn=0000000020 ready=1 flush=00000 valid=1 payload=0000000020 ptr=1 hist=0000 slot0=0000000020
+t=47 reset=1 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+t=48 reset=0 in=0 vpn=0000000000 ready=0 flush=00000 valid=0 payload=0000000028 ptr=0 hist=0000 slot0=0000000020
+PASS: five flush sources, reset, stall overwrite, reissue and 512 mode inputs
+- @HOME@/cex-review.PStZ5r4k/archive/reports/l2pf/checks/check_replay.sv:43: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 806ps; walltime 0.000 s; speed 1.966 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

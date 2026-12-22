@@ -1,0 +1,8 @@
+original
+case=0 accepted_on_clear=1 forwarded_after_retry=0
+case=1 accepted_on_clear=1 forwarded_after_retry=0
+case=2 accepted_on_clear=1 forwarded_after_retry=0
+candidate
+case=0 accepted_on_clear=0 forwarded_after_retry=1
+case=1 accepted_on_clear=0 forwarded_after_retry=1
+case=2 accepted_on_clear=0 forwarded_after_retry=1

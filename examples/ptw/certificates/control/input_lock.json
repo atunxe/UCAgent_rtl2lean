@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/packed",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/plan_functions.md",
+    "sha256": "f477ba3766370a5ad7ff77a4890a47a80d6845bd96f58115e1ecc5c83a2e100b"
+  },
+  "top": "Packed",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw",
+  "sources": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/inputs/PTW/PTW.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv": "10c302020be1099987a650017294894399cfaf49bc93f1b0b9a74a0755f6ef39",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/inputs/PTW/PTW.sv": "d5cf267adbac5fac3872a53a214925852beef0463349b52bce371d4f6f453289"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_owner",
+      "kind": "assert",
+      "label": "goal_owner",
+      "statement": "goal_owner: assert (active||(!io_resp_valid&&!io_llptw_valid&&!io_mem_req_valid&&!io_hptw_req_valid&&!io_bitmap_req_valid))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:473:3"
+    },
+    {
+      "id": "p1_goal_seen_owner",
+      "kind": "cover",
+      "label": "goal_seen_owner",
+      "statement": "goal_seen_owner: cover (fire&&!cancel)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:475:3"
+    },
+    {
+      "id": "p2_goal_entries",
+      "kind": "assert",
+      "label": "goal_entries",
+      "statement": "goal_entries: assert (!(active&&hit&&io_resp_valid)||entries==bypass)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:477:3"
+    },
+    {
+      "id": "p3_goal_seen_entries",
+      "kind": "cover",
+      "label": "goal_seen_entries",
+      "statement": "goal_seen_entries: cover (active&&hit&&io_resp_valid&&entries==bypass)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:479:3"
+    },
+    {
+      "id": "p4_goal_guest",
+      "kind": "assert",
+      "label": "goal_guest",
+      "statement": "goal_guest: assert (!(active&&gfail&&io_resp_valid)||io_resp_bits_h_resp_gpf)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:481:3"
+    },
+    {
+      "id": "p5_goal_seen_guest",
+      "kind": "cover",
+      "label": "goal_seen_guest",
+      "statement": "goal_seen_guest: cover (active&&gfail&&io_resp_valid&&io_resp_bits_h_resp_gpf)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:483:3"
+    },
+    {
+      "id": "p6_goal_lower",
+      "kind": "assert",
+      "label": "goal_lower",
+      "statement": "goal_lower: assert (!io_llptw_valid||(active&&io_refill_level==1&&{io_llptw_bits_req_info_vpn,io_llptw_bits_req_info_source,io_llptw_bits_req_info_s2xlate}==expected))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:485:3"
+    },
+    {
+      "id": "p7_goal_seen_lower",
+      "kind": "cover",
+      "label": "goal_seen_lower",
+      "statement": "goal_seen_lower: cover (active&&io_llptw_valid&&io_llptw_ready)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:487:3"
+    },
+    {
+      "id": "p8_goal_bitmap",
+      "kind": "assert",
+      "label": "goal_bitmap",
+      "statement": "goal_bitmap: assert (!(active&&ordinary&&cfseen&&io_resp_valid)||io_resp_bits_resp_entry_0_cf)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:489:3"
+    },
+    {
+      "id": "p9_goal_seen_bitmap",
+      "kind": "cover",
+      "label": "goal_seen_bitmap",
+      "statement": "goal_seen_bitmap: cover (active&&cfseen&&io_resp_valid&&io_resp_bits_resp_entry_0_cf)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:491:3"
+    },
+    {
+      "id": "p10_goal_denied",
+      "kind": "assert",
+      "label": "goal_denied",
+      "statement": "goal_denied: assert (!(active&&ordinary&&deny&&!havepte&&io_resp_valid)||io_resp_bits_resp_entry_0_af)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:493:3"
+    },
+    {
+      "id": "p11_goal_seen_denied",
+      "kind": "cover",
+      "label": "goal_seen_denied",
+      "statement": "goal_seen_denied: cover (active&&deny&&io_resp_valid&&io_resp_bits_resp_entry_0_af)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:495:3"
+    },
+    {
+      "id": "p12_goal_recover",
+      "kind": "assert",
+      "label": "goal_recover",
+      "statement": "goal_recover: assert (!flushed||(io_req_ready&&!io_resp_valid))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:497:3"
+    },
+    {
+      "id": "p13_goal_seen_recover",
+      "kind": "cover",
+      "label": "goal_seen_recover",
+      "statement": "goal_seen_recover: cover (flushed&&fire&&!io_resp_valid)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/cone/check_packed.sv:499:3"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "213258b364100dade11e3671005291a131afcf31b49c820946ac4d30d2a31f37",
+    "model.ir.json": "9eeff8bbbced1759b05896fc4427716fdb3649858112266be44149a715bde4f6",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "b45dcabbb446654afe7bee100ca17d223a710f9b22fee2bb6b211742957cfc5f",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "59172f8e0364940bc0f481a1bbfb58af5e68cc48a2d92cada8e364fe56f7d499",
+    "Packed.lean": "24ca9bfcacd49a82221a232196cd7c7b54fb64cb5ce1c4c47c0d7195a3e553ae",
+    "RTL2LeanGates_0.lean": "702eca0ee4efe4d7f9dab5de9ed6edb80f9010a386444ec409c7c220c934d4c1",
+    "RTL2LeanGates_1.lean": "a2cc9749f2691179ae5d588596aabe56f65ce27e17a0176c0efe57ee28eaebc1"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

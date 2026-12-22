@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/llptw/result/model",
+  "top": "Slice",
+  "model_module": "Slice",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/result/evidence/proof_goal_af.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "proof_goal_af",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/evidence/proof_goal_af.lean",
+      "sha256": "0c44eb7af414e163c9e02abfe6483c57d8c90404374c8c75ed241917cd5011a3"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "proof_goal_af",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/evidence/proof_goal_af.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_af",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv:37:2",
+      "end_line": 37,
+      "instance": "Slice",
+      "label": "goal_af",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT] AF of first completed slot from indexed fault and current bitmap policy.",
+      "statement": "goal_af: assert ((!(state_0 == 6 ) || io_out_bits_af == (entries_0_af || (entries_0_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_1 == 6 && state_0 != 6 ) || io_out_bits_af == (entries_1_af || (entries_1_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_2 == 6 && state_0 != 6 && state_1 != 6 ) || io_out_bits_af == (entries_2_af || (entries_2_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_3 == 6 && state_0 != 6 && state_1 != 6 && state_2 != 6 ) || io_out_bits_af == (entries_3_af || (entries_3_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_4 == 6 && state_0 != 6 && state_1 != 6 && state_2 != 6 && state_3 != 6 ) || io_out_bits_af == (entries_4_af || (entries_4_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_5 == 6 && state_0 != 6 && state_1 != 6 && state_2 != 6 && state_3 != 6 && state_4 != 6 ) || io_out_bits_af == (entries_5_af || (entries_5_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv",
+        "line": 37,
+        "column": 2,
+        "end_line": 37
+      },
+      "lean": {
+        "statement": "Model.p0_goal_af_safe",
+        "frame_predicate": "Model.p0_goal_af_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_af",
+        "trace": "RTL2LeanProofs.p0_goal_af_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_af_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_af_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_af",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/llptw/result/evidence/proof_goal_af.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "d11e6559df430a7df6dbbb50d60c636d25b3c9612da9c975738f54302e51db0c",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/lakefile.toml",
+      "sha256": "d341895d777ab1ddc8c7e9c19e1845e72ee36408a4c27d1b84a7c7b4465cc13d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/manifest.json",
+      "sha256": "0228b1fbd3fa1a862b9cfb773037a168144603dc1b437ad7f72db37a9eeb9e02"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/model.ir.json",
+      "sha256": "629063e82ff2d71eaf2fe47330e33d7b3c11b98d40741d4f31550a8bca4161c8"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/Verification.lean",
+      "sha256": "0c5d2d2506bbf3c9c4c5e43c5aea085eb0c4372e7b48619b6ee5dffd4e4637fe"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/result/model/Slice.lean",
+      "sha256": "480c1c8d233aa2dbeb2bb0d8d88d0b8170af8b4dc01e7847854c25fb50b31bbb"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 1,
+    "required": 1
+  },
+  "property_links": {
+    "p0_goal_af": {
+      "location": "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv:37-37",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT] AF of first completed slot from indexed fault and current bitmap policy.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

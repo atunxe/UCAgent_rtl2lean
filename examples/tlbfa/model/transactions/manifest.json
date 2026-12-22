@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "top": "Check",
+  "model_module": "Check",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2",
+    "RTL2LeanGates_3",
+    "RTL2LeanGates_4",
+    "RTL2LeanGates_5"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/TLBFA/TLBFA.sv",
+    "checks/top.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/inputs/TLBFA/TLBFA.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/inputs/TLBFA/TLBFA.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv": "d37aa933c66ced329972f64d9eca7b275c1e7801b474a6bdfa234181e0c4c192",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/inputs/TLBFA/TLBFA.sv": "7dc97554c848fd1e3653eabb3f7215985d99d6e4137e34b02877a5f83c47a311"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_reset",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:149:3",
+      "end_line": 149,
+      "instance": "Check",
+      "label": "goal_reset",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET] Reset and empty release must suppress even a previously registered response.",
+      "statement": "goal_reset: assert (!(reset || empty_reset) || resp==0)",
+      "lean": {
+        "statement": "Model.p0_goal_reset_safe",
+        "frame_predicate": "Model.p0_goal_reset_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_reset",
+        "trace": "RTL2LeanProofs.p0_goal_reset_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_reset_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_reset_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_result",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:152:5",
+      "end_line": 152,
+      "instance": "Check",
+      "label": "goal_result",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT] Compare registered lookup against independent transaction data including misses.",
+      "statement": "goal_result: assert (!check_resp || resp==expected)",
+      "lean": {
+        "statement": "Model.p1_goal_result_safe",
+        "frame_predicate": "Model.p1_goal_result_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_result",
+        "trace": "RTL2LeanProofs.p1_goal_result_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_result_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_result_bounded"
+      }
+    },
+    {
+      "id": "p2_goal_write",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:154:5",
+      "end_line": 154,
+      "instance": "Check",
+      "label": "goal_write",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-REFILL-VISIBLE] Check overwrite exclusion, delayed visibility and touch priority.",
+      "statement": "goal_write: assert (!(mask || visible || overrun || check_touch) || correct)",
+      "lean": {
+        "statement": "Model.p2_goal_write_safe",
+        "frame_predicate": "Model.p2_goal_write_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_write",
+        "trace": "RTL2LeanProofs.p2_goal_write_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_write_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_write_bounded"
+      }
+    },
+    {
+      "id": "p3_goal_clear",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:156:5",
+      "end_line": 156,
+      "instance": "Check",
+      "label": "goal_clear",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] A matching global invalidation dominates even a simultaneous same-slot write.",
+      "statement": "goal_clear: assert (!gone || !io_r_resp_0_bits_hit)",
+      "lean": {
+        "statement": "Model.p3_goal_clear_safe",
+        "frame_predicate": "Model.p3_goal_clear_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_clear",
+        "trace": "RTL2LeanProofs.p3_goal_clear_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_clear_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_clear_bounded"
+      }
+    },
+    {
+      "id": "p4_goal_zero",
+      "index": 4,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:158:5",
+      "end_line": 158,
+      "instance": "Check",
+      "label": "goal_zero",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Read back line zero.",
+      "statement": "goal_zero: cover (visible && route==0 && correct)",
+      "lean": {
+        "statement": "Model.p4_goal_zero_reachable",
+        "frame_predicate": "Model.p4_goal_zero_hit",
+        "theorem": "RTL2LeanProofs.p4_goal_zero",
+        "trace": "RTL2LeanProofs.p4_goal_zero_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p5_goal_last",
+      "index": 5,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:160:5",
+      "end_line": 160,
+      "instance": "Check",
+      "label": "goal_last",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Read back line 47.",
+      "statement": "goal_last: cover (visible && route==47 && correct)",
+      "lean": {
+        "statement": "Model.p5_goal_last_reachable",
+        "frame_predicate": "Model.p5_goal_last_hit",
+        "theorem": "RTL2LeanProofs.p5_goal_last",
+        "trace": "RTL2LeanProofs.p5_goal_last_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p6_goal_out",
+      "index": 6,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:162:5",
+      "end_line": 162,
+      "instance": "Check",
+      "label": "goal_out",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Write 48 during a hit and confirm subsequent original data.",
+      "statement": "goal_out: cover (overrun && correct)",
+      "lean": {
+        "statement": "Model.p6_goal_out_reachable",
+        "frame_predicate": "Model.p6_goal_out_hit",
+        "theorem": "RTL2LeanProofs.p6_goal_out",
+        "trace": "RTL2LeanProofs.p6_goal_out_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p7_goal_merge",
+      "index": 7,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:164:5",
+      "end_line": 164,
+      "instance": "Check",
+      "label": "goal_merge",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Distinct payloads at duplicate tags merge including touch.",
+      "statement": "goal_merge: cover (multi && correct)",
+      "lean": {
+        "statement": "Model.p7_goal_merge_reachable",
+        "frame_predicate": "Model.p7_goal_merge_hit",
+        "theorem": "RTL2LeanProofs.p7_goal_merge",
+        "trace": "RTL2LeanProofs.p7_goal_merge_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p8_goal_cross",
+      "index": 8,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:166:5",
+      "end_line": 166,
+      "instance": "Check",
+      "label": "goal_cross",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Guest-stage query misses a resident S1 mapping.",
+      "statement": "goal_cross: cover (cross_mode && correct)",
+      "lean": {
+        "statement": "Model.p8_goal_cross_reachable",
+        "frame_predicate": "Model.p8_goal_cross_hit",
+        "theorem": "RTL2LeanProofs.p8_goal_cross",
+        "trace": "RTL2LeanProofs.p8_goal_cross_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p9_goal_collision",
+      "index": 9,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:168:5",
+      "end_line": 168,
+      "instance": "Check",
+      "label": "goal_collision",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] Invalidation beats collision in a populated slot.",
+      "statement": "goal_collision: cover (gone && resp==0)",
+      "lean": {
+        "statement": "Model.p9_goal_collision_reachable",
+        "frame_predicate": "Model.p9_goal_collision_hit",
+        "theorem": "RTL2LeanProofs.p9_goal_collision",
+        "trace": "RTL2LeanProofs.p9_goal_collision_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p10_goal_mask",
+      "index": 10,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:170:5",
+      "end_line": 170,
+      "instance": "Check",
+      "label": "goal_mask",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-REFILL-VISIBLE] A hit is masked by replacement.",
+      "statement": "goal_mask: cover (mask && correct)",
+      "lean": {
+        "statement": "Model.p10_goal_mask_reachable",
+        "frame_predicate": "Model.p10_goal_mask_hit",
+        "theorem": "RTL2LeanProofs.p10_goal_mask",
+        "trace": "RTL2LeanProofs.p10_goal_mask_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

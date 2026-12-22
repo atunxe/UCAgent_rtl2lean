@@ -1,0 +1,6 @@
+case,args,exit
+strict,+withdraw +strict,1
+withdraw,+withdraw,0
+invalid0,+idx=0 +group=0,1
+invalid1,+idx=0 +group=1,1
+invalid2,+idx=0 +group=2,1

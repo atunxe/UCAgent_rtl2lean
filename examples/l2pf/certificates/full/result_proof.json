@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/l2pf/build/full",
+  "top": "L2TlbPrefetch",
+  "model_module": "L2TlbPrefetch",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/support_pack.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_mode.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_payload.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_valid.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_pointer.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_history.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_reset.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_flush.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_candidate.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_slots.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_dedup.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+      "sha256": "80039db3aa38d1a936846298f2d1d833397f75e207cb2929750b20ba09654bed"
+    },
+    {
+      "module": "support_pack",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/support_pack.lean",
+      "sha256": "708fde3303d901c3d80151b59c8dc76aad0f6646bd5b54d71a11851d62e2289a"
+    },
+    {
+      "module": "proof_mode",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_mode.lean",
+      "sha256": "2d8d27fd0b56f25951c26a0cac514fa29c521161192a5e044fbc984818d2ad41"
+    },
+    {
+      "module": "proof_payload",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_payload.lean",
+      "sha256": "4a0f08deb618c9b8186fa9dc6ae16b50073af049eb6bfa4e6537c2ef2e8a59dc"
+    },
+    {
+      "module": "proof_valid",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_valid.lean",
+      "sha256": "79c338f34e3cba9637835304822fe96ad226599b92805734d5487e6ae91a8e82"
+    },
+    {
+      "module": "proof_pointer",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_pointer.lean",
+      "sha256": "8c4e515df31a277fa3db11feff4b7e96f8b96aa420c05e634b69843b1740dd9b"
+    },
+    {
+      "module": "proof_history",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_history.lean",
+      "sha256": "3a75058be27395a28997bc80eafa8bbd637342f6f5da0da5e2608a904665077b"
+    },
+    {
+      "module": "proof_reset",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_reset.lean",
+      "sha256": "0ccca3ca2071d08ee0b786f6331c179a9dfc796d677ebd6efc14652f50bee3ae"
+    },
+    {
+      "module": "proof_flush",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_flush.lean",
+      "sha256": "3927531a805be91f512d6bcf70cb64b2049825f4e52d97a58be90f5973e6b50a"
+    },
+    {
+      "module": "proof_candidate",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_candidate.lean",
+      "sha256": "a5175214907bafc02c0fc39afff8910e9e42f3f8cdc93d598035ab057bcdeb6e"
+    },
+    {
+      "module": "proof_slots",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_slots.lean",
+      "sha256": "00f5abc5435dfd94e7e08eb237f791b152498ea0f778125697f84503d274a0b0"
+    },
+    {
+      "module": "proof_dedup",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_dedup.lean",
+      "sha256": "a74e182da71706952adbfbf8b8532e525a78d5d167c278b944274a7bfc162897"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "support_pack",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/support_pack.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_mode",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_mode.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_payload",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_payload.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_valid",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_valid.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_pointer",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_pointer.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_history",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_history.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_reset",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_reset.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_flush",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_flush.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_candidate",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_candidate.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_slots",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_slots.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_dedup",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_dedup.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 10,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_payload",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:16:5",
+      "end_line": 16,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_payload",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-CANDIDATE] Output is the pending register for every input.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  (Model.step s i).snd.outputs.io_out_bits_req_info_vpn = BitVec.extractLsb' 0 38 s.regs",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 16,
+        "column": 5,
+        "end_line": 16
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_payload",
+        "theorem": "RTL2LeanProofs.lean_goal_payload"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_payload",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_payload.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_candidate",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:18:5",
+      "end_line": 18,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_candidate",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-CANDIDATE] Sample on valid including wrap; otherwise retain.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  BitVec.extractLsb' 0 38 (Model.step s i).fst.regs =\n    if i.io_in_valid = 1 then i.io_in_bits_vpn + 8 &&& 274877906936 else BitVec.extractLsb' 0 38 s.regs",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 18,
+        "column": 5,
+        "end_line": 18
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_candidate",
+        "theorem": "RTL2LeanProofs.lean_goal_candidate"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_candidate",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_candidate.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_dedup",
+      "index": 2,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:20:5",
+      "end_line": 21,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_dedup",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-DEDUP] Only an unconsumed request or a fresh miss survives.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  BitVec.extractLsb' 184 1 (Model.step s i).fst.regs =\n    if i.reset = 1 ∨ PF.cancel i then 0\n    else\n      if\n          (s.regs.getLsbD 184 && !i.io_out_ready.getLsbD 0 ||\n              i.io_in_valid.getLsbD 0 && !(PF.hit s i 0 || PF.hit s i 1 || PF.hit s i 2 || PF.hit s i 3)) =\n            true then\n        1\n      else 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 20,
+        "column": 5,
+        "end_line": 21
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_dedup",
+        "theorem": "RTL2LeanProofs.lean_goal_dedup"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_dedup",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_dedup.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_valid",
+      "index": 3,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:23:5",
+      "end_line": 23,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_valid",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] Pre-edge valid with asynchronous clear.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  (Model.step s i).snd.outputs.io_out_valid = if i.reset = 1 then 0 else BitVec.extractLsb' 184 1 s.regs",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 23,
+        "column": 5,
+        "end_line": 23
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_valid",
+        "theorem": "RTL2LeanProofs.lean_goal_valid"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_valid",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_valid.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_pointer",
+      "index": 4,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:25:5",
+      "end_line": 25,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_pointer",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] Pointer rotates on ordinary acceptance.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  ¬PF.cancel i →\n    BitVec.extractLsb' 178 2 (Model.step s i).fst.regs =\n      if i.reset = 1 then 0 else BitVec.extractLsb' 178 2 s.regs + if PF.fire s i = true then 1 else 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 25,
+        "column": 5,
+        "end_line": 25
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_pointer",
+        "theorem": "RTL2LeanProofs.lean_goal_pointer"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_pointer",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_pointer.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_slots",
+      "index": 5,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:27:5",
+      "end_line": 27,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_slots",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] The selected group is written; others remain.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs), ¬PF.cancel i → PF.slot s i 0 ∧ PF.slot s i 1 ∧ PF.slot s i 2 ∧ PF.slot s i 3",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 27,
+        "column": 5,
+        "end_line": 27
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_slots",
+        "theorem": "RTL2LeanProofs.lean_goal_slots"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_slots",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_slots.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_history",
+      "index": 6,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:29:5",
+      "end_line": 29,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_history",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] Valid history extends by one selected entry.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  BitVec.extractLsb' 180 4 (Model.step s i).fst.regs =\n    if i.reset = 1 ∨ PF.cancel i then 0\n    else BitVec.extractLsb' 180 4 s.regs ||| if PF.fire s i = true then 8#4 >>> BitVec.extractLsb' 178 2 s.regs else 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 29,
+        "column": 5,
+        "end_line": 29
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_history",
+        "theorem": "RTL2LeanProofs.lean_goal_history"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_history",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_history.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_mode",
+      "index": 7,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:31:5",
+      "end_line": 31,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_mode",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-S2XLATE] Independently gate each nonzero translation mode.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  (Model.step s i).snd.outputs.io_out_bits_req_info_s2xlate =\n    if i.io_csr_priv_virt = 0 then 0\n    else (if i.io_csr_vsatp_mode = 0 then 0 else 1) + if i.io_csr_hgatp_mode = 0 then 0 else 2",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 31,
+        "column": 5,
+        "end_line": 31
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_mode",
+        "theorem": "RTL2LeanProofs.lean_goal_mode"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_mode",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_mode.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_flush",
+      "index": 8,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:33:5",
+      "end_line": 33,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_flush",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-FLUSH] All five validity flags cleared on any flush.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs), PF.cancel i → BitVec.extractLsb' 180 5 (Model.step s i).fst.regs = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 33,
+        "column": 5,
+        "end_line": 33
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_flush",
+        "theorem": "RTL2LeanProofs.lean_goal_flush"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_flush",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_flush.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_reset",
+      "index": 9,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:35:5",
+      "end_line": 35,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_reset",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-RESET] Even without an edge reset clears pointer and all validity flags.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs), i.reset = 1 → BitVec.extractLsb' 178 7 (Model.settle s i).fst.regs = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean",
+        "line": 35,
+        "column": 5,
+        "end_line": 35
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_reset",
+        "theorem": "RTL2LeanProofs.lean_goal_reset"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_reset",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_reset.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "0680058eb58b136761c274c45c3ece613c0c6f0fdbc199496964e00a9bcc0172",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/lakefile.toml",
+      "sha256": "e67924b6287ce1aa5db7d6fe8b2fcdf0e4353e8dcfe0098037b5343f7ce49735"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/manifest.json",
+      "sha256": "ee93b67d636ab5e22391b912807318dd480e93efb4f0317a1db91253b655d3fb"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/model.ir.json",
+      "sha256": "70b851d4b3791070b98327d1fe4081e35cb55e87cecfc356381cba6f4ded10ca"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/Verification.lean",
+      "sha256": "f6cdddb6967f2e7ee4f0503c60f5f9a0243c2144c60020fc856ff1f5c8072e23"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/L2TlbPrefetch.lean",
+      "sha256": "4474b7edb6d4b8a234a673e412ec09333005df7e7713866eaa26366ef71262ba"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_payload": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:16-16",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-CANDIDATE] Output is the pending register for every input.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_candidate": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:18-18",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-CANDIDATE] Sample on valid including wrap; otherwise retain.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_dedup": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:20-21",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-DEDUP] Only an unconsumed request or a fresh miss survives.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_valid": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:23-23",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] Pre-edge valid with asynchronous clear.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/0"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_pointer": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:25-25",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] Pointer rotates on ordinary acceptance.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/4/evidence/0"
+        ],
+        "refs": [
+          "#/properties/4",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/4/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_slots": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:27-27",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] The selected group is written; others remain.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/5/evidence/0"
+        ],
+        "refs": [
+          "#/properties/5",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/5/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_history": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:29-29",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE] Valid history extends by one selected entry.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/6/evidence/0"
+        ],
+        "refs": [
+          "#/properties/6",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/6/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_mode": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:31-31",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-S2XLATE] Independently gate each nonzero translation mode.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/7/evidence/0"
+        ],
+        "refs": [
+          "#/properties/7",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/7/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_flush": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:33-33",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-FLUSH] All five validity flags cleared on any flush.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/8/evidence/0"
+        ],
+        "refs": [
+          "#/properties/8",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/8/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_reset": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean:35-35",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-RESET] Even without an edge reset clears pointer and all validity flags.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/9/evidence/0"
+        ],
+        "refs": [
+          "#/properties/9",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/9/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

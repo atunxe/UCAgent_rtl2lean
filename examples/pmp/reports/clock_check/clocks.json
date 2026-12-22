@@ -1,0 +1,1078 @@
+{
+  "domains": [
+    {
+      "net": 2,
+      "aliases": [
+        "clock"
+      ],
+      "driver": null,
+      "polarity": "1",
+      "root_posedge": true,
+      "counts": {
+        "$dff": 1,
+        "$adff": 208
+      },
+      "loads": [
+        {
+          "name": "$procdff$2585",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2588",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2591",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2594",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2597",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2600",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2603",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2606",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2609",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2612",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2615",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2618",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2621",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2624",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2627",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2630",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2633",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2636",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2639",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2642",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2645",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2648",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2651",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2654",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2657",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2660",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2663",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2666",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2669",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2672",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2675",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2678",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2681",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2684",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2687",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2690",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2693",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2696",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2699",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2702",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2705",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2708",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2711",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2714",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2717",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2720",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2723",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2726",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2729",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2732",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2735",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2738",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2741",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2744",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2747",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2750",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2753",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2756",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2759",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2762",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2765",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2768",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2771",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2774",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2777",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2780",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2783",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2786",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2789",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2792",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2795",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2798",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2801",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2804",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2807",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2810",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2813",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2816",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2819",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2822",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2825",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2828",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2831",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2834",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2837",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2840",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2843",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2846",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2849",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2852",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2855",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2858",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2861",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2864",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2867",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2870",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2873",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2876",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2879",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2882",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2885",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2888",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2891",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2894",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2897",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2900",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2903",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2906",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2909",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2912",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2915",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2918",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2921",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2924",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2927",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2930",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2933",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2936",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2939",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2942",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2945",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2948",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2951",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2954",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2957",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2960",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2963",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2966",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2969",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2972",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2975",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2978",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2981",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2984",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2987",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2990",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2993",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2996",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$2999",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3002",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3005",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3008",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3011",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3014",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3017",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3020",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3023",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3026",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3029",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3032",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3035",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3038",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3041",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3044",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3047",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3050",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3053",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3056",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3059",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3062",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3065",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3068",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3071",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3074",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3077",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3080",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3083",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3086",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3089",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3092",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3095",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3098",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3101",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3104",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3107",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3110",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3113",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3116",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3119",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3122",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3125",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3128",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3131",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3134",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3137",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3140",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3143",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3146",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3149",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3152",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3155",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3158",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3161",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3164",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3167",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3170",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3173",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3176",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3179",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3182",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3185",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3188",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3191",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3194",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3197",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3200",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3203",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3206",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$3209",
+          "type": "$adff",
+          "pin": "CLK"
+        }
+      ]
+    }
+  ],
+  "latches": [],
+  "non_root_or_negative_domains": 0,
+  "outcome": "no_clock_obstacle_detected",
+  "exit_code": 0,
+  "top": "PMP",
+  "clock": "clock",
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "inputs": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/filelist.f": "c2a3e3aaee25299228df78498ceef09e3546ec14a3bf657766ce7435e08c9cda",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv": "35177a5266568b7f3a6adf2723fc22b788ba21e078fe8e1abe015552ef3135d5"
+  },
+  "scope": "structural_only"
+}

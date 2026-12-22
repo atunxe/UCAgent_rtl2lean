@@ -1,0 +1,53 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/config_evidence.json",
+  "model_ir_sha256": "baf819b60816db7590b811debb91d49c3af070396ca7101bc2ccc955503c373c",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [
+    "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT"
+  ],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p0_goal_reset",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:149:3",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p0_goal_reset_safe",
+      "cycle": 4
+    },
+    {
+      "id": "p1_goal_result",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:152:5",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p1_goal_result_safe",
+      "cycle": null
+    },
+    {
+      "id": "p2_goal_write",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:154:5",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p2_goal_write_safe",
+      "cycle": null
+    },
+    {
+      "id": "p3_goal_clear",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv:156:5",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p3_goal_clear_safe",
+      "cycle": null
+    }
+  ]
+}

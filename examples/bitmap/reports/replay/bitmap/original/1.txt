@@ -1,0 +1,15 @@
+CASE p1_goal_keep_bits
+t=0 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=1 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=2 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=3 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=4 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=5 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=6 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=0 io_resp_bits_id=0
+t=7 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=1 io_resp_bits_id=6
+t=8 io_sfence_valid=0 io_wakeup_ready=0 io_resp_ready=0 io_resp_valid=1 io_resp_bits_id=3
+all port differences=0
+- @HOME@/cex-review.PStZ5r4k/test/bitmap.sv:1242: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 54ps; walltime 0.000 s; speed 1.047 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

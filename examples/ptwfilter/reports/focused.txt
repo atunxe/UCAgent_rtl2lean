@@ -1,0 +1,10 @@
+original
+initial_stall=          0 accepted_before_return=9 queued= 8 issued=8
+accepted_after_return=9 issued_after_return=8
+initial_stall=          1 accepted_before_return=9 queued= 8 issued=8
+accepted_after_return=9 issued_after_return=8
+candidate
+initial_stall=          0 accepted_before_return=8 queued= 8 issued=8
+accepted_after_return=9 issued_after_return=9
+initial_stall=          1 accepted_before_return=8 queued= 8 issued=8
+accepted_after_return=9 issued_after_return=9

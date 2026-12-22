@@ -1,0 +1,11 @@
+case t io_ptw_req_0_valid io_ptw_req_0_ready io_ptw_resp_valid _flush_delay_io_out inflight_counter counter io_tlb_resp_valid
+p5_goal_strict_wait 0 0 0 0 0 0 0 0
+p5_goal_strict_wait 1 0 0 0 0 0 0 0
+p5_goal_strict_wait 2 0 0 0 0 0 0 0
+p5_goal_strict_wait 3 0 0 0 0 0 0 0
+p5_goal_strict_wait 4 0 0 0 0 0 0 0
+p5_goal_strict_wait 5 0 0 0 0 0 0 0
+p5_goal_strict_wait 6 1 0 0 0 0 1 0
+p5_goal_strict_wait 7 1 0 0 0 0 1 0
+p5_goal_strict_wait 8 1 0 0 1 0 1 0
+p5_goal_strict_wait 9 0 0 0 0 0 0 0

@@ -1,0 +1,78 @@
+[
+  {"file":"build/full/LeanGoals.lean","property":null,"purpose":"共享原顶层定向检查器与自定义命题"},
+  {
+    "property": "lean_goal_accept",
+    "file": "checks/proof_accept.lean",
+    "purpose": "Directed: Three-level acceptance, source and final identity"
+  },
+  {
+    "property": "lean_goal_walk",
+    "file": "checks/proof_walk.lean",
+    "purpose": "Directed: Three addresses, bad superpage, L1 hint and wide root"
+  },
+  {
+    "property": "lean_goal_mask",
+    "file": "checks/proof_mask.lean",
+    "purpose": "Directed: Stall before mask, suppression and retry"
+  },
+  {
+    "property": "lean_goal_deny",
+    "file": "checks/proof_deny.lean",
+    "purpose": "Directed: LD and MMIO refusal through GAF consumption"
+  },
+  {
+    "property": "lean_goal_bitmap",
+    "file": "checks/proof_bitmap.lean",
+    "purpose": "Directed: Leaf bitmap stall, success and failure"
+  },
+  {
+    "property": "lean_goal_jump",
+    "file": "checks/proof_jump.lean",
+    "purpose": "Directed: Eight lane indices and SP selection"
+  },
+  {
+    "property": "lean_goal_response",
+    "file": "checks/proof_response.lean",
+    "purpose": "Directed: Superpage stall, NAPOT and fault cleanup"
+  },
+  {
+    "property": "lean_goal_flush",
+    "file": "checks/proof_flush.lean",
+    "purpose": "Directed: Five causes during overlapping transactions and restart"
+  },
+  {
+    "property": "lean_goal_reset",
+    "file": "checks/proof_reset.lean",
+    "purpose": "Directed: Reset and first regular request from two initial states"
+  },
+  {
+    "property": "lean_goal_boundary",
+    "file": "checks/proof_boundary.lean",
+    "purpose": "Directed: Levels 3 and 0, aligned and misaligned, three stalls"
+  },
+  {
+    "property": "lean_goal_config",
+    "file": "checks/proof_config.lean",
+    "purpose": "Directed: 64 configuration bins, cached and normal traffic"
+  },
+  {
+    "property": "lean_goal_recovery",
+    "file": "checks/proof_recovery.lean",
+    "purpose": "Directed: Reset, refusal, bitmap failure and cancellation scenarios"
+  },
+  {
+    "property": "lean_goal_bus",
+    "file": "checks/proof_bus.lean",
+    "purpose": "All states and inputs: PMP and memory address agree in the same sample"
+  },
+  {
+    "property": "lean_goal_identity",
+    "file": "checks/proof_identity.lean",
+    "purpose": "All states and inputs: Response tag matches refill VPN"
+  },
+  {
+    "property": "lean_goal_vpn",
+    "file": "checks/proof_vpn.lean",
+    "purpose": "All states and inputs: Bitmap VPN matches response context"
+  }
+]

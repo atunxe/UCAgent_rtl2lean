@@ -1,0 +1,13 @@
+{
+  "component": "l2mq",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "未发现已核验反例。深度 40 的队列仍需证明地址 40–63 不可达、任意历史下的 FIFO 顺序及单次消费。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "incomplete",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [],
+  "observation_ids": [],
+  "cases": []
+}

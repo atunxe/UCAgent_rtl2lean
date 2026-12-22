@@ -1,0 +1,51 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/config_evidence.json",
+  "model_ir_sha256": "1dcd46a8917a280695a24fad7321b33932151f91db5d665b19d80bf08c022f21",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p2_goal_overlap",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:229:5",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p2_goal_overlap_safe",
+      "cycle": 4
+    },
+    {
+      "id": "p4_goal_cancel",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:233:5",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p4_goal_cancel_safe",
+      "cycle": 4
+    },
+    {
+      "id": "p5_goal_admit",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:235:5",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p5_goal_admit_safe",
+      "cycle": 1
+    },
+    {
+      "id": "p7_goal_count",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:239:5",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p7_goal_count_safe",
+      "cycle": 4
+    }
+  ]
+}

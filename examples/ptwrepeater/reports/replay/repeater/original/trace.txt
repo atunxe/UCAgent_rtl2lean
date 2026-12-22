@@ -1,0 +1,1090 @@
+VCD info: dumpfile original.vcd opened for output.
+0 rst=1 sf=0 delay=x in=00 consume=00 ready/valid=1100
+1 rst=0 sf=0 delay=x in=10 consume=00 ready/valid=1100
+short reset first request: valid=x
+goal_strict_req
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=10 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_strict_resp
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=01 consume=00 ready/valid=1100
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_first
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=10 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_release
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+goal_dual
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+7 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+8 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=0011
+9 rst=0 sf=0 delay=0 in=11 consume=11 ready/valid=0011
+10 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+11 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0011
+12 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0011
+goal_cross
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=10 consume=01 ready/valid=1001
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+goal_flush_1_0
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_1_1
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_1_2
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_1_3
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_2_0
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_2_1
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_2_2
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_2_3
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_4_0
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_4_1
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_4_2
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_4_3
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_8_0
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_8_1
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_8_2
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_8_3
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_16_0
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_16_1
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_16_2
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_16_3
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_31_0
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_31_1
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+6 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_31_2
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+goal_flush_31_3
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+4 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+5 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+8 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+stale after flush and simultaneous delivery
+0 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+1 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+2 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+3 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+4 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+5 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+6 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+7 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+stale response forwarded with new request
+8 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=0011
+9 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0011
+10 rst=0 sf=0 delay=1 in=00 consume=11 ready/valid=0011
+11 rst=0 sf=0 delay=0 in=00 consume=11 ready/valid=1100
+12 rst=0 sf=0 delay=0 in=10 consume=11 ready/valid=1100
+13 rst=0 sf=0 delay=0 in=00 consume=11 ready/valid=0110
+14 rst=0 sf=0 delay=0 in=01 consume=11 ready/valid=1100
+15 rst=0 sf=0 delay=0 in=10 consume=10 ready/valid=1001
+asynchronous reset cleared both slots off edge
+16 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+17 rst=1 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+18 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+19 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+20 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+21 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+22 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+23 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+24 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+25 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+26 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+27 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+28 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+29 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+30 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+31 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+32 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+33 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+34 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+35 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+36 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+37 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+38 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+39 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+40 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+41 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+42 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+43 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+44 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+45 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+46 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+47 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+48 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+49 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+50 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+51 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+52 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+53 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+54 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+55 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+56 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+57 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+58 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+59 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+60 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+61 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+62 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+63 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+64 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+65 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+66 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+67 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+68 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+69 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+70 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+71 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+72 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+73 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+74 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+75 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+76 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+77 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+78 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+79 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+80 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+81 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+82 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+83 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+84 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+85 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+86 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+87 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+88 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+89 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+90 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+91 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+92 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+93 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+94 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+95 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+96 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+97 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+98 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+99 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+100 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+101 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+102 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+103 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+104 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+105 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+106 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+107 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+108 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+109 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+110 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+111 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+112 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+113 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+114 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+115 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+116 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+117 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+118 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+119 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+120 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+121 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+122 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+123 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+124 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+125 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+126 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+127 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+128 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+129 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+130 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+131 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+132 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+133 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+134 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+135 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+136 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+137 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+138 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+139 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+140 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+141 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+142 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+143 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+144 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+145 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+146 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+147 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+148 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+149 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+150 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+151 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+152 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+153 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+154 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=0110
+155 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+156 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+157 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+158 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+159 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+160 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1001
+161 rst=0 sf=0 delay=0 in=00 consume=01 ready/valid=1001
+NORMAL PASS: 12 round trips, all 308 payload bits compared
+162 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+163 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+164 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          1 occ=          0
+165 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+166 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+167 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          1 occ=          1
+168 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+169 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+170 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+171 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+172 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          1 occ=          2
+173 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+174 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+175 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+176 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+177 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          1 occ=          3
+178 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+179 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+180 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          2 occ=          0
+181 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+182 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+183 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          2 occ=          1
+184 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+185 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+186 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+187 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+188 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          2 occ=          2
+189 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+190 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+191 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+192 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+193 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          2 occ=          3
+194 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+195 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+196 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          3 occ=          0
+197 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+198 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+199 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          3 occ=          1
+200 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+201 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+202 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+203 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+204 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          3 occ=          2
+205 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+206 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+207 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+208 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+209 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          3 occ=          3
+210 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+211 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+212 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          4 occ=          0
+213 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+214 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+215 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          4 occ=          1
+216 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+217 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+218 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+219 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+220 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          4 occ=          2
+221 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+222 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+223 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+224 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+225 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          4 occ=          3
+226 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+227 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+228 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          5 occ=          0
+229 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+230 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+231 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          5 occ=          1
+232 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+233 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+234 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+235 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+236 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          5 occ=          2
+237 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+238 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+239 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+240 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+241 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          5 occ=          3
+242 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+243 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+244 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          6 occ=          0
+245 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+246 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+247 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          6 occ=          1
+248 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+249 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+250 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+251 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+252 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          6 occ=          2
+253 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+254 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+255 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+256 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+257 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          6 occ=          3
+258 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+259 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+260 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          7 occ=          0
+261 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+262 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+263 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          7 occ=          1
+264 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+265 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+266 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+267 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+268 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          7 occ=          2
+269 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+270 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+271 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+272 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+273 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          7 occ=          3
+274 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+275 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+276 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          8 occ=          0
+277 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+278 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+279 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          8 occ=          1
+280 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+281 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+282 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+283 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+284 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          8 occ=          2
+285 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+286 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+287 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+288 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+289 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          8 occ=          3
+290 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+291 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+292 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=          9 occ=          0
+293 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+294 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+295 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=          9 occ=          1
+296 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+297 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+298 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+299 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+300 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=          9 occ=          2
+301 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+302 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+303 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+304 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+305 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=          9 occ=          3
+306 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+307 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+308 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         10 occ=          0
+309 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+310 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+311 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         10 occ=          1
+312 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+313 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+314 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+315 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+316 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         10 occ=          2
+317 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+318 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+319 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+320 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+321 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         10 occ=          3
+322 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+323 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+324 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         11 occ=          0
+325 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+326 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+327 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         11 occ=          1
+328 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+329 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+330 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+331 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+332 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         11 occ=          2
+333 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+334 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+335 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+336 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+337 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         11 occ=          3
+338 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+339 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+340 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         12 occ=          0
+341 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+342 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+343 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         12 occ=          1
+344 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+345 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+346 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+347 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+348 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         12 occ=          2
+349 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+350 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+351 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+352 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+353 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         12 occ=          3
+354 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+355 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+356 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         13 occ=          0
+357 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+358 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+359 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         13 occ=          1
+360 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+361 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+362 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+363 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+364 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         13 occ=          2
+365 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+366 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+367 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+368 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+369 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         13 occ=          3
+370 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+371 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+372 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         14 occ=          0
+373 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+374 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+375 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         14 occ=          1
+376 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+377 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+378 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+379 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+380 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         14 occ=          2
+381 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+382 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+383 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+384 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+385 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         14 occ=          3
+386 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+387 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+388 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         15 occ=          0
+389 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+390 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+391 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         15 occ=          1
+392 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+393 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+394 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+395 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+396 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         15 occ=          2
+397 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+398 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+399 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+400 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+401 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         15 occ=          3
+402 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+403 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+404 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         16 occ=          0
+405 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+406 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+407 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         16 occ=          1
+408 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+409 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+410 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+411 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+412 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         16 occ=          2
+413 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+414 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+415 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+416 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+417 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         16 occ=          3
+418 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+419 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+420 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         17 occ=          0
+421 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+422 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+423 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         17 occ=          1
+424 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+425 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+426 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+427 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+428 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         17 occ=          2
+429 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+430 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+431 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+432 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+433 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         17 occ=          3
+434 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+435 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+436 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         18 occ=          0
+437 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+438 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+439 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         18 occ=          1
+440 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+441 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+442 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+443 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+444 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         18 occ=          2
+445 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+446 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+447 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+448 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+449 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         18 occ=          3
+450 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+451 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+452 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         19 occ=          0
+453 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+454 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+455 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         19 occ=          1
+456 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+457 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+458 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+459 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+460 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         19 occ=          2
+461 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+462 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+463 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+464 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+465 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         19 occ=          3
+466 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+467 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+468 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         20 occ=          0
+469 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+470 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+471 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         20 occ=          1
+472 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+473 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+474 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+475 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+476 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         20 occ=          2
+477 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+478 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+479 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+480 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+481 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         20 occ=          3
+482 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+483 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+484 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         21 occ=          0
+485 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+486 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+487 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         21 occ=          1
+488 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+489 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+490 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+491 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+492 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         21 occ=          2
+493 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+494 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+495 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+496 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+497 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         21 occ=          3
+498 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+499 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+500 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         22 occ=          0
+501 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+502 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+503 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         22 occ=          1
+504 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+505 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+506 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+507 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+508 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         22 occ=          2
+509 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+510 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+511 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+512 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+513 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         22 occ=          3
+514 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+515 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+516 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         23 occ=          0
+517 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+518 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+519 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         23 occ=          1
+520 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+521 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+522 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+523 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+524 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         23 occ=          2
+525 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+526 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+527 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+528 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+529 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         23 occ=          3
+530 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+531 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+532 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         24 occ=          0
+533 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+534 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+535 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         24 occ=          1
+536 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+537 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+538 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+539 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+540 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         24 occ=          2
+541 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+542 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+543 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+544 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+545 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         24 occ=          3
+546 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+547 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+548 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         25 occ=          0
+549 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+550 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+551 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         25 occ=          1
+552 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+553 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+554 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+555 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+556 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         25 occ=          2
+557 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+558 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+559 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+560 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+561 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         25 occ=          3
+562 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+563 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+564 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         26 occ=          0
+565 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+566 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+567 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         26 occ=          1
+568 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+569 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+570 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+571 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+572 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         26 occ=          2
+573 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+574 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+575 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+576 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+577 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         26 occ=          3
+578 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+579 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+580 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         27 occ=          0
+581 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+582 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+583 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         27 occ=          1
+584 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+585 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+586 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+587 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+588 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         27 occ=          2
+589 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+590 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+591 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+592 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+593 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         27 occ=          3
+594 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+595 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+596 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         28 occ=          0
+597 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+598 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+599 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         28 occ=          1
+600 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+601 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+602 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+603 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+604 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         28 occ=          2
+605 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+606 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+607 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+608 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+609 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         28 occ=          3
+610 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+611 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+612 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         29 occ=          0
+613 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+614 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+615 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         29 occ=          1
+616 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+617 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+618 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+619 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+620 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         29 occ=          2
+621 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+622 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+623 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+624 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+625 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         29 occ=          3
+626 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+627 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+628 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         30 occ=          0
+629 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+630 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+631 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         30 occ=          1
+632 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+633 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+634 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+635 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+636 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         30 occ=          2
+637 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+638 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+639 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+640 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+641 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         30 occ=          3
+642 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+643 rst=0 sf=0 delay=0 in=00 consume=00 ready/valid=1100
+644 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1100
+CROSS PASS mask=         31 occ=          0
+645 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+646 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+647 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0110
+CROSS PASS mask=         31 occ=          1
+648 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+649 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+650 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+651 rst=0 sf=0 delay=0 in=01 consume=00 ready/valid=1100
+652 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=1001
+CROSS PASS mask=         31 occ=          2
+653 rst=0 sf=0 delay=0 in=10 consume=00 ready/valid=1100
+654 rst=0 sf=0 delay=0 in=00 consume=10 ready/valid=0110
+655 rst=0 sf=1 delay=0 in=00 consume=00 ready/valid=1100
+656 rst=0 sf=0 delay=0 in=11 consume=00 ready/valid=1100
+657 rst=0 sf=0 delay=1 in=00 consume=00 ready/valid=0011
+CROSS PASS mask=         31 occ=          3
+CROSS TOTAL         124
+@HOME@/cex-review.PStZ5r4k/archive/reports/ptwrepeater/checks/check_original.sv:722: $finish called at 5584 (1s)

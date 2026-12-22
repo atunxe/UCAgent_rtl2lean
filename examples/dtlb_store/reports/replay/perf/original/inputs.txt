@@ -1,0 +1,10 @@
+--binary --timing -DSYNTHESIS -j 4 -Wno-fatal --top-module top_replay --no-assert --trace --trace-depth 2
+src/base/DelayN_3.sv
+src/base/DelayN_5.sv
+src/base/TLBFA_2.sv
+src/base/TLB_2.sv
+src/base/TlbAccessCheck.sv
+src/base/TlbRequestPrepare_1.sv
+src/base/TlbStorageWrapper_2.sv
+archive/reports/dtlb_store/checks/top_repro.sv
+test/perf.sv

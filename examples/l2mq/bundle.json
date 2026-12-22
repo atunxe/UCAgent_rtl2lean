@@ -1,0 +1,117 @@
+{
+  "top": "L2TlbMissQueue",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "286cc090a6f8134bd43766db87a7279773ee61bbce66db3310b40edf1827efad",
+  "outcome": "incomplete",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 1,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 1,
+    "proven": 9,
+    "unresolved": 1
+  },
+  "ck_counts": {
+    "environment": 1,
+    "conflict": 5,
+    "partial": 1
+  },
+  "modeling_run": "openai/gpt-6.3-astra",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "286cc090a6f8134bd43766db87a7279773ee61bbce66db3310b40edf1827efad",
+  "format": "MMU source review v1",
+  "component": "l2mq",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "boundary",
+  "groups": {
+    "boundary": {
+      "scope": "cone",
+      "top": "control",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "open_or_bounded",
+      "counts": {
+        "assumption": 1,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 1,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/boundary.f",
+      "model_module": "control",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/boundary/result_proof.json",
+      "original_result_sha256": "51ffc5fea003be52e2dd85cbd4e38ed13f92aff4f0128eb26a7ed4e4aab1159c",
+      "certificate": "certificates/boundary/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "positions": {
+      "scope": "cone",
+      "top": "positions",
+      "model": "model/positions",
+      "evidence": "evidence/positions",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "open_or_bounded",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 4,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/positions.f",
+      "model_module": "positions",
+      "goals": "evidence/positions/LeanGoals.lean",
+      "result": "certificates/positions/result_proof.json",
+      "original_result_sha256": "de3767426c017c300b40ca9016725d1411f62ff39f8e7c2a5612c32e8b69ca4c",
+      "goal_origin": "locked"
+    },
+    "data": {
+      "scope": "slice",
+      "top": "L2TlbMissQueue",
+      "model": "model/data",
+      "evidence": "evidence/data",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "open_or_bounded",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 5,
+        "unresolved": 1
+      },
+      "filelist": "sources/filelists/data.f",
+      "model_module": "L2TlbMissQueue",
+      "goals": "evidence/data/LeanGoals.lean",
+      "result": "certificates/data/result_proof.json",
+      "original_result_sha256": "c337efec9f5327531ea443e6c24a75216f79f3d6c43e744fc9e897109acf6b78",
+      "goal_origin": "locked"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "fresh",
+  "run_id": "20261221-194438-29neofac",
+  "attempt": "attempt-eyg14r8o",
+  "runner_status": "incomplete"
+}

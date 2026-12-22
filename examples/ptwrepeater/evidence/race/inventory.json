@@ -1,0 +1,152 @@
+[
+  {
+    "file": "../evidence/proof_goal_strict_req.lean",
+    "property": "goal_strict_req",
+    "purpose": "[FG-CORE/FC-REQ-FORWARD/CK-REQ-ACCEPT] goal_strict_req sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_strict_resp.lean",
+    "property": "goal_strict_resp",
+    "purpose": "[FG-CORE/FC-RESP-FORWARD/CK-RESP-ACCEPT] goal_strict_resp sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_first.lean",
+    "property": "goal_first",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-RESET] goal_first sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_release.lean",
+    "property": "goal_release",
+    "purpose": "[FG-BOUNDARY/FC-BOUNDARY/CK-COVER-BOUNDARY] goal_release sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_dual.lean",
+    "property": "goal_dual",
+    "purpose": "[FG-BOUNDARY/FC-BOUNDARY/CK-COVER-BOUNDARY] goal_dual sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_cross.lean",
+    "property": "goal_cross",
+    "purpose": "[FG-BOUNDARY/FC-BOUNDARY/CK-COVER-BOUNDARY] goal_cross sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_1_0.lean",
+    "property": "goal_flush_1_0",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_1_0 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_1_1.lean",
+    "property": "goal_flush_1_1",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_1_1 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_1_2.lean",
+    "property": "goal_flush_1_2",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_1_2 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_1_3.lean",
+    "property": "goal_flush_1_3",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_1_3 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_2_0.lean",
+    "property": "goal_flush_2_0",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_2_0 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_2_1.lean",
+    "property": "goal_flush_2_1",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_2_1 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_2_2.lean",
+    "property": "goal_flush_2_2",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_2_2 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_2_3.lean",
+    "property": "goal_flush_2_3",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_2_3 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_4_0.lean",
+    "property": "goal_flush_4_0",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_4_0 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_4_1.lean",
+    "property": "goal_flush_4_1",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_4_1 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_4_2.lean",
+    "property": "goal_flush_4_2",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_4_2 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_4_3.lean",
+    "property": "goal_flush_4_3",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_4_3 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_8_0.lean",
+    "property": "goal_flush_8_0",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_8_0 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_8_1.lean",
+    "property": "goal_flush_8_1",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_8_1 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_8_2.lean",
+    "property": "goal_flush_8_2",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_8_2 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_8_3.lean",
+    "property": "goal_flush_8_3",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_8_3 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_16_0.lean",
+    "property": "goal_flush_16_0",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_16_0 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_16_1.lean",
+    "property": "goal_flush_16_1",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_16_1 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_16_2.lean",
+    "property": "goal_flush_16_2",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_16_2 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_16_3.lean",
+    "property": "goal_flush_16_3",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_16_3 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_31_0.lean",
+    "property": "goal_flush_31_0",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_31_0 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_31_1.lean",
+    "property": "goal_flush_31_1",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_31_1 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_31_2.lean",
+    "property": "goal_flush_31_2",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_31_2 sampled at rising edge."
+  },
+  {
+    "file": "../evidence/proof_goal_flush_31_3.lean",
+    "property": "goal_flush_31_3",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-COVER-FLUSH] goal_flush_31_3 sampled at rising edge."
+  }
+]

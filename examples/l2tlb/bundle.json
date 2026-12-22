@@ -1,0 +1,93 @@
+{
+  "top": "L2TLB",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "e53344e3ff584e482b97be38d719d94817a1a59a4f5b574459e9cae2d0b771ae",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 4,
+    "proven": 3,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "environment": 1,
+    "conflict": 2,
+    "missing": 11,
+    "counterexample": 1,
+    "partial": 1
+  },
+  "modeling_run": "openai/gpt-6.3-astra",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "e53344e3ff584e482b97be38d719d94817a1a59a4f5b574459e9cae2d0b771ae",
+  "format": "MMU source review v1",
+  "component": "l2tlb",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "gate",
+  "groups": {
+    "gate": {
+      "scope": "slice",
+      "top": "Gate",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 2,
+        "proven": 2,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/gate.f",
+      "model_module": "Gate",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/gate/result_proof.json",
+      "original_result_sha256": "1f7b9c393d816a72fc059f97128b12edb43cb0ff60219b21cfa1a75f3e9daae3",
+      "certificate": "certificates/gate/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "drain": {
+      "scope": "slice",
+      "top": "Drain",
+      "model": "model/drain",
+      "evidence": "evidence/drain",
+      "defines": [],
+      "clock": null,
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 2,
+        "proven": 1,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/drain.f",
+      "model_module": "Drain",
+      "goals": "evidence/drain/LeanGoals.lean",
+      "result": "certificates/drain/result_proof.json",
+      "original_result_sha256": "35dcafd5aec50e46101af799b9722ede095654b2d5e4b1295ba077c4a5c1f949",
+      "certificate": "certificates/drain/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "fresh",
+  "run_id": "20261221-194438-29neofac",
+  "attempt": "attempt-k0mkmsol",
+  "runner_status": "counterexample"
+}

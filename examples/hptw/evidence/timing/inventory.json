@@ -1,0 +1,17 @@
+[
+  {
+    "property": "p0_goal_pmp_address",
+    "file": "proof_pmp_address.lean",
+    "purpose": "中间级授权与实读地址不同"
+  },
+  {
+    "property": "p1_goal_inherit",
+    "file": "proof_inherit.lean",
+    "purpose": "PMP 拒绝后复位，首次旁路继承错误"
+  },
+  {
+    "property": "p2_goal_overlap",
+    "file": "proof_overlap.lean",
+    "purpose": "接受与 flush 同拍"
+  }
+]

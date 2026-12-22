@@ -1,0 +1,97 @@
+[
+  {
+    "file": "evidence/proof_empty.lean",
+    "property": "p24_goal_empty",
+    "purpose": "normal @ 4: empty"
+  },
+  {
+    "file": "evidence/proof_pass.lean",
+    "property": "p31_goal_pass",
+    "purpose": "normal @ 5: pass"
+  },
+  {
+    "file": "evidence/proof_recent.lean",
+    "property": "p30_goal_recent",
+    "purpose": "normal @ 8: recent"
+  },
+  {
+    "file": "evidence/proof_gpa_hit.lean",
+    "property": "p36_goal_gpa_hit",
+    "purpose": "normal @ 8: gpa_hit"
+  },
+  {
+    "file": "evidence/proof_no_stale.lean",
+    "property": "p14_goal_no_stale",
+    "purpose": "collision @ 9: no_stale"
+  },
+  {
+    "file": "evidence/proof_collision.lean",
+    "property": "p35_goal_collision",
+    "purpose": "collision @ 8: collision"
+  },
+  {
+    "file": "evidence/proof_flush1.lean",
+    "property": "p33_goal_flush1",
+    "purpose": "collision @ 8: flush1"
+  },
+  {
+    "file": "evidence/proof_balance.lean",
+    "property": "p6_goal_balance",
+    "purpose": "late @ 10: balance"
+  },
+  {
+    "file": "evidence/proof_limit.lean",
+    "property": "p7_goal_limit",
+    "purpose": "late @ 10: limit"
+  },
+  {
+    "file": "evidence/proof_wait.lean",
+    "property": "p28_goal_wait",
+    "purpose": "stall @ 6: wait"
+  },
+  {
+    "file": "evidence/proof_strict_wait.lean",
+    "property": "p5_goal_strict_wait",
+    "purpose": "stall @ 9: strict_wait"
+  },
+  {
+    "file": "evidence/proof_full.lean",
+    "property": "p26_goal_full",
+    "purpose": "fill @ 13: full"
+  },
+  {
+    "file": "evidence/proof_flush8.lean",
+    "property": "p34_goal_flush8",
+    "purpose": "fill @ 14: flush8"
+  },
+  {
+    "file": "evidence/proof_queue.lean",
+    "property": "p29_goal_queue",
+    "purpose": "dup @ 8: queue"
+  },
+  {
+    "file": "evidence/proof_flush0.lean",
+    "property": "p32_goal_flush0",
+    "purpose": "idle @ 6: flush0"
+  },
+  {
+    "file": "evidence/proof_miss.lean",
+    "property": "p37_goal_miss",
+    "purpose": "miss @ 7: miss"
+  },
+  {
+    "file": "evidence/proof_global.lean",
+    "property": "p39_goal_global",
+    "purpose": "global @ 7: global"
+  },
+  {
+    "file": "evidence/proof_both.lean",
+    "property": "p38_goal_both",
+    "purpose": "both @ 7: both"
+  },
+  {
+    "file": "evidence/proof_near_v2.lean",
+    "property": "p25_goal_near",
+    "purpose": "near @ 12: near"
+  }
+]

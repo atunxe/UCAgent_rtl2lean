@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "config": "@PROJECTS@/rtl2lean-verify/l2pf/module.json",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/outputs/L2TlbPrefetch_design_document_zh.md",
+  "clock_check": {
+    "filelist": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/inputs/L2TlbPrefetch/filelist.f",
+    "clock": "clock",
+    "defines": [
+      "SYNTHESIS"
+    ]
+  },
+  "simulations": [],
+  "top": "L2TlbPrefetch",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "输入有效时页号稳定且无 X",
+      "line": 280,
+      "owner": "environment"
+    },
+    "CK-CANDIDATE": {
+      "kind": "assert",
+      "requirement": "下一拍输出载荷等于候选公式",
+      "line": 281,
+      "owner": "dut"
+    },
+    "CK-DEDUP": {
+      "kind": "assert",
+      "requirement": "历史命中不产生新有效请求",
+      "line": 282,
+      "owner": "dut"
+    },
+    "CK-OUTPUT-HANDSHAKE": {
+      "kind": "assert",
+      "requirement": "消费后历史写入与指针轮转正确",
+      "line": 283,
+      "owner": "dut"
+    },
+    "CK-S2XLATE": {
+      "kind": "assert",
+      "requirement": "输出模式等于实时配置编码",
+      "line": 284,
+      "owner": "dut"
+    },
+    "CK-FLUSH": {
+      "kind": "assert",
+      "requirement": "flush 后输出有效与历史有效位为 0",
+      "line": 285,
+      "owner": "dut"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位期间输出有效与历史有效位为 0",
+      "line": 286,
+      "owner": "dut"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "背压、写满与回绕可达",
+      "line": 287,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "full": {
+      "lock": "@PROJECTS@/rtl2lean-verify/l2pf/full.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/l2pf/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/l2pf/plan_reviewed.md",
+      "model": "@PROJECTS@/rtl2lean-verify/l2pf/build/full",
+      "scope": "full",
+      "links": {
+        "FG-L2PF/FC-BEHAVIOR/CK-CANDIDATE": "CK-CANDIDATE",
+        "FG-L2PF/FC-BEHAVIOR/CK-DEDUP": "CK-DEDUP",
+        "FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE": "CK-OUTPUT-HANDSHAKE",
+        "FG-L2PF/FC-BEHAVIOR/CK-S2XLATE": "CK-S2XLATE",
+        "FG-L2PF/FC-RECOVERY/CK-FLUSH": "CK-FLUSH",
+        "FG-L2PF/FC-RECOVERY/CK-RESET": "CK-RESET"
+      }
+    },
+    "monitor": {
+      "lock": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/plan_reviewed.md",
+      "model": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed",
+      "scope": "slice",
+      "links": {
+        "FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY": "CK-COVER-BOUNDARY",
+        "FG-L2PF/FC-RECOVERY/CK-FLUSH": "CK-FLUSH"
+      }
+    }
+  },
+  "blockers": {
+    "CK-FLUSH": "P-FLUSH 第196行要求指针保持且不写入。握手与 flush 同拍时，指针和历史数据确实更新，尽管有效位清零。两条反例均已回放。",
+    "CK-API-INPUT": "二态输入无法检查采样沿稳定时间和 X/Z；原始无宏 initial 无法转换，采用 SYNTHESIS，环境需集成确认。"
+  },
+  "hashes": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/inputs/L2TlbPrefetch/L2TlbPrefetch.sv": "4ce16aa49e26f7848ad3f7a700d86b067f485f637bb9e325f1a2175554a5887b",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/inputs/L2TlbPrefetch/filelist.f": "42d7fc65f530749160410186adc7100035e5bd42a48ecdd1a8e8874bc0047c77",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/outputs/L2TlbPrefetch_design_document_zh.md": "c0f3f80e346138b28348b2ae8e5aaf65a984159125ecceccb0152eb256381c3e",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/L2TlbPrefetch.lean": "4474b7edb6d4b8a234a673e412ec09333005df7e7713866eaa26366ef71262ba",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/LeanGoals.lean": "80039db3aa38d1a936846298f2d1d833397f75e207cb2929750b20ba09654bed",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/Verification.lean": "f6cdddb6967f2e7ee4f0503c60f5f9a0243c2144c60020fc856ff1f5c8072e23",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/lakefile.toml": "e67924b6287ce1aa5db7d6fe8b2fcdf0e4353e8dcfe0098037b5343f7ce49735",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/manifest.json": "ee93b67d636ab5e22391b912807318dd480e93efb4f0317a1db91253b655d3fb",
+    "@PROJECTS@/rtl2lean-verify/l2pf/build/full/model.ir.json": "70b851d4b3791070b98327d1fe4081e35cb55e87cecfc356381cba6f4ded10ca",
+    "@PROJECTS@/rtl2lean-verify/l2pf/config_evidence.json": "4ff9e245822637fe74c73603d7d179ad2c0edd2b877fa0e62e4421fb2a292927",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_candidate.lean": "a5175214907bafc02c0fc39afff8910e9e42f3f8cdc93d598035ab057bcdeb6e",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_dedup.lean": "a74e182da71706952adbfbf8b8532e525a78d5d167c278b944274a7bfc162897",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_flush.lean": "3927531a805be91f512d6bcf70cb64b2049825f4e52d97a58be90f5973e6b50a",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_history.lean": "3a75058be27395a28997bc80eafa8bbd637342f6f5da0da5e2608a904665077b",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_mode.lean": "2d8d27fd0b56f25951c26a0cac514fa29c521161192a5e044fbc984818d2ad41",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_payload.lean": "4a0f08deb618c9b8186fa9dc6ae16b50073af049eb6bfa4e6537c2ef2e8a59dc",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_pointer.lean": "8c4e515df31a277fa3db11feff4b7e96f8b96aa420c05e634b69843b1740dd9b",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_reset.lean": "0ccca3ca2071d08ee0b786f6331c179a9dfc796d677ebd6efc14652f50bee3ae",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_slots.lean": "00f5abc5435dfd94e7e08eb237f791b152498ea0f778125697f84503d274a0b0",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/proof_valid.lean": "79c338f34e3cba9637835304822fe96ad226599b92805734d5487e6ae91a8e82",
+    "@PROJECTS@/rtl2lean-verify/l2pf/evidence/support_pack.lean": "708fde3303d901c3d80151b59c8dc76aad0f6646bd5b54d71a11851d62e2289a",
+    "@PROJECTS@/rtl2lean-verify/l2pf/full.lock.json": "6e17a633c0ed072dec9f7872c974f329f502167f9a19b126c20d8e3717b3c439",
+    "@PROJECTS@/rtl2lean-verify/l2pf/module.json": "0b5d7e2a60eec1adf8a5baf191d82c3b6b823bee3028fc65aec815a33da880b4",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/L2TlbPrefetch.lean": "4e1f0126842426ab76aadfdb5d7bd6b29000cf58ad13f486cd18d9348d6510ba",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/Verification.lean": "6bffb66543b5174b6450c4f0788d68cf30ad1dc5e27a9e0074e2adf23bcf83c5",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/lakefile.toml": "e67924b6287ce1aa5db7d6fe8b2fcdf0e4353e8dcfe0098037b5343f7ce49735",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/manifest.json": "0a5cff3622ea2f4b121ff1c97fd46b209511f2746e881d0667566f4fbddf8875",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/model.ir.json": "e75f26500d8d5fb4451bc8bc764571ce5ea0d61c7435ee605180a4588f4415a5",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv": "9ee0ce405ace6921e5b43efd5717983ca9e3432af5d10272920451836a3a52e4",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/config_evidence.json": "da5c383ea447b4563dfcee56e74e75d0dd32760ad507b1b10e76b5c8589853a8",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/config_model.lock.json": "4a8dd85370ff758303490c2db97d2d7559f0a8b4f6f4b2eadc37003a1b728ec7",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/plan_reviewed.md": "5276a3915809b19de43d33aba94f91213c64b5e21b7a36fec8b09d85d5fb90e0",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_duplicate.lean": "9d54bfd2429c15c1ca103d9d95aa9e82ed2dd02b68c9419c5584e1e6e4a32f58",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_pointer.lean": "55b595fb5e88abf42a64d162d93f30f264f4c956027d23fba54a8c5f3614da9c",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_storage.lean": "c0f33fc6d002bbbfe87e0ee835b3a2d3cd0ca8be58e80097f44135ff251f6ed2",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_full.lean": "565b66a792f372d48db6d89e7293ac4edb2d695b22bba20dc0a8c0442795c048",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_stall.lean": "22d56ae83beb762f78a02b1cc033e10887a920be1394f621d1cfa6f515d1187b",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_wrap.lean": "8cbb265c1933da20f53b459bed29c913332f678b2b2a3c2d55dd4ea7977086bb",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/support_trace.lean": "64cd411d08a63a466ac8256d89531ad7f84c94a6cd689b2c52b8ca4ca3b80ac3",
+    "@PROJECTS@/rtl2lean-verify/l2pf/plan_reviewed.md": "e216c0752eac838e984f16c23a579fce2bdc553a2010cc1a6f52a37a0569d60f"
+  }
+}

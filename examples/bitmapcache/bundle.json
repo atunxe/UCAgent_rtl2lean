@@ -1,0 +1,65 @@
+{
+  "top": "BitmapCache",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "4c2b4c39f46dc1b5d7d1a024a5ac7703b7a030a9ca1e17e7d1329876aae8fc60",
+  "outcome": "incomplete",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 8,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "environment": 1,
+    "partial": 6,
+    "conflict": 2,
+    "missing": 1
+  },
+  "modeling_run": "existing locked project",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "4c2b4c39f46dc1b5d7d1a024a5ac7703b7a030a9ca1e17e7d1329876aae8fc60",
+  "format": "MMU source review v1",
+  "component": "bitmapcache",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "control",
+  "groups": {
+    "control": {
+      "scope": "slice",
+      "top": "Control",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 8,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/control.f",
+      "model_module": "Control",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/control/result_proof.json",
+      "original_result_sha256": "9f7b791b297bbcc3f036076e404341a125eb5fa279ce92ac0b33118d30890e6e",
+      "goal_origin": "locked"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "existing_locked_project",
+  "original_model_provider": null
+}

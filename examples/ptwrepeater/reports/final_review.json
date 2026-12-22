@@ -1,0 +1,63 @@
+{
+  "component": "ptwrepeater",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "清零拍暂停接收后，三组重试均仅转发一次。短复位四态 X 与旧事务能否重试仍需核实。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [
+    "C16",
+    "C17",
+    "C18"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C16",
+      "component": "ptwrepeater",
+      "category": "disposition",
+      "check": "CK-REQ-ACCEPT",
+      "title": "CK-REQ-ACCEPT",
+      "status": "候选定向通过",
+      "observation": "延迟清零拍不再接受请求，发送方保持后重试成功。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    },
+    {
+      "id": "C17",
+      "component": "ptwrepeater",
+      "category": "disposition",
+      "check": "CK-RESP-ACCEPT",
+      "title": "CK-RESP-ACCEPT",
+      "status": "候选定向通过",
+      "observation": "清零拍不接受响应，随后重试成功。是否允许旧响应重试仍需明确。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    },
+    {
+      "id": "C18",
+      "component": "ptwrepeater",
+      "category": "disposition",
+      "check": "CK-RESET",
+      "title": "CK-RESET",
+      "status": "候选定向通过",
+      "observation": "热复位释放首笔重试成功。短复位四态 X 和取消协议仍待验证。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "component": "dtlb_store",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "S1 取消应对应前一拍接收的请求。热复位拍仍可看到旧性能事件，下一拍清零。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "C04"
+  ],
+  "disposition_ids": [
+    "C03"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C04",
+      "component": "dtlb_store",
+      "category": "open",
+      "check": "CK-PERF",
+      "title": "热复位沿仍能观察到旧性能事件",
+      "status": "同源复测",
+      "observation": "热复位 t11–12，沿前 t12 两路事件仍为 2、2，t13 变为 0、0。",
+      "assessment": "TLB.scala 451–458 行生成访问和缺失事件，须核对复位与事件寄存级的采样关系。 定义复位清零期限，按首沿清零或允许排空的规定检查。",
+      "rtl": "TLB_2:1673–1676,2545",
+      "scala": "TLB.scala",
+      "evidence": [
+        "reports/replay/perf/original/trace.txt"
+      ]
+    },
+    {
+      "id": "C03",
+      "component": "dtlb_store",
+      "category": "disposition",
+      "check": "CK-MISS-PTW",
+      "title": "CK-MISS-PTW",
+      "status": "判据待改",
+      "observation": "t6 发请求。无取消或 t6 拉高 req_kill 时 t7 的 PTW 均为 1。将取消对齐 t7 的 S1，PTW 为 0，响应仍有效。",
+      "assessment": "把取消绑定上拍 fire。补测连续 A、B 仅取消 A 及重放，保留原向量作对照。",
+      "rtl": "TLB_2:1050,2527",
+      "scala": "TLB.scala | NewStoreUnit.scala",
+      "evidence": [
+        "reports/replay/store/original/6.txt",
+        "reports/replay/store/original/7.txt",
+        "reports/replay/store/original/99.txt"
+      ]
+    }
+  ]
+}

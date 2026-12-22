@@ -1,0 +1,20 @@
+--- a/dtlb_store/check_repro.py
++++ b/dtlb_store/check_repro.py
+@@ -1,7 +1,7 @@
+ from check_generate import ports,common,Path
+ values={'clock':'clock','reset':'rst','io_csr_satp_mode':'8','io_csr_priv_dmode':'1',
+         'io_requestor_0_req_valid':'single_req || dual_req','io_requestor_1_req_valid':'dual_req',
+-        'io_requestor_0_req_kill':'single_req'}
++        'io_requestor_0_req_kill':'phase==7'}
+ for i in range(2):
+     for key,val in [('cmd','1'),('vaddr',"'h80123" if not i else "'habc"),('fullva',"'h80123" if not i else "'habc")]:
+         values[f'io_requestor_{i}_req_bits_{key}']=val
+@@ -16,7 +16,7 @@
+ wire dual_req=phase>=8 && phase<=10;
+ '''+inputs+'\n'+common+'''
+ always @(posedge clock) begin
+-  // description('[FG-CORE/FC-MISS-PTW/CK-MISS-PTW] A kill pulse at request acceptance prevents a PTW request on the response cycle.')
++  // description('[FG-CORE/FC-MISS-PTW/CK-MISS-PTW] An S1 kill pulse after the single request prevents a PTW request on the response cycle.')
+   goal_kill: assert (!aligned || phase!=7 || !io_ptw_req_0_valid);
+   // description('[FG-CORE/FC-PERF/CK-PERF] After the first warm reset edge both performance outputs are cleared.')
+   goal_clear: assert (!aligned || phase!=12 || !(|io_perf_0_value) && !(|io_perf_1_value));

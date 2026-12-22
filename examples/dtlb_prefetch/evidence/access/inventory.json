@@ -1,0 +1,3 @@
+[
+{"file":"proof_pbmt.lean","property":"goal_pbmt","purpose":"S1=1 S2=2 dual-stage priority conflict"},
+{"file":"proof_fault.lean","property":"goal_fault","purpose":"Load fault truth table"}]

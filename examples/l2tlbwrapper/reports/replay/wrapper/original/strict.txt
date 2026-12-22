@@ -1,0 +1,8 @@
+n=28 accept p=0 vpn=0000012345 count= 0
+pf n=33 vpn=0000012348 type=0
+n=37 A=1 ready=0 WFI=0 delayed=0 flush=0 address=000080000000
+n=38 A=1 ready=0 WFI=1 delayed=0 flush=0 address=000080000000
+n=39 A=0 ready=0 WFI=1 delayed=1 flush=0 address=000080000000
+[237] %Fatal: wrapper.sv:489: Assertion failed in tb: unconditional A hold failed at n=39
+%Error: @HOME@/cex-review.PStZ5r4k/test/wrapper.sv:489: Verilog $stop
+Aborting...

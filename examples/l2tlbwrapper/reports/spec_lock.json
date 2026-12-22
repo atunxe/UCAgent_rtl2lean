@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "config": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/module.json",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/L2TLBWrapper_design_document_zh.md",
+  "clock_check": {
+    "filelist": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/filelist.f",
+    "clock": "clock",
+    "defines": [
+      "SYNTHESIS"
+    ]
+  },
+  "simulations": [
+    {
+      "profile": "wrapper_a",
+      "traces": [
+        "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pmp1.log"
+      ]
+    },
+    {
+      "profile": "wrapper_a",
+      "traces": [
+        "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pmp2.log"
+      ]
+    }
+  ],
+  "top": "L2TLBWrapper",
+  "rows": {
+    "CK-REQ-HANDSHAKE": {
+      "kind": "assume",
+      "requirement": "未 ready 时请求 payload 保持稳定",
+      "line": 420,
+      "owner": "environment"
+    },
+    "CK-REQ-PRIORITY": {
+      "kind": "assert",
+      "requirement": "端口 0 有效时端口 1 不得获得接受",
+      "line": 421,
+      "owner": "dut"
+    },
+    "CK-RESP-PORT": {
+      "kind": "assert",
+      "requirement": "响应来源与请求端口一致",
+      "line": 422,
+      "owner": "dut"
+    },
+    "CK-RESP-P1-NOREADY": {
+      "kind": "assert",
+      "requirement": "端口 1 每个有效响应当拍被消费",
+      "line": 423,
+      "owner": "dut"
+    },
+    "CK-MISS-REPLAY": {
+      "kind": "assert",
+      "requirement": "每个未命中请求最多一个最终响应",
+      "line": 424,
+      "owner": "dut"
+    },
+    "CK-MEM-GATE": {
+      "kind": "assert",
+      "requirement": "flush/WFI 时 `mem.a.valid` 为低",
+      "line": 425,
+      "owner": "dut"
+    },
+    "CK-MEM-ALIGN": {
+      "kind": "assert",
+      "requirement": "`mem.a.address[5:0] == 0`",
+      "line": 426,
+      "owner": "dut"
+    },
+    "CK-D-BITS": {
+      "kind": "assume",
+      "requirement": "每个 `mem.d` 对应唯一已发源标识",
+      "line": 427,
+      "owner": "environment"
+    },
+    "CK-FLUSH-DRAIN": {
+      "kind": "assert",
+      "requirement": "flush 后不形成旧配置的新完成",
+      "line": 428,
+      "owner": "dut"
+    },
+    "CK-CSR-LATCH": {
+      "kind": "assert",
+      "requirement": "配置改变后至少两拍才影响新事务",
+      "line": 429,
+      "owner": "dut"
+    },
+    "CK-PREFETCH-HISTORY": {
+      "kind": "assert",
+      "requirement": "4 行历史内的下一行不重复预取",
+      "line": 430,
+      "owner": "dut"
+    },
+    "CK-WFI-SAFE": {
+      "kind": "assert",
+      "requirement": "在途响应清零后两拍内 `wfi_safe` 为高",
+      "line": 431,
+      "owner": "dut"
+    },
+    "CK-PERF-PIPE": {
+      "kind": "assert",
+      "requirement": "`perf` 等于内部值延迟两拍",
+      "line": 432,
+      "owner": "dut"
+    },
+    "CK-BIST-QUIESCE": {
+      "kind": "assume",
+      "requirement": "BIST 与功能流量不同时有效",
+      "line": 433,
+      "owner": "environment"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "边界分箱可达",
+      "line": 434,
+      "owner": "dut"
+    },
+    "CK-COVER-RECOVERY": {
+      "kind": "cover",
+      "requirement": "恢复分箱可达",
+      "line": 435,
+      "owner": "dut"
+    },
+    "CK-COVER-CONFIG": {
+      "kind": "cover",
+      "requirement": "配置分箱可达",
+      "line": 436,
+      "owner": "dut"
+    },
+    "CK-COVER-DFT": {
+      "kind": "cover",
+      "requirement": "BIST 分箱可达",
+      "line": 437,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "control": {
+      "lock": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control",
+      "scope": "slice",
+      "links": {
+        "FG-CORE/FC-BEHAVIOR/CK-REQ-PRIORITY": "CK-REQ-PRIORITY",
+        "FG-CORE/FC-MEMORY/CK-MEM-ALIGN": "CK-MEM-ALIGN",
+        "FG-CORE/FC-MEMORY/CK-MEM-GATE": "CK-MEM-GATE"
+      }
+    },
+    "pipeline": {
+      "lock": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe",
+      "scope": "slice",
+      "links": {
+        "FG-CORE/FC-BEHAVIOR/CK-PERF-PIPE": "CK-PERF-PIPE",
+        "FG-CORE/FC-MEMORY/CK-WFI-SAFE": "CK-WFI-SAFE"
+      }
+    },
+    "prefetch": {
+      "lock": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch",
+      "scope": "slice",
+      "links": {
+        "FG-RECOVERY/FC-CONFIG/CK-PREFETCH-HISTORY": "CK-PREFETCH-HISTORY"
+      }
+    }
+  },
+  "blockers": {
+    "CK-MEM-GATE": "原规格第451行要求背压保持，但延迟 WFI 和 flush 在背压中撤销 A.valid。原顶层 pmp1.log 第19拍、pmp2.log 第20拍；不可自动豁免。",
+    "CK-PREFETCH-HISTORY": "预取器连续命中同一下一行时，比较旧历史遗漏同拍握手；切片第6拍反例，须核对上层可达性。",
+    "CK-REQ-PRIORITY": "摘要及第156行允许双接受，与优先级和实际互斥冲突。",
+    "CK-WFI-SAFE": "等待位是切点，仍缺真实在途事务与16位标志的一致性证明。",
+    "CK-RESP-PORT": "仍需页表参考模型及端口0背压、flush期间全部响应域保持验证。"
+  },
+  "hashes": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/L2TLBWrapper_design_document_zh.md": "563e0c15d64185103bda572755c650f7ed8151e9fef53f427ab0f98e3fddcf72",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/Control.lean": "df3d64650ec17c0535601a183d4e2533fd1f3693d2c799fc261d7d018ec5b4e7",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/Verification.lean": "42f205ee29d71f06e9f26c04cc58368309ba1032c086e910fc751785b14a0b52",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/lakefile.toml": "288db3e9f9220e63ba1b910921d72eea02b4e616fe57fcedbb0b5eb69862125e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/manifest.json": "3e6c0fb8c3678936644d2874ebe5e9d9ca7ba5652ea07b01f52d90d8ac001e1f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/control/model.ir.json": "69bab527ebb98556253e826ecacb477d5dc50b5f647af4c5f88e6f6fa2dbdee5",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/LeanGoals.lean": "fa6bf6e24803324efd7f0107b9b447fa18fae860a081b6a1771a99dcf2f513ce",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/Pipeline.lean": "f0aee5c3e4109c8d85816368360fd6deee6cd05515e026b504dce1a698a78bc7",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/Verification.lean": "deeaf593e6f53953e1e0fa981296e4a10f11bc806233eb60327107be4339d310",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/lakefile.toml": "fcb9cf6f3bd9199cbe62c5ece97d8d5a5a2289dd9d5b1c942c47caff75ed850b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/manifest.json": "c625ce027d4bd9dc1a7a8ad7197fb50924410551bff2e61e8cada974a815eb76",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/model.ir.json": "1703edcb24e1e0fcf861b729086d1189032738bf3a6e2f6037a77ee1426828bf",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/Prefetch.lean": "facfe18cd03c67472462e711d81606b81576132388f0313ac0a1c4c8b0e267e7",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/Verification.lean": "46132432c1d1487c87339c188edbc2087d970209ccb37a23d56b454771ad83cf",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/lakefile.toml": "3a33a9bc82779b567f6b5fff0b531a5590469315cd09f65a01f23b80108a826f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/manifest.json": "00921f3ca5c195ff0771777e79610d5913b8c779285eb58be0d50e8e83a92dc0",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/prefetch/model.ir.json": "6d8c7b4bb050c491214dc7cf573c9a437edc6a0a33119ae732b3352aec569b24",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv": "b1b69afc00d1f24d6ff7b557c8e9a5a9b93c5d529eb8994d929dfdda585c8707",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/pipeline.sv": "82db6ffc541d949612c2dfdcefa951689f118d1079d80afc708c9ec99b280533",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/prefetch.sv": "0d8bda442e5e3bea9a916cb8fff9fb6b91e3e34bd610007e11d421628f8329a3",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/config_evidence.json": "e03d7cc0f693be4844409fa50c22203a0e4907947ce3807eb091600d81cd6267",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/config_model.lock.json": "3574d115d4d037cab5d80070b6a5076e531115c2b4b5e39d3e2761128f6d8e83",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/evidence/proof_align.lean": "fdda307bfb081c48c1fe69efb78462d6b066cfc76e7a3cfb8007bea21ae25c5e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/evidence/proof_both.lean": "abc83c9be9cfbeb3095ff073f45ea65aafee62c948b254d048752c891d07317e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/evidence/proof_gate.lean": "4d856ccd137637a28e3d431498e723a45777aed9f04135a9b5f9798767a54fe8",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/evidence/proof_hold.lean": "cd3d9977b97b2ef7c58d0a0ca454f13a1988e60517fa776b1f418901d07c2052",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/evidence/proof_priority.lean": "79bcfe030def3ea005e1effc4feba872dc936628e1825a742a69068776ae44c2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/evidence/proof_resume.lean": "b98f735e2b669b04e14c683db72f5bd249f401ab5d519d0bf2a50943cda267b2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter1_L2TLBImp_Anon.sv": "0ea2263a0d51c9ed204cb62a2650817b9b13d15c262d3519b2db79f40c924804",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_L2TLBImp_Anon.sv": "8bf146c6667de593772dbcd12880f0ab2a0d50e6c3f10a13002a7c98d595d4bd",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_L2TLBImp_Anon_1.sv": "37c395def39e90e240b9fc59051e3454b8c8d6b439087a4f7befa78dd8422d8b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_L2TlbWithHptwIdBundle.sv": "3afac7d7b9c3398eeb1a579e096ff809dde10897c2cc551931cf25891022ac48",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_LLPTW_Anon.sv": "1b4bc93111deae51cb688ecec095f37abe2dac21544d44b678af557d769918e5",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_PtwReq.sv": "4a2ed470f8cfb360e075a6055b5d7271acd1a0d8e11a88bc935847109baa345d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter3_L2TLBImp_Anon.sv": "3943fff72567e03c20e73bc1c1148f60ccc99e98cafc28de32d5507cee1d50a5",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter3_bitmapReqBundle.sv": "b7f946676f890567a033a9333f59f76fef820f6bde6d82e70de569129161b8bb",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter4_L2TlbMemReqBundle.sv": "8f1c632b9144565ba1fc50091577e4dad2020530d36cfbd6b9e2f4a0f3cc6fee",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter5_L2TlbWithHptwIdBundle.sv": "3bb4cbe98a55607e00703603bb3f54e680e37aa3da123caec2e66ed50d827eb7",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter8_bitmapCacheReqBundle.sv": "85730ddfa5ec8d42f11cb9f0f1c264c6a6559e14935f1ca9357092f3f0b9a573",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Bitmap.sv": "18fe08dc7d700880d03901aa4a56abca0f4d03238e631266671e08a09cd0570e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/BitmapCache.sv": "fab63a96efcb249b1baaf56d0667ddd4bc7c43340aa3dde22e4cbb24ce9c8f1f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/ClockGate.sv": "da7f23bc71410e8f05f5a7d53585530c2cb6dfe16dde763b4844333f57d16e95",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/DelayN_1.sv": "7d4f12d9f5c1268f4b8ed5d72b9ffb40f9ab1d537c0cf9dc40e4208f02f334b2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/DelayN_153.sv": "100b58a2840904841db2ee05d3c2049caff4b6c5f39b125be53b3d862f4b99d9",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/DelayN_8.sv": "58f26f16ec61dcd4697f279f16651a4d65003d8284c594cd30b37c7841f990c9",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/FastArbiter.sv": "b837cc1b556993210d1f749d04bed63e0bf2c7518130f5963ebb2ba4aa0fc8d4",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/HPTW.sv": "18ed1faa77e2c45bc2d4553a0668169b48b1ccba0c531fa51461f5b8e1776690",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TLB.sv": "6d7e3796eaff20575eeb3ccba527a0771d57e9418deef3e36e7565b3f5cc2183",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TLBWrapper.sv": "1b24ec816da962ae531f2277ba5e1f1d3d68c3882b7db1c76b3bc458ed1540fe",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TlbMissQueue.sv": "45e06483e64375e7afb45778c0d55178b209c2e2bfc2c8f0ca04572ef8fd968d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TlbPrefetch.sv": "4ce16aa49e26f7848ad3f7a700d86b067f485f637bb9e325f1a2175554a5887b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/LLPTW.sv": "aa15db28f0e78a7797ec989b38c957034a5e4840d700fd7158155fa4b596b73b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/MbistBitmapCache.sv": "02f4ff895e58de5f6adfab5838ccec33c9312b13e4c86d89c585745c569d4626",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/MbistPipePtwL0.sv": "b9f3165b7f4519047738cca0a7c2e751f55e20e402efcad1389fc83d48d9ebb3",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/MbistPipePtwL1.sv": "4b95df90e1c3e09a33294fc8ab58b99429260b2b0ca6fa2f01934f113cd2f5df",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/PMP.sv": "35177a5266568b7f3a6adf2723fc22b788ba21e078fe8e1abe015552ef3135d5",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/PMPChecker.sv": "3dc22116d1294c2abb48279a102c36b06c710f603446457bf940493cb4bdff11",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/PTW.sv": "d5cf267adbac5fac3872a53a214925852beef0463349b52bce371d4f6f453289",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/PtwCache.sv": "4e315378e1da6bdcc735c76b8ef53a773a771dd1b4fb00d955f83f1b81c8912f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Queue40_L2TlbMQBundle.sv": "5dfd6d1d64cbfa46efcdaf073dfcdc430759c302182f791563c9a0ee0651ad66",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/RRArbiterInit.sv": "add4fe95dc0e2c82f63d529d27aee254ce915448d3e976160fccdbdbc73b6a0b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/RRArbiterInit_1.sv": "7924a8360be6d369d16feade2252a173b79b74d6fedcb6bd306640ac7a83d835",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SRAMTemplate_286.sv": "2b40ed80d5e47b14ad4b52032190b5d732f09516c3a2f2a2dbc30fde1ddeac96",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SRAMTemplate_290.sv": "a7c6183c92966eb72216e869a525c648e08f3dd57dd7ac7e91a4fe2f401d7830",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SRAMTemplate_291.sv": "14bfc02acefa593f4a1730892ef022d04bb200eb25f388cb548913edbf8db71d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SRAMTemplate_305.sv": "3798f79945d824cc4e1ef26fd332b9b82d96ba5890f7ea35c00f2607ad8c453c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SplittedSRAM.sv": "b68b5ad0d744fa5444dacd2a339276d498eb0d36ba863ab635fc45c2544490fc",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SplittedSRAM_1.sv": "2bbad83f1b08930ee196275c012bedeab04fbb41b2579343239dbd1fdd5a632f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/SplittedSRAM_2.sv": "81f7f029a00614e902e12ae03aa606ea96c9d631eda6470bdcf1cc6cd272a712",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/TwoLevelRRArbiter.sv": "2fafc860690dcd8e11135657a28654d633fb7faa0a00c3ddda6b905487d391ed",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/array_32x90.sv": "a9bfbec6a526019f1d2335d9dbbbb04ebabfb6447caed253c6d683da602f2766",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/array_4x786.sv": "f5c6c7862619da63bce1380d055ce052166e4e162fd7a7ed47bb3fd7cafd865a",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/array_64x114.sv": "be3a6246b42477d3277da8547df8279d37ef580cfecc6f749a8f2d8b44c25c90",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/filelist.f": "8b6db4ec2cc21c9f721429ec359787bc6ec6f1bb74f8f439db76a4e0254cd809",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/ram_40x47.sv": "d6319ce48d3ec5ed5dac3daa1efedcca47dae75cba2f3ff601a5ed0fee873875",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/sram_array_1p32x90m45s1h0l1b_bitmap.sv": "424abfaf97ef3b9476dbde8233b64782a9cf681b9ac46ba720eb85bb4f555e64",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv": "eef78f6b8cf3322466507f229c3650bba62f8ee38f46086cd701c411e196a300",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv": "fdd121a3ec18538969e61d12300cbe53764ce277e5bad44d8d8c21bc918bc6dc",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/module.json": "8b3ed642a71127306d6871bc0761449b1dbbb6bad631b5944761a3e92ac0a61f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/Support.lean": "fa18c244d52d34c84a31ee25a1b9e8dbd02bdd71c0eb3b9bd63e44ad5a520e95",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/config_evidence.json": "e4e2891ea47bc7b98bd6aa1d40dd6dc8b5a4bee093563f4b16829806c3e2bcd4",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/config_model.lock.json": "fe36f655f868f7ab5fc8f2e1ab5433e537cb09ac5ef5642efc08cb56496b3441",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/plan_functions.md": "0a1bec9526942c1310737ce2dabc9c749f5fb2f419768ebd59d8656c52e13c2f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/proof_perf.lean": "84668b0034cd85d04cefa1ea49f4aed226ff3f38b760d9cb0659884beed46051",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/proof_safe.lean": "9a5417609769ab42d577dae14a3e63acb74f6aa8c6ff66931cf6e8da24859486",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/plan_functions.md": "d3202f098be7ab3d9e55547202f19d52e1f9ed641a0d9aadc6b96198f4fc5670",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pmp1.log": "2b76ae85a5738f09a264c5e6c505090e9dba7a558eac427d170abe19fc69dd93",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pmp2.log": "53f75db07e36f40cc99a5094ecd46322f17b19b8b1194f1937dbdcb61cd4b344",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/config_evidence.json": "ace62ebd392a14177b87171bc5e9b16517f97b369d70896262a92d7c8fad9e96",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/config_model.lock.json": "5b98de5963080a465df52ac377c4ea241424a505a5896417d0f39ff863bfdfec",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/plan_functions.md": "dc1abd9a309a4b6471a407e74e6fd083a104306f560d6a9c24c4751280350fb2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/proof_fill.lean": "d709322b63a449ce1f46e3ca9b7ce864a5223a40561e6a5b46c56a17aa81796d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/proof_unique.lean": "4ccd2c2aab69ea48463bfa3d6aafa755bb356be8e34eaefdc70efce25b1a8147"
+  }
+}

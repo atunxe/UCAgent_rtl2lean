@@ -1,0 +1,20 @@
+--- a/src/main/scala/xiangshan/cache/mmu/Repeater.scala
++++ b/src/main/scala/xiangshan/cache/mmu/Repeater.scala
+@@ -202,7 +202,7 @@
+   val ptwResp_EntryMatchFirst = firstValidIndex(ptwResp_EntryMatchVec, true.B)
+   val ptwResp_ReqMatchVec = io.tlb.req.map(a => io.ptw.resp.valid && a.bits.s2xlate === io.ptw.resp.bits.s2xlate && io.ptw.resp.bits.hit(a.bits.vpn, io.csr.satp.asid, io.csr.vsatp.asid, io.csr.hgatp.vmid, allType = true))
+ 
+-  io.refill := Cat(ptwResp_EntryMatchVec).orR && io.ptw.resp.fire
++  io.refill := !io.flush && Cat(ptwResp_EntryMatchVec).orR && io.ptw.resp.fire
+   io.ptw.resp.ready := true.B
+   // DontCare
+   io.tlb.req.map(_.ready := true.B)
+@@ -501,7 +501,7 @@
+     v && ptwResp_hit(vpn, s2xlate, io.ptw.resp.bits)
+   }
+   }
+-  val ptwResp_valid = GatedValidRegNext(io.ptw.resp.fire && Cat(ptwResp_OldMatchVec).orR, init = false.B)
++  val ptwResp_valid = GatedValidRegNext(!flush && io.ptw.resp.fire && Cat(ptwResp_OldMatchVec).orR, init = false.B)
+   // May send repeated requests to L2 tlb with same vpn(26, 3) when sector tlb
+   val oldMatchVec_early = io.tlb.req.map(a => vpn.zip(v).zip(s2xlate).map{ case ((pi, vi), s2xlate) => vi && pi === a.bits.vpn && s2xlate === a.bits.s2xlate })
+   val lastReqMatchVec_early = io.tlb.req.map(a => tlb_req.map{ b => b.valid && b.bits.vpn === a.bits.vpn && canEnqueue && b.bits.s2xlate === a.bits.s2xlate})

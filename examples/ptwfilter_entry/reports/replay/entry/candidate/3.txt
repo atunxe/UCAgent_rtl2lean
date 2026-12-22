@@ -1,0 +1,9 @@
+CASE p4_goal_fine_page_hint
+t=0 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=1 io_flush=0 io_ptw_resp_valid=0 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=0 io_hint_resp_valid=0
+t=2 io_flush=0 io_ptw_resp_valid=1 io_ptw_req_0_ready=0 io_ptw_req_0_valid=0 io_ptw_req_0_bits_vpn=0 io_refill=0 io_getGpa=0 io_hint_req_0_full=1 io_hint_resp_valid=0
+all port differences=0
+- @HOME@/cex-review.PStZ5r4k/test/ptwfilter_entry.sv:3034: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 18ps; walltime 0.000 s; speed 357.100 ns/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

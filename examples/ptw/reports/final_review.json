@@ -1,0 +1,73 @@
+{
+  "component": "ptw",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "旁路 VPN 已从 0x10 改为 0x8。无效拍改变 PTE 时仍影响 PPN 和权限，保持数据后现象消失。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "N04",
+    "N05"
+  ],
+  "disposition_ids": [
+    "X02"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "N04",
+      "component": "ptw",
+      "category": "open",
+      "check": "CK-S1-WALK",
+      "title": "无效返回拍的数据改变叶节点 PPN",
+      "status": "候选仍复现",
+      "observation": "t5 有效返回 0xc3，t6 无效拍改为 0x400000c3，响应 PPN 高段变为 0x20000。保持原数据时为 0。两版相同。",
+      "assessment": "普通路径组合读取返回总线。父级按来源保存 PTE，需确认到消费前能否被覆盖。 证明父级数据寿命，或在 PTW 内保存有效返回，再以同一自由输入序列复验。",
+      "rtl": "PTW:497-503,1632-1635",
+      "scala": "PageTableWalker:141-142,266-268 L2TLB:589-595,649-651",
+      "evidence": [
+        "reports/replay/ptw/rtl/p4_goal_leaf.txt",
+        "reports/replay/ptw/candidate/p4_goal_leaf.txt",
+        "reports/replay/ptw/rtl/p4_goal_leaf_hold_data.txt",
+        "reports/replay/ptw/candidate/p4_goal_leaf_hold_data.txt",
+        "reports/pte_control.txt"
+      ]
+    },
+    {
+      "id": "N05",
+      "component": "ptw",
+      "category": "open",
+      "check": "CK-RESP-RESULT",
+      "title": "等待消费的响应权限位发生变化",
+      "status": "候选仍复现",
+      "observation": "t6→7 响应一直有效、ready=0。内存无效拍数据从 0xc3 换为 0xcb，X 位由 0 变 1。保持数据时 X 始终为 0。两版相同。",
+      "assessment": "执行权限来自实时 PTE 的 bit 3。与 N04 共享数据寿命问题，本项针对背压期间载荷稳定。 检查所有权限位和故障字段在等待期间的稳定性，并确认同源下一笔响应是否能覆盖。",
+      "rtl": "PTW:509-510,1622-1625",
+      "scala": "PageTableWalker:141-142,266-268 L2TLB:589-595,649-651",
+      "evidence": [
+        "reports/replay/ptw/rtl/p9_goal_hold.txt",
+        "reports/replay/ptw/candidate/p9_goal_hold.txt",
+        "reports/replay/ptw/rtl/p9_goal_hold_hold_data.txt",
+        "reports/replay/ptw/candidate/p9_goal_hold_hold_data.txt",
+        "reports/pte_control.txt"
+      ]
+    },
+    {
+      "id": "X02",
+      "component": "ptw",
+      "category": "disposition",
+      "check": "CK-REFILL",
+      "title": "CK-REFILL",
+      "status": "候选定向通过",
+      "observation": "旁路输出 VPN 从旧值 0x10 改为本笔 0x8。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/replay/ptw/candidate/p2_goal_context.txt",
+        "reports/pte_control.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-verify/bitmap/monitor_plan.md",
+    "sha256": "85e9c5bb4f09a950a779345a9effdaed48a038754b85f1887b9026569835dab6"
+  },
+  "top": "BitmapMonitor",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-verify/bitmap",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv",
+    "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_monitor.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv": "85730ddfa5ec8d42f11cb9f0f1c264c6a6559e14935f1ca9357092f3f0b9a573",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv": "18fe08dc7d700880d03901aa4a56abca0f4d03238e631266671e08a09cd0570e",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv": "add4fe95dc0e2c82f63d529d27aee254ce915448d3e976160fccdbdbc73b6a0b",
+    "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_monitor.sv": "ea22e5463f5b9940bddfc6959370a66a772b6d06b8f66e1152072c1f9741b75a"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_keep_valid",
+      "kind": "assert",
+      "label": "goal_keep_valid",
+      "statement": "goal_keep_valid: assert property (cancel || !stalled || io_resp_valid)",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_monitor.sv:93:1"
+    },
+    {
+      "id": "p1_goal_keep_bits",
+      "kind": "assert",
+      "label": "goal_keep_bits",
+      "statement": "goal_keep_bits: assert property (cancel || !stalled || !io_resp_valid || saved==payload)",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_monitor.sv:95:1"
+    },
+    {
+      "id": "p2_goal_full",
+      "kind": "cover",
+      "label": "goal_full",
+      "statement": "goal_full: cover property (from_reset && !cancel && accepted==8 && io_req_valid && !io_req_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_monitor.sv:97:1"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "39707016a182fdfa1a0adf419cb62eb8a8d3a302a346d8630cb80d2399cb26f3",
+    "model.ir.json": "0b535e3528ee889d621593d76ad64b737ce90057713a74bda63b1ef17c35d8ad",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "31f8165e18fb9a1f9c0769a71ebb627450e3af1a388452c11c5d78f6f90480bb",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "7fb5c77413886e5386f06307fd568cfdc36e62d1232adc722bd818bdf585319d",
+    "BitmapMonitor.lean": "6b6d7b89833e17088cdc970549114408ee8df320c96041738755e72dc5181308",
+    "RTL2LeanGates_0.lean": "4c3e485a0e8b03734e50f9c944e203d84516c43b9cb75ae7555e4527f51d2c96",
+    "RTL2LeanGates_1.lean": "5c1b8fc1f25980de8e20f324c14616e2eff08456d399569f68a0bf52532bfd57",
+    "RTL2LeanGates_2.lean": "bc51b0bb8a8d392057c6cc3266f378901b4cd18f09ac5b7a07d1dcb72b5cd245",
+    "RTL2LeanGates_3.lean": "1bb39fd42443e2b1503775097098b81ff02eda8b2a56f5bfb4be0e11c55b145b",
+    "RTL2LeanGates_4.lean": "fe37a9031773901ca6a1a4f787053c1d0c312db9f2265a8dd21611bb9c574b9c",
+    "RTL2LeanGates_5.lean": "6bcd84a0e671738d46fb4da0d0f5d68d0d6d32b3b032269f190a8806148e7135"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

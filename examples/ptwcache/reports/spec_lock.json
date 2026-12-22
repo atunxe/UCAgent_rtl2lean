@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "config": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/module.json",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/PtwCache_design_document_zh.md",
+  "clock_check": {
+    "filelist": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/filelist.f",
+    "clock": "clock",
+    "defines": [
+      "SYNTHESIS"
+    ]
+  },
+  "simulations": [],
+  "top": "PtwCache",
+  "rows": {
+    "CK-API-REQ": {
+      "kind": "assume",
+      "requirement": "未接受请求载荷保持；`resp` 不与接受同拍有效",
+      "line": 386,
+      "owner": "dut"
+    },
+    "CK-API-REFILL": {
+      "kind": "assume",
+      "requirement": "`levelOH_*` 单热；回填单拍一层",
+      "line": 387,
+      "owner": "dut"
+    },
+    "CK-API-BITMAP": {
+      "kind": "assume",
+      "requirement": "唤醒与回填同拍时 `ready=0`",
+      "line": 388,
+      "owner": "dut"
+    },
+    "CK-HIT-PRIO": {
+      "kind": "assert",
+      "requirement": "命中层级与 ppn 按 L0→SP→L1→L2→L3 选择",
+      "line": 389,
+      "owner": "dut"
+    },
+    "CK-REFILL-EFFECT": {
+      "kind": "assert",
+      "requirement": "回填后同 VPN 查询命中并返回写入字段",
+      "line": 390,
+      "owner": "dut"
+    },
+    "CK-BYPASS-FLAG": {
+      "kind": "assert",
+      "requirement": "同 VPN 回填时 `bypassed` 置起且 `hit` 不变",
+      "line": 391,
+      "owner": "dut"
+    },
+    "CK-BITMAP-CHECK": {
+      "kind": "assert",
+      "requirement": "核查命中时返回 8 PTE 与正确 hitway/SPlevel",
+      "line": 392,
+      "owner": "dut"
+    },
+    "CK-PERF-COUNT": {
+      "kind": "assert",
+      "requirement": "`perf` 等于两拍前事件计数",
+      "line": 393,
+      "owner": "dut"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "背压、回填和唤醒冲突可达",
+      "line": 394,
+      "owner": "dut"
+    },
+    "CK-FLUSH-EFFECT": {
+      "kind": "assert",
+      "requirement": "冲刷后在途无 `resp` 且失效项不再命中",
+      "line": 395,
+      "owner": "dut"
+    },
+    "CK-RESET-RECOVERY": {
+      "kind": "assert",
+      "requirement": "复位期间 `resp.valid=0`，释放后无伪命中",
+      "line": 396,
+      "owner": "dut"
+    },
+    "CK-DFT-BYPASS": {
+      "kind": "assume",
+      "requirement": "DFT 端口无效时不影响功能路径",
+      "line": 397,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "control": {
+      "lock": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound",
+      "scope": "slice",
+      "links": {
+        "FG-API/FC-INPUT-CONTRACT/CK-API-REQ": "CK-API-REQ",
+        "FG-API/FC-INPUT-CONTRACT/CK-API-REFILL": "CK-API-REFILL",
+        "FG-API/FC-INPUT-CONTRACT/CK-API-BITMAP": "CK-API-BITMAP",
+        "FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY": "CK-COVER-BOUNDARY",
+        "FG-RECOVERY/FC-RECOVERY/CK-FLUSH-EFFECT": "CK-FLUSH-EFFECT",
+        "FG-RECOVERY/FC-RECOVERY/CK-RESET-RECOVERY": "CK-RESET-RECOVERY",
+        "FG-OBSERVE/FC-OBSERVE/CK-PERF-COUNT": "CK-PERF-COUNT"
+      }
+    }
+  },
+  "blockers": {
+    "CK-API-REQ": "严格同拍互斥被旧响应反驳；输入保持和本请求时延待核。",
+    "CK-API-REFILL": "只证回填阻塞入口；同拍可查与阻塞表述冲突，单层写与复制一致性未核。",
+    "CK-API-BITMAP": "只证冲突双阻塞；唤醒保持和标签协议未核。",
+    "CK-FLUSH-EFFECT": "sfence 同拍响应和入口握手反例；失效与 CSR 路径未核。",
+    "CK-RESET-RECOVERY": "只证响应有效位，未证明重新回填前无伪命中。",
+    "CK-COVER-BOUNDARY": "三项等待见证不包含同拍旁路、全未命中与完整协议检查。",
+    "CK-PERF-COUNT": "通道 6 为事件脉冲，累计计数契约有反例。",
+    "CK-DFT-BYPASS": "功能模式固定输入不能证明 DFT 隔离；门控 SRAM 整模转换受阻。"
+  },
+  "hashes": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/PtwCache_design_document_zh.md": "84564de6ac1f51e12495c047dc50927826d74b61b7c0628abdcc8acee542de1e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/Control.lean": "7a7b7a1693326eb0d688340701deffc89c95eda1b20370cc383696c0578972ff",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/Verification.lean": "ab5b7c8d64240ba27b7002ba6aed6024af26401be8a99d843f989c0c024f08aa",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/lakefile.toml": "288db3e9f9220e63ba1b910921d72eea02b4e616fe57fcedbb0b5eb69862125e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/manifest.json": "13cd62762494ad3ac716cea197ce59e90600c576105eb97a6d207bfc2a58c761",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/build/bound/model.ir.json": "1dcd46a8917a280695a24fad7321b33932151f91db5d665b19d80bf08c022f21",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv": "627783917a6c040434cff42b3cce94ad16e7b863e20e278173762d97a0e72dca",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/config_evidence.json": "8bd84211721c55cc8b4d41a7d95a07600ecd19ab9f102eab61fd0fdf745c6227",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/config_model.lock.json": "aee7f7551f02a283e70717829f0e3cf4b1398eaa9656955e5bb4953e52d40d35",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_admit.lean": "b7a2dc7b5b5399d4f177874517762b4f5e2523578bdfb32476189b43d4f2f826",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_block.lean": "343ca2adf9b425e1a61a97ced3d0a65433805bb4ffdd29c54f46f547b30de90f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_cancel.lean": "e058893f30cde2e5129a3dd25ce2e1285b10189d3204dad3e49a4c40cc468822",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_clear.lean": "797c6eb9e3eb3e406c7a7ed05067724cff3a25d763989f9d3d317f5ca2d0ea11",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_conflict.lean": "55489a8d4ecb2012cdae8eaf105c7381300b54786c5c42c475f87a80fa963d60",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_count.lean": "937269acb4d41fb3a30eeb7c6165ff572b0a6c9b47cd2e88ed26b3a4e127486b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_empty.lean": "2b52bac8c652cd299528e5fd552b626b9203e7323e44494cfedbc3b2b066d977",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_full.lean": "96cc5654b929e82dc07980d429e6c1358f8e7ffbd7bb5b1630ea5912621da981",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_overlap.lean": "d1971f90d55634f81afab173eb782cac9f027d3377bca3abc1a6a2d3cec4b846",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_reset.lean": "5412ffcd3d1add985f36c7853aa24856d712b49c8c6da33dc2d404a4ca29c34e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/proof_wait.lean": "b099e3170db5ecfc344204568ff896d9f3093b389118116141f8ead7b5af76f0",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/evidence/support_history.lean": "637af5a7f50ea063b3dc4d13e020dadad1e32c3d8ac47611631e2001e66d6f2e",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/ClockGate.sv": "da7f23bc71410e8f05f5a7d53585530c2cb6dfe16dde763b4844333f57d16e95",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL0.sv": "b9f3165b7f4519047738cca0a7c2e751f55e20e402efcad1389fc83d48d9ebb3",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL1.sv": "4b95df90e1c3e09a33294fc8ab58b99429260b2b0ca6fa2f01934f113cd2f5df",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/PtwCache.sv": "4e315378e1da6bdcc735c76b8ef53a773a771dd1b4fb00d955f83f1b81c8912f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_290.sv": "a7c6183c92966eb72216e869a525c648e08f3dd57dd7ac7e91a4fe2f401d7830",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_291.sv": "14bfc02acefa593f4a1730892ef022d04bb200eb25f388cb548913edbf8db71d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_305.sv": "3798f79945d824cc4e1ef26fd332b9b82d96ba5890f7ea35c00f2607ad8c453c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_1.sv": "2bbad83f1b08930ee196275c012bedeab04fbb41b2579343239dbd1fdd5a632f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_2.sv": "81f7f029a00614e902e12ae03aa606ea96c9d631eda6470bdcf1cc6cd272a712",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_4x786.sv": "f5c6c7862619da63bce1380d055ce052166e4e162fd7a7ed47bb3fd7cafd865a",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_64x114.sv": "be3a6246b42477d3277da8547df8279d37ef580cfecc6f749a8f2d8b44c25c90",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/filelist.f": "2b6a7a89e7399249bda691c697e1bd3637bc3a745a7dbcac24f8458e56cd7de7",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv": "eef78f6b8cf3322466507f229c3650bba62f8ee38f46086cd701c411e196a300",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv": "fdd121a3ec18538969e61d12300cbe53764ce277e5bad44d8d8c21bc918bc6dc",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/module.json": "175f95f7270fe310931b5f21f43cddd4b0ba7065416b418fc1fb586442c92e62",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/plan_functions.md": "d6ac50118f8d87c96ef71b85028a3b233ff3f3e90bd1bb8a7e01e34278c9d39b"
+  }
+}

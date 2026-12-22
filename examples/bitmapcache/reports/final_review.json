@@ -1,0 +1,33 @@
+{
+  "component": "bitmapcache",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "冲刷与回填同拍的旧命中由 1 次降至 0 次。MBIST 写入仍改变活跃行，退出协议待确认。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "incomplete",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "A04"
+  ],
+  "disposition_ids": [],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "A04",
+      "component": "bitmapcache",
+      "category": "open",
+      "check": "BitmapCache / MBIST",
+      "title": "测试写入改变活跃行命中值",
+      "status": "候选版仍复现",
+      "observation": "两版均在 t150 读到 0x88，MBIST 写入后 t161 同一活跃行命中 0x34。",
+      "assessment": "BitmapCheck.scala 418–421 行接入 MBIST。阵列被测试写入后原行仍有效，是否允许直接返回功能模式取决于恢复协议。 明确测试模式是否要求破坏性写入后的失效、恢复或重建，增加退出流程检查。",
+      "rtl": "BitmapCache:794 MbistBitmapCache",
+      "scala": "BitmapCheck.scala",
+      "evidence": [
+        "reports/replay/bitmapcache/original/trace.txt",
+        "reports/replay/bitmapcache/candidate/trace.txt",
+        "reports/bitmap_refill.txt"
+      ]
+    }
+  ]
+}

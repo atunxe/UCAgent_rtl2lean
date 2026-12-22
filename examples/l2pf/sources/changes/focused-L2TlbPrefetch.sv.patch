@@ -1,0 +1,48 @@
+--- a/L2TlbPrefetch.sv
++++ b/L2TlbPrefetch.sv
+@@ -74,7 +74,15 @@
+   reg  [1:0]  old_index;
+   wire [34:0] _next_line_T_1 = 35'(io_in_bits_vpn[37:3] + 35'h1);
+   reg  [37:0] next_req;
+-  wire        _v_T = io_out_ready & v;
++  wire        flush =
++    io_sfence_valid | io_csr_satp_changed | io_csr_vsatp_changed | io_csr_hgatp_changed
++    | io_csr_priv_virt_changed;
++  wire        _v_T = io_out_ready & v & ~flush;
++  wire        take = io_in_valid & ~flush & ~(_v_T & (next_req[37:3] == _next_line_T_1))
++    & ~(old_v_0 & (old_reqs_0[37:3] == _next_line_T_1))
++    & ~(old_v_1 & (old_reqs_1[37:3] == _next_line_T_1))
++    & ~(old_v_2 & (old_reqs_2[37:3] == _next_line_T_1))
++    & ~(old_v_3 & (old_reqs_3[37:3] == _next_line_T_1));
+   wire        _GEN = _v_T & old_index == 2'h0;
+   wire        _GEN_0 = _v_T & old_index == 2'h1;
+   wire        _GEN_1 = _v_T & old_index == 2'h2;
+@@ -88,12 +96,9 @@
+       old_reqs_2 <= next_req;
+     if (_GEN_2)
+       old_reqs_3 <= next_req;
+-    if (io_in_valid)
++    if (take)
+       next_req <= {_next_line_T_1, 3'h0};
+   end // always @(posedge)
+-  wire        flush =
+-    io_sfence_valid | io_csr_satp_changed | io_csr_vsatp_changed | io_csr_hgatp_changed
+-    | io_csr_priv_virt_changed;
+   always @(posedge clock or posedge reset) begin
+     if (reset) begin
+       old_v_0 <= 1'h0;
+@@ -110,13 +115,7 @@
+       old_v_3 <= ~flush & (_GEN_2 | old_v_3);
+       if (_v_T)
+         old_index <= (&old_index) ? 2'h0 : 2'(old_index + 2'h1);
+-      v <=
+-        ~flush
+-        & (io_in_valid & ~flush
+-           & {old_reqs_0[37:3] == _next_line_T_1 & old_v_0,
+-              old_reqs_1[37:3] == _next_line_T_1 & old_v_1,
+-              old_reqs_2[37:3] == _next_line_T_1 & old_v_2,
+-              old_reqs_3[37:3] == _next_line_T_1 & old_v_3} == 4'h0 | ~_v_T & v);
++      v <= ~flush & (take | ~_v_T & v);
+     end
+   end // always @(posedge, posedge)
+   `ifdef ENABLE_INITIAL_REG_

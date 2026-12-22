@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "top": "Slice",
+  "model_module": "Slice",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "dispatch/checks/check_slice.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/llptw",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv": "383b7247cf4768f5c08031b1bec75939f77d79ad233cf02c0a36372c2b8366da"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_handshake",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv:11:2",
+      "end_line": 11,
+      "instance": "Slice",
+      "label": "goal_handshake",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-REQ] No HPTW presentation under backpressure.",
+      "statement": "goal_handshake: assert (!io_hptw_req_valid || io_hptw_req_ready)",
+      "lean": {
+        "statement": "Model.p0_goal_handshake_safe",
+        "frame_predicate": "Model.p0_goal_handshake_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_handshake",
+        "trace": "RTL2LeanProofs.p0_goal_handshake_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_handshake_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_handshake_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_cancel",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv:13:2",
+      "end_line": 13,
+      "instance": "Slice",
+      "label": "goal_cancel",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] All five flush causes suppress three requests.",
+      "statement": "goal_cancel: assert (!(io_sfence_valid || io_csr_satp_changed || io_csr_vsatp_changed || io_csr_hgatp_changed || io_csr_priv_virt_changed) || !(io_mem_req_valid || io_bitmap_req_valid || io_hptw_req_valid))",
+      "lean": {
+        "statement": "Model.p1_goal_cancel_safe",
+        "frame_predicate": "Model.p1_goal_cancel_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_cancel",
+        "trace": "RTL2LeanProofs.p1_goal_cancel_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_cancel_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_cancel_bounded"
+      }
+    }
+  ]
+}

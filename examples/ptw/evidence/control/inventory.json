@@ -1,0 +1,37 @@
+[
+  {
+    "file": "proof_goal_seen_owner.lean",
+    "property": "p1_goal_seen_owner",
+    "purpose": "normal through 1: [FG-API/FC-REQUEST-CONTRACT/CK-REQ-ACCEPT] Reach the owner transaction branch."
+  },
+  {
+    "file": "proof_goal_seen_entries.lean",
+    "property": "p3_goal_seen_entries",
+    "purpose": "hit0 through 4: [FG-CORE/FC-STAGE1/CK-S1-HIT] Reach the entries transaction branch."
+  },
+  {
+    "file": "proof_goal_seen_guest.lean",
+    "property": "p5_goal_seen_guest",
+    "purpose": "guest through 4: [FG-CORE/FC-STAGE2/CK-GWALK] Reach the guest transaction branch."
+  },
+  {
+    "file": "proof_goal_seen_lower.lean",
+    "property": "p7_goal_seen_lower",
+    "purpose": "lower through 6: [FG-CORE/FC-LLPTW/CK-LLPTW] Reach the lower transaction branch."
+  },
+  {
+    "file": "proof_goal_seen_bitmap.lean",
+    "property": "p9_goal_seen_bitmap",
+    "purpose": "bitmap through 9: [FG-CORE/FC-BITMAP/CK-BITMAP] Reach the bitmap transaction branch."
+  },
+  {
+    "file": "proof_goal_seen_denied.lean",
+    "property": "p11_goal_seen_denied",
+    "purpose": "deny through 4: [FG-CORE/FC-PMP/CK-PMP] Reach the denied transaction branch."
+  },
+  {
+    "file": "proof_goal_seen_recover.lean",
+    "property": "p13_goal_seen_recover",
+    "purpose": "satp through 4: [FG-RECOVERY/FC-RECOVERY/CK-FLUSH] Reach the recover transaction branch."
+  }
+]

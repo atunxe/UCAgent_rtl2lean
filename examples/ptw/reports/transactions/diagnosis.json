@@ -1,0 +1,111 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/config_evidence.json",
+  "model_ir_sha256": "19a8d46b70c4b8a83694f95c4230b4c746c2b880cf0dc8469fb753571d8edba1",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p1_goal_owner",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:478:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p1_goal_owner_safe",
+      "cycle": null
+    },
+    {
+      "id": "p2_goal_context",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:480:3",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p2_goal_context_safe",
+      "cycle": 5
+    },
+    {
+      "id": "p3_goal_entries",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:482:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p3_goal_entries_safe",
+      "cycle": null
+    },
+    {
+      "id": "p4_goal_leaf",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:484:3",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p4_goal_leaf_safe",
+      "cycle": 6
+    },
+    {
+      "id": "p5_goal_guest",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:486:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p5_goal_guest_safe",
+      "cycle": null
+    },
+    {
+      "id": "p6_goal_lower",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:488:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p6_goal_lower_safe",
+      "cycle": null
+    },
+    {
+      "id": "p7_goal_bitmap",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:490:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p7_goal_bitmap_safe",
+      "cycle": null
+    },
+    {
+      "id": "p8_goal_denied",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:492:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p8_goal_denied_safe",
+      "cycle": null
+    },
+    {
+      "id": "p9_goal_hold",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:494:3",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p9_goal_hold_safe",
+      "cycle": 7
+    },
+    {
+      "id": "p10_goal_recover",
+      "kind": "assert",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/checks/check_packed_walk.sv:496:3",
+      "reason": "search_disabled",
+      "in_inventory": false,
+      "statement": "Model.p10_goal_recover_safe",
+      "cycle": null
+    }
+  ]
+}

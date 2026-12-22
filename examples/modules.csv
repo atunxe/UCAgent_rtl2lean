@@ -1,0 +1,22 @@
+﻿component,top,model_source,original_lock,review_lock,signoff,open,counterexample,review_ids,assertions
+bitmap,Bitmap,沿用工程,1.5.0,1.5.0,blocked,0,2,C01,bitmap/reports/assertions.csv
+bitmapcache,BitmapCache,沿用工程,1.5.0,1.5.0,blocked,0,0,,bitmapcache/reports/assertions.csv
+dtlb_load,TLB_1,沿用工程,1.4.0,1.4.0,blocked,0,0,,dtlb_load/reports/assertions.csv
+dtlb_prefetch,TLB_3,沿用工程,1.4.0,1.4.0,blocked,0,0,,dtlb_prefetch/reports/assertions.csv
+dtlb_store,TLB_2,沿用工程,1.4.0,1.4.0,blocked,0,1,C04,dtlb_store/reports/assertions.csv
+hptw,HPTW,GPT 新建,1.5.0,1.5.0,blocked,0,1,N03,hptw/reports/assertions.csv
+l2mq,L2TlbMissQueue,GPT 新建,1.5.0,1.5.0,blocked,1,0,,l2mq/reports/assertions.csv
+l2pf,L2TlbPrefetch,沿用工程,1.5.0,1.5.0,blocked,0,0,,l2pf/reports/assertions.csv
+l2tlb,L2TLB,GPT 新建,1.5.0,1.5.0,blocked,0,1,S05,l2tlb/reports/assertions.csv
+l2tlbwrapper,L2TLBWrapper,GPT 新建,1.5.0,1.5.0,blocked,0,1,A08,l2tlbwrapper/reports/assertions.csv
+llptw,LLPTW,沿用工程,1.4.0,1.5.0,blocked,0,6,C06 C07 C08,llptw/reports/assertions.csv
+pmp,PMP,GPT 新建,1.5.0,1.5.0,blocked,11,0,,pmp/reports/assertions.csv
+pmp_checker,PMPChecker,沿用工程,1.4.0,1.4.0,blocked,0,2,C10,pmp_checker/reports/assertions.csv
+ptw,PTW,GPT 新建,1.5.0,1.5.0,blocked,21,4,N04 N05,ptw/reports/assertions.csv
+ptwcache,PtwCache,GPT 新建,1.5.0,1.5.0,blocked,0,3,N06 N07 N08,ptwcache/reports/assertions.csv
+ptwfilter,PTWFilter,GPT 新建,1.5.0,1.5.0,blocked,19,3,N01 N02,ptwfilter/reports/assertions.csv
+ptwfilter_entry,PTWFilterEntry,沿用工程,1.4.0,1.4.0,blocked,0,3,C12 C13 C15,ptwfilter_entry/reports/assertions.csv
+ptwrepeater,PTWRepeaterNB,沿用工程,1.4.0,1.4.0,blocked,0,0,,ptwrepeater/reports/assertions.csv
+tlb,TLB,GPT 新建,1.5.0,1.5.0,blocked,0,1,N09,tlb/reports/assertions.csv
+tlbfa,TLBFA,GPT 新建,1.5.0,1.5.0,blocked,3,0,,tlbfa/reports/assertions.csv
+wrapper,TlbStorageWrapper,沿用工程,1.4.0,1.4.0,blocked,0,0,,wrapper/reports/assertions.csv

@@ -1,0 +1,21 @@
+Entry prior_issue=0 mode=1 full=1 id=0 refill=0
+  next_valid=0 vpn=0
+Entry prior_issue=1 mode=1 full=1 id=0 refill=1
+  next_valid=0 vpn=0
+Entry prior_issue=0 mode=3 full=0 id=3 refill=0
+  next_valid=1 vpn=1
+Entry prior_issue=1 mode=3 full=0 id=2 refill=1
+  next_valid=1 vpn=1
+Dedup mode=0 first=0 others=0 handshakes=1 refill=1 returned_getGpa=0
+Dedup mode=0 first=1 others=0 handshakes=1 refill=1 returned_getGpa=1
+Dedup mode=0 first=0 others=1 handshakes=1 refill=1 returned_getGpa=0
+Dedup mode=0 first=1 others=1 handshakes=1 refill=1 returned_getGpa=1
+Dedup mode=3 first=0 others=0 handshakes=1 refill=1 returned_getGpa=0
+Dedup mode=3 first=1 others=0 handshakes=1 refill=1 returned_getGpa=1
+Dedup mode=3 first=0 others=1 handshakes=1 refill=1 returned_getGpa=0
+Dedup mode=3 first=1 others=1 handshakes=1 refill=1 returned_getGpa=1
+Late response refill=0 hint_valid=0 getGpa=1
+- @HOME@/cex-review.PStZ5r4k/archive/review/entry_case.sv:134: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 737ps; walltime 0.000 s; speed 3.344 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

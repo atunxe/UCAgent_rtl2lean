@@ -1,0 +1,18 @@
+{
+  "top":"PTWRepeaterNB", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"../../mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/outputs/PTWRepeaterNB_design_document_zh.md",
+  "filelist":"../../mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/filelist.f",
+  "owners":{"CK-API-REQ":"environment"},
+  "blockers":{
+    "CK-REQ-ACCEPT":"严格入口握手蕴含下拍转发与清零同沿丢弃冲突，见 p0。",
+    "CK-RESP-ACCEPT":"严格响应握手蕴含下拍交付与清零同沿丢弃冲突，见 p1。",
+    "CK-RESET":"异步清空不保证释放首拍事务存活，见 p2 及 OPEN-RESET-01。",
+    "CK-FLUSH-RACE":"须明确已握手保留指对端完成还是入口接受；OPEN-FLUSH-01 旧响应仍可回送。",
+    "CK-API-REQ":"输入稳定性及返回身份待系统确认，安全证明未使用环境假设。"
+  },
+  "batches":[
+    {"name":"core","scope":"full","lock":"config_model.lock.json","inventory":"config_review.json"},
+    {"name":"api","scope":"slice","lock":"api/config_model.lock.json","inventory":"api/config_evidence.json"},
+    {"name":"race","scope":"slice","lock":"race/review/config_model.lock.json","inventory":"race/review/config_evidence.json"}
+  ]
+}

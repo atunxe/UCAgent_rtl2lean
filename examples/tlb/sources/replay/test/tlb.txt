@@ -1,0 +1,2 @@
+p0_goal_global
+no_hfence

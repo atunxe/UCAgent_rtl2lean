@@ -2,7 +2,13 @@
 
 用于 RTL 模块验证的 **rtl2lean-workflow 1.5.0**。模块审计自动生成离线 HTML，支持直接导出历史结果。原生 rtl2lean 固定为 `0.1.0+4b138ea`，需另行安装。
 
-## MMU 验证记录
+## MMU 源码复核后剩余的断言
+
+[按组件查看](examples/README.md) · [55 条 open](examples/open.csv) · [28 条反例](examples/counterexamples.csv) · [83 条合并表](examples/assertions.csv) · [复查方法](examples/source_check/README.md)
+
+复核 21 个组件后，15 个组件仍有待查断言。28 条反例中，21 条在对应候选版复现，其余 7 条保留同源或发布版证据。候选修改尚未完成整模 Lean 签核。
+
+## MMU 原锁复验归档
 
 [按组件查看断言与证明](mmu-assertions/README.md) · [证明归档](mmu-proof.rtl2lean/README.md) · [批次索引](mmu-proof.rtl2lean/bundle.json)
 

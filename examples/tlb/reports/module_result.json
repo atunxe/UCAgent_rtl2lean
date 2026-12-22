@@ -1,0 +1,363 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "TLB",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/TLB_design_document_zh.md",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "采样沿输入稳定且 `flush` 与请求同步",
+      "line": 375,
+      "owner": "environment",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT",
+          "status": "missing",
+          "properties": []
+        }
+      ],
+      "blocker": "接口保持至采样沿依赖上游；离散序列不能证明沿内稳定。",
+      "status": "conflict"
+    },
+    "CK-API-PTW": {
+      "kind": "assume",
+      "requirement": "PTW 可即时接收请求且响应可匹配",
+      "line": 376,
+      "owner": "environment",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-PTW",
+          "status": "missing",
+          "properties": []
+        }
+      ],
+      "blocker": "定向提供 ready 与匹配返回，外部接收能力和无标签响应归属待确认。",
+      "status": "conflict"
+    },
+    "CK-LOOKUP-HIT": {
+      "kind": "assert",
+      "requirement": "命中向量唯一且与参考表项一致",
+      "line": 377,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-LOOKUP/CK-LOOKUP-HIT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_lookup",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "缺 48 路全历史唯一性及各掩码/地址空间参考模型等价证明。",
+      "status": "conflict"
+    },
+    "CK-FAULT": {
+      "kind": "assert",
+      "requirement": "异常分类只在对应有效阶段置位",
+      "line": 378,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-FAULT/CK-FAULT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_permissions",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "access",
+          "path": "FG-CORE/FC-FAULT/CK-FAULT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_fetch",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "组合取指切片全称证明与顶层定向检查，缺全历史集成证明。",
+      "status": "conflict"
+    },
+    "CK-PREFAULT": {
+      "kind": "assert",
+      "requirement": "预故障拍 `miss` 为 0 且异常优先",
+      "line": 379,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-LOOKUP/CK-PREFAULT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_priority",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "prepare",
+          "path": "FG-CORE/FC-LOOKUP/CK-PREFAULT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_range",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "组合分类已证；顶层寄存优先级仅定向。原文复位清预故障与无复位寄存器有差异。",
+      "status": "conflict"
+    },
+    "CK-RESP-STEER": {
+      "kind": "assert",
+      "requirement": "`paddr` 与 `miss` 的驱动条件与锁存请求一致",
+      "line": 380,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-LOOKUP/CK-RESP-STEER",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_steer",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "顶层地址和 PBMT 为定向序列，未遍历所有页级和历史。",
+      "status": "conflict"
+    },
+    "CK-PTW-BYPASS": {
+      "kind": "assert",
+      "requirement": "旁路结果只在响应到达后 1 拍使用",
+      "line": 381,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-PTW/CK-PTW-BYPASS",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_bypass",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "仅验证所列响应延迟、旁路过期与重查，未穷尽返回交叠。",
+      "status": "conflict"
+    },
+    "CK-REFILL-SFENCE": {
+      "kind": "assert",
+      "requirement": "失效拍不发生回填且失效表项不再命中",
+      "line": 382,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-REFILL/CK-REFILL-SFENCE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_invalidate",
+              "status": "proven",
+              "kind": "custom"
+            },
+            {
+              "id": "lean_goal_virtual",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "fence",
+          "path": "FG-CORE/FC-REFILL/CK-REFILL-SFENCE",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p0_goal_global",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p1_goal_control",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "已核验反例：hfencev rs2=1 清除匹配 VMID 的全局项，与原规格第284行仅清非全局项冲突；PLRU 与选择性清除尚未穷尽。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-GPA": {
+      "kind": "assert",
+      "requirement": "客户物理地址只在待获取标志匹配时有效",
+      "line": 383,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-REFILL/CK-GPA",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_gpa",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "两阶段叶子定向；待获取匹配、假/非叶、饱和清除尚未穷尽。",
+      "status": "conflict"
+    },
+    "CK-RECOVERY": {
+      "kind": "assert",
+      "requirement": "`flush`/`reset` 后无对应响应或 PTW 请求",
+      "line": 384,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-RECOVERY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_recover",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "取消和复位为定向序列；未证明任意在途组合及迟到响应隔离。",
+      "status": "conflict"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "等待与边界分箱可达",
+      "line": 385,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-PTW/CK-COVER-BOUNDARY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_wait",
+              "status": "proven",
+              "kind": "custom"
+            },
+            {
+              "id": "lean_goal_capacity",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "定向序列使用外部读回判定容量，未直接采集全部内部有效位及所有等待交叉。",
+      "status": "conflict"
+    },
+    "CK-COVER-CONFIG": {
+      "kind": "cover",
+      "requirement": "模式与阶段编码交叉可达",
+      "line": 386,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-CORE/FC-LOOKUP/CK-COVER-CONFIG",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_modes",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "模式组合定向检查观察次拍 PTW 编码，非接受沿内部信号的原生 cover。",
+      "status": "conflict"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "no_clock_obstacle_detected",
+    "exit_code": 0,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 0，锁存器 0"
+  },
+  "batches": {
+    "full": {
+      "scope": "full",
+      "outcome": "open_or_bounded",
+      "exit_code": 3,
+      "warnings": [],
+      "error": null
+    },
+    "fence": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    },
+    "access": {
+      "scope": "slice",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    },
+    "prepare": {
+      "scope": "slice",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 1,
+    "proven": 14,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "fence"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

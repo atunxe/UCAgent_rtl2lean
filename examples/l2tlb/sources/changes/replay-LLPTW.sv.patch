@@ -1,0 +1,67 @@
+--- a/LLPTW.sv
++++ b/LLPTW.sv
+@@ -931,25 +931,35 @@
+   reg  [2:0]       mem_refill_id;
+   wire [5:0]       _io_cache_valid_T =
+     {is_cache_0, is_cache_1, is_cache_2, is_cache_3, is_cache_4, is_cache_5};
+-  wire [41:0]      _io_cache_bits_T_26 =
+-    {is_cache_0 ? entries_0_req_info_vpn : 38'h0,
+-     is_cache_0 ? entries_0_req_info_s2xlate : 2'h0,
+-     is_cache_0 ? entries_0_req_info_source : 2'h0}
+-    | {is_cache_1 ? entries_1_req_info_vpn : 38'h0,
+-       is_cache_1 ? entries_1_req_info_s2xlate : 2'h0,
+-       is_cache_1 ? entries_1_req_info_source : 2'h0}
+-    | {is_cache_2 ? entries_2_req_info_vpn : 38'h0,
+-       is_cache_2 ? entries_2_req_info_s2xlate : 2'h0,
+-       is_cache_2 ? entries_2_req_info_source : 2'h0}
+-    | {is_cache_3 ? entries_3_req_info_vpn : 38'h0,
+-       is_cache_3 ? entries_3_req_info_s2xlate : 2'h0,
+-       is_cache_3 ? entries_3_req_info_source : 2'h0}
+-    | {is_cache_4 ? entries_4_req_info_vpn : 38'h0,
+-       is_cache_4 ? entries_4_req_info_s2xlate : 2'h0,
+-       is_cache_4 ? entries_4_req_info_source : 2'h0}
+-    | {is_cache_5 ? entries_5_req_info_vpn : 38'h0,
+-       is_cache_5 ? entries_5_req_info_s2xlate : 2'h0,
+-       is_cache_5 ? entries_5_req_info_source : 2'h0};
++  reg cache_hold;
++  reg [2:0] cache_saved;
++  wire [2:0] cache_ptr = cache_hold ? cache_saved :
++    is_cache_0 ? 3'd0 :
++    is_cache_1 ? 3'd1 :
++    is_cache_2 ? 3'd2 :
++    is_cache_3 ? 3'd3 :
++    is_cache_4 ? 3'd4 :
++    is_cache_5 ? 3'd5 :
++    3'd0;
++  always @(posedge clock or posedge reset) begin
++    if (reset) begin
++      cache_hold <= 1'b0;
++      cache_saved <= 3'd0;
++    end else if (flush || ((|_io_cache_valid_T) && io_cache_ready)) begin
++      cache_hold <= 1'b0;
++    end else if ((|_io_cache_valid_T) && !cache_hold) begin
++      cache_hold <= 1'b1;
++      cache_saved <= cache_ptr;
++    end
++  end
++  wire [41:0] _io_cache_bits_T_26 =
++    (is_cache_0 && cache_ptr == 3'd0) ? {entries_0_req_info_vpn, entries_0_req_info_s2xlate, entries_0_req_info_source} :
++    (is_cache_1 && cache_ptr == 3'd1) ? {entries_1_req_info_vpn, entries_1_req_info_s2xlate, entries_1_req_info_source} :
++    (is_cache_2 && cache_ptr == 3'd2) ? {entries_2_req_info_vpn, entries_2_req_info_s2xlate, entries_2_req_info_source} :
++    (is_cache_3 && cache_ptr == 3'd3) ? {entries_3_req_info_vpn, entries_3_req_info_s2xlate, entries_3_req_info_source} :
++    (is_cache_4 && cache_ptr == 3'd4) ? {entries_4_req_info_vpn, entries_4_req_info_s2xlate, entries_4_req_info_source} :
++    (is_cache_5 && cache_ptr == 3'd5) ? {entries_5_req_info_vpn, entries_5_req_info_s2xlate, entries_5_req_info_source} :
++    42'd0;
+   wire             has_bitmap_resp =
+     is_bitmap_resp_0 | is_bitmap_resp_1 | is_bitmap_resp_2 | is_bitmap_resp_3
+     | is_bitmap_resp_4 | is_bitmap_resp_5;
+@@ -961,9 +971,6 @@
+   reg              io_perf_2_value_REG_1;
+   reg  [2:0]       io_perf_3_value_REG;
+   reg  [2:0]       io_perf_3_value_REG_1;
+-  wire [2:0]       cache_ptr =
+-    {2'h0, is_cache_1} | {1'h0, is_cache_2, 1'h0} | (is_cache_3 ? 3'h3 : 3'h0)
+-    | {is_cache_4, 2'h0} | (is_cache_5 ? 3'h5 : 3'h0);
+   wire             dup_vec_0 =
+     io_in_bits_req_info_vpn[37:3] == entries_0_req_info_vpn[37:3]
+     & io_in_bits_req_info_s2xlate == entries_0_req_info_s2xlate;

@@ -1,0 +1,32 @@
+--- a/PTWRepeaterNB.sv
++++ b/PTWRepeaterNB.sv
+@@ -180,10 +180,10 @@
+   reg         recv;
+   reg         sent;
+   wire        _delay_io_out;
+-  wire        _sent_T = ~sent & io_tlb_req_0_valid;
++  wire        _sent_T = ~_delay_io_out & ~sent & io_tlb_req_0_valid;
+   reg  [37:0] req_vpn;
+   reg  [1:0]  req_s2xlate;
+-  wire        _recv_T = ~recv & io_ptw_resp_valid;
++  wire        _recv_T = ~_delay_io_out & ~recv & io_ptw_resp_valid;
+   reg  [1:0]  resp_s2xlate;
+   reg  [34:0] resp_s1_entry_tag;
+   reg  [15:0] resp_s1_entry_asid;
+@@ -404,7 +404,7 @@
+        | io_csr_priv_virt_changed),
+     .io_out (_delay_io_out)
+   );
+-  assign io_tlb_req_0_ready = ~sent;
++  assign io_tlb_req_0_ready = ~_delay_io_out & ~sent;
+   assign io_tlb_resp_valid = recv;
+   assign io_tlb_resp_bits_s2xlate = resp_s2xlate;
+   assign io_tlb_resp_bits_s1_entry_tag = resp_s1_entry_tag;
+@@ -465,6 +465,6 @@
+   assign io_ptw_req_0_valid = sent;
+   assign io_ptw_req_0_bits_vpn = req_vpn;
+   assign io_ptw_req_0_bits_s2xlate = req_s2xlate;
+-  assign io_ptw_resp_ready = ~recv;
++  assign io_ptw_resp_ready = ~_delay_io_out & ~recv;
+ endmodule
+ 

@@ -1,0 +1,21 @@
+{
+  "inventory": "b4563f92af69bdf156568c4336d71e7e1363503cf26d168cdc1e2edc9c522854",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/support_all.lean": "97f3a4c794ded0c7a0773e250b6d17352f6c60a2c16c61335f15aef25b057ab5",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p0_goal_fault0.lean": "15eba7f79ff9813fe3d4c6dd84866163bfa3640bb61b69d213c1d6192d229327",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p1_goal_fault1.lean": "beb1fd50b21ce0124394d0072a76938c326fcf157def923928be8043b6cac1ad",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p2_goal_fault2.lean": "890e55262f41751d997384375273b5a96c63bc7fdced738d596d0fb85f28cd4f",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p3_goal_class0.lean": "1255c56980e983c47f35c6d4b8ad0918111f5aacc36d1a56d51bb3a60faf9500",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p4_goal_class1.lean": "67dcc4c0708220193842a036790c5ffbc55f8cec484912fac86c4bfc45755f59",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p5_goal_class2.lean": "c8e4ae65d944cdb959ced29f2b093afedd90505e04c276444a6ee43a72ea634b",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p6_goal_pmp0.lean": "708e2c8ffc8f101e6d0bf5db5ed768d272e420a79fa71f2970984c269ac7662e",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p7_goal_pmp1.lean": "1db27371175ebf3e033fb6386286a3d43ee30ba42b88a0098e449341a8d74f5c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p8_goal_pmp2.lean": "8abdc4fcdb191fa6aff40120452d8e81918f2eb7ce2ec98d19b2bebfb12d5738",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p9_goal_pma0.lean": "b2cea56c33f63d592b675cdcf52e0bfe82088586e3602b57c1d6a20e810f12f4",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p10_goal_pma1.lean": "6a53a3174aa3c2e77e64720f22e9824be6b90502d95eed02b8ef5ddb815f3e9f",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p11_goal_pma2.lean": "88fb53a8e03094bc7dab334e50b65b9b8ce7ffe567a6cb8954dc614d50323944",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p12_goal_cache.lean": "5e2f3b913d8a7e04df36c47db9564a727fb5cc291b76e9eae1e6263a102fdd92",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p13_goal_atom.lean": "a0a02e79955fae8d9f616c517e6c1eaa36d0d7e259a266ad510b3a75f2139378",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p14_goal_match.lean": "0f2e7c542ec7853533f816708394ce2674ba5ec5fca7e1ad9f35af287ea29e70"
+  }
+}

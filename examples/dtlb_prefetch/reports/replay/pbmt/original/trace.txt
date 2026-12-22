@@ -1,0 +1,13 @@
+PBMT S1=0 S2=0 result=0 faults=000
+PBMT S1=0 S2=1 result=1 faults=000
+PBMT S1=0 S2=2 result=2 faults=000
+PBMT S1=1 S2=0 result=1 faults=000
+PBMT S1=1 S2=1 result=1 faults=000
+PBMT S1=1 S2=2 result=1 faults=000
+PBMT S1=2 S2=0 result=2 faults=000
+PBMT S1=2 S2=1 result=2 faults=000
+PBMT S1=2 S2=2 result=2 faults=000
+- @HOME@/cex-review.PStZ5r4k/archive/review/access_case.sv:51: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 18ps; walltime 0.000 s; speed 267.364 ns/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

@@ -1,0 +1,32 @@
+{
+  "component": "tlb",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "全 ASID 冲刷清除全局项的见证在发布版复现。应区分指定 ASID 与全 ASID 的规则。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "N09"
+  ],
+  "disposition_ids": [],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "N09",
+      "component": "tlb",
+      "category": "open",
+      "check": "CK-REFILL-SFENCE",
+      "title": "全 ASID 冲刷清除了全局项",
+      "status": "基线复现",
+      "observation": "t7 之前已命中 0x8805a。发出 hfencev 后 t11 miss=walk=1，无冲刷对照仍命中 0x8805a。",
+      "assessment": "rs2 标志表示寄存器为 x0。全 ASID 分支按 VMID 清除，只有指定 ASID 的分支检查非全局位。原规格第 284 行未区分。 分别定义全 ASID、指定 ASID 的全局页规则，加入不同 VMID 的保留对照。",
+      "rtl": "TLBFA:4879-4884,7487",
+      "scala": "Fence:70-71 TLBStorage:157-165",
+      "evidence": [
+        "reports/replay/tlb/rtl/p0_goal_global.txt",
+        "reports/replay/tlb/rtl/no_hfence.txt"
+      ]
+    }
+  ]
+}

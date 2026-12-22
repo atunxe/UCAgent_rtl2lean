@@ -1,0 +1,8 @@
+original
+mode=8 pmp=000000002008 mem=000000002010
+mode=9 pmp=000000002008 mem=000000002010
+allow=32 mismatch=24 deny_checks=32
+candidate
+mode=8 pmp=000000002010 mem=000000002010
+mode=9 pmp=000000002010 mem=000000002010
+allow=32 mismatch=0 deny_checks=32

@@ -1,0 +1,66 @@
+{
+  "component": "l2tlb",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "候选组合中仍出现等待期间响应标签变化，阻塞事件 10 仍为零。WFI 撤销请求的保持要求待确认。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "A05",
+    "A06"
+  ],
+  "disposition_ids": [],
+  "observation_ids": [
+    "S05"
+  ],
+  "cases": [
+    {
+      "id": "A05",
+      "component": "l2tlb",
+      "category": "open",
+      "check": "L2TLB / 响应",
+      "title": "响应阻塞时标签改变",
+      "status": "候选版仍复现",
+      "observation": "两版 147 拍均与原轨迹一致。t116→117 无冲刷且 ready=0，tag 从 0x246A 变成 0x2468。t127、128 两笔都被接收。",
+      "assessment": "L2TLB.sv 19762 行及响应仲裁器的输出在等待期间重选。轨迹中两笔请求最后都被接收。 按接口稳定性要求决定是否锁定响应源，保留两笔均消费的对照。",
+      "rtl": "L2TLB:19762 Arbiter1_L2TLBImp_Anon",
+      "scala": "L2TLB.scala",
+      "evidence": [
+        "reports/replay/l2tlb/original/trace.csv",
+        "reports/replay/l2tlb/candidate/trace.csv"
+      ]
+    },
+    {
+      "id": "A06",
+      "component": "l2tlb",
+      "category": "open",
+      "check": "L2TLB / 事件 10",
+      "title": "事件 10 的阻塞条件无法成立",
+      "status": "候选版仍复现",
+      "observation": "两版 t4–146 的事件 10 均为 0。上游 valid 已包含 ready，计数条件又要求同一 ready 为 0，计数条件恒假。",
+      "assessment": "L2TLB.scala 382 行用 fire 驱动请求有效，PageTableCache.scala 1433 行再次与非 ready 相与，阻塞条件无法成立。 若目标是统计阻塞，在 ready 门控前取有效意图，增加能触发计数的正向测试。",
+      "rtl": "L2TLB:12413–12415 PtwCache:35821,44430",
+      "scala": "L2TLB.scala | PageTableCache.scala",
+      "evidence": [
+        "reports/replay/l2tlb/original/trace.csv",
+        "reports/replay/l2tlb/candidate/trace.csv"
+      ]
+    },
+    {
+      "id": "S05",
+      "component": "l2tlb",
+      "category": "observation",
+      "check": "CK-MEM-REQ-FORMAT",
+      "title": "WFI 门控撤销 A 通道请求",
+      "status": "关联观察",
+      "observation": "已覆盖组件的补充见证。run1 在 t21–23 撤销，t26 握手。与原 A08 为同类门控问题，保留独立 CK，不重复计入增量。",
+      "assessment": "",
+      "rtl": "L2TLB:19758",
+      "scala": "L2TLB:501-504,526,565",
+      "evidence": [
+        "reports/related/run1.txt"
+      ]
+    }
+  ]
+}

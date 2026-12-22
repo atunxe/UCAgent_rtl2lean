@@ -1,0 +1,12 @@
+case t io_ptw_req_0_valid io_ptw_req_0_ready io_ptw_resp_valid _flush_delay_io_out inflight_counter counter io_tlb_resp_valid
+p6_goal_balance 0 0 1 0 0 0 0 0
+p6_goal_balance 1 0 1 0 0 0 0 0
+p6_goal_balance 2 0 1 0 0 0 0 0
+p6_goal_balance 3 0 1 0 0 0 0 0
+p6_goal_balance 4 0 1 0 0 0 0 0
+p6_goal_balance 5 0 1 0 0 0 0 0
+p6_goal_balance 6 1 1 0 0 0 1 0
+p6_goal_balance 7 0 1 0 0 1 1 0
+p6_goal_balance 8 0 1 0 1 1 1 0
+p6_goal_balance 9 0 1 1 0 0 0 0
+p6_goal_balance 10 0 1 0 0 f 0 0

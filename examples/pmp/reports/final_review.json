@@ -1,0 +1,13 @@
+{
+  "component": "pmp",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "原锁记录 11 条未决性质。TOR 掩码规则存在规格分歧，需确认 CSR 锁定与更新时序。未登记核验反例。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "incomplete",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [],
+  "observation_ids": [],
+  "cases": []
+}

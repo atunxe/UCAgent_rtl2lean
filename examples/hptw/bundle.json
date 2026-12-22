@@ -1,0 +1,117 @@
+{
+  "top": "HPTW",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "4eb9c38e7e71120ee5b6b637f82faa21d9c008a2ad50432d727daae0e56646b1",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 3,
+    "proven": 15,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "conflict": 11,
+    "counterexample": 2
+  },
+  "modeling_run": "openai/gpt-6.3-astra",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "4eb9c38e7e71120ee5b6b637f82faa21d9c008a2ad50432d727daae0e56646b1",
+  "format": "MMU source review v1",
+  "component": "hptw",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "original",
+  "groups": {
+    "original": {
+      "scope": "full",
+      "top": "HPTW",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "open_or_bounded",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 15,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/original.f",
+      "model_module": "HPTW",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/original/result_proof.json",
+      "original_result_sha256": "271047e0f72b134a9da1aaecc1ed3b8eae7a9294d5533d837fdf5d1e3195a119",
+      "goal_origin": "locked"
+    },
+    "stall": {
+      "scope": "slice",
+      "top": "Stall",
+      "model": "model/stall",
+      "evidence": "evidence/stall",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 1,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/stall.f",
+      "model_module": "Stall",
+      "goals": "evidence/stall/LeanGoals.lean",
+      "result": "certificates/stall/result_proof.json",
+      "original_result_sha256": "191010ce4777ed83c2d0e51d7c82f529ec445bac960d1254e7bab6eb20e64b50",
+      "certificate": "certificates/stall/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "timing": {
+      "scope": "slice",
+      "top": "Observe",
+      "model": "model/timing",
+      "evidence": "evidence/timing",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 2,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/timing.f",
+      "model_module": "Observe",
+      "goals": "evidence/timing/LeanGoals.lean",
+      "result": "certificates/timing/result_proof.json",
+      "original_result_sha256": "0892c96baee8cdd9389ec2b61ba6369b289dc60cd4f65239177da95d3830e3b2",
+      "certificate": "certificates/timing/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "fresh",
+  "run_id": "20261221-194438-29neofac",
+  "attempt": "attempt-w2rs7ahi",
+  "runner_status": "counterexample"
+}

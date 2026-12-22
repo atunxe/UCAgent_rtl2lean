@@ -1,0 +1,31 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/config_evidence.json",
+  "model_ir_sha256": "a658ff615d51217a22ddc715ef90a1628c795ad1213bc873de33089ae093dac0",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p0_goal_strict0",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:496:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p0_goal_strict0_safe",
+      "cycle": 0
+    },
+    {
+      "id": "p1_goal_strict1",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:498:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p1_goal_strict1_safe",
+      "cycle": 0
+    }
+  ]
+}

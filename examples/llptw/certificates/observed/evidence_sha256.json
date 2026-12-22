@@ -1,0 +1,9 @@
+{
+  "inventory": "ae93f81a385bac201e69722c8338edebfe0009bb8cde8474238317c6fd8e54b7",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/llptw/observed/evidence/proof_p0_goal_stable_id.lean": "ac565f58eafb591dccf9afcf34b8a8f1012c49cde47205d818ce9cb279784f8c",
+    "@PROJECTS@/rtl2lean-verify/llptw/observed/evidence/proof_p1_goal_stable_cache.lean": "c17d1e186a312e41bced5702447f29d0acdeb0a63f232e571da136dd7cc4758a",
+    "@PROJECTS@/rtl2lean-verify/llptw/observed/evidence/proof_p2_goal_immediate.lean": "037ec8243ed057798179a9b9c9333e92b891c42d7945ad57ce284bf2fb72369a",
+    "@PROJECTS@/rtl2lean-verify/llptw/observed/evidence/proof_p3_goal_live.lean": "f47c1291d5fd8899c8b38aaf46051e0f713fc954f94b76d0c61d44360c036656"
+  }
+}

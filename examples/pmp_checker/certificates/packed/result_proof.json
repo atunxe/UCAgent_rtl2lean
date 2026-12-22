@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model",
+  "top": "Packed",
+  "model_module": "Packed",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/proof_lean_goal_history.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean",
+      "sha256": "2db37de4d06924fce07e15c8f03f0cc82f35d97bd43a42538efdf149a632297d"
+    },
+    {
+      "module": "proof_lean_goal_history",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/proof_lean_goal_history.lean",
+      "sha256": "300751b4f046ed828ce4795cfbe8b3372338df604b7aa21ca069d7bef1b1a5cd"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_lean_goal_history",
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/proof_lean_goal_history.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_history",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean:4:5",
+      "end_line": 5,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_history",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-STATELESS] Any two prior states yield identical outputs for the same current inputs.",
+      "statement": "∀ (a b : Model.State) (i : Model.Inputs), (Model.step a i).snd.outputs = (Model.step b i).snd.outputs",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean",
+        "line": 4,
+        "column": 5,
+        "end_line": 5
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_history",
+        "theorem": "RTL2LeanProofs.lean_goal_history"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_history",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/proof_lean_goal_history.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "d55ac6e462cc1cfbfe672a3729d78f37d58688f6dbf44479281591b6594ebf79",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/lakefile.toml",
+      "sha256": "bfeb6e6f829da26ddac351bb223821cb710ca32703d5d9c4146842be05070607"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/manifest.json",
+      "sha256": "ab444967c039667e2d4063a7d26091d902b74906e4513636dd261e371675f886"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/model.ir.json",
+      "sha256": "f23ccb00498882c4f5d395d322a65774312e2a963d7f48a58c23554226212780"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/Runtime.lean",
+      "sha256": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/Verification.lean",
+      "sha256": "c68344661fe204744abf038b7e37cd1624f93c9c70fb04ce7e15d59ca304c47b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/Packed.lean",
+      "sha256": "f473a5330be09c14ee3aa9323dddb960259424d07b35f6ecf624a4c11b7c3ae7"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_0.lean",
+      "sha256": "8034f07ff9198fa2233907fe8d46cb0cc0db50eef6ad24c9740ff4ae1b812dd3"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_1.lean",
+      "sha256": "32e2b8c3f4e38a21caed1670f448af5e0106d76039b14c48989752266ad78e7e"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_2.lean",
+      "sha256": "0f01dbb9294f191a9670b0e1f144ac0c1435e29aeb971594bf0eaa99bc2769cd"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_3.lean",
+      "sha256": "621618c3705d8dbf5e9c814dac170e793dcee11409b502e7642ebfa2396eb677"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_4.lean",
+      "sha256": "74a280533e127348789b06ca307bd9e04b65489f84dc2a6a4f7ff45b3c8a2508"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_5.lean",
+      "sha256": "fd0a407abb2b78de4e154d091f8bc60842b687f5eaf561ded918986b522be3cc"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_6.lean",
+      "sha256": "9b99e99f4cd26171a3e8da1e65610b18ac8979a93a78aaa453911d2968741c4c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_7.lean",
+      "sha256": "9239411b51c5dff89a997fb5562d5878e8a11555573cce1e317690ef6dd83ae6"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_history": {
+      "location": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean:4-5",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-STATELESS] Any two prior states yield identical outputs for the same current inputs.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

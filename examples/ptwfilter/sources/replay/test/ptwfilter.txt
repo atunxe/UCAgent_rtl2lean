@@ -1,0 +1,4 @@
+p5_goal_strict_wait
+p6_goal_balance
+p7_goal_limit
+p14_goal_no_stale

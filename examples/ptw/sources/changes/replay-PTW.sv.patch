@@ -1,0 +1,11 @@
+--- a/PTW.sv
++++ b/PTW.sv
+@@ -906,7 +906,7 @@
+       l3Hit <= _GEN_8;
+       l2Hit <= io_req_bits_l2Hit;
+     end
+-    if (_GEN_10)
++    if (_GEN_11)
+       vpn <= io_req_bits_req_info_vpn;
+     if (perfEvents_0_2) begin
+       jmp_bitmap_check_r <= jmp_bitmap_check_w;

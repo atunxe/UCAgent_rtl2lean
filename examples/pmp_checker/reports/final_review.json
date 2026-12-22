@@ -1,0 +1,31 @@
+{
+  "component": "pmp_checker",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "原始模式与掩码期望仍有分歧。应区分任意组合输入与正常 CSR 写入后可达的配置。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "C10"
+  ],
+  "disposition_ids": [],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C10",
+      "component": "pmp_checker",
+      "category": "open",
+      "check": "CK-PMP-HIT",
+      "title": "原始模式与掩码期望不一致",
+      "status": "同源复测",
+      "observation": "编码 10、零掩码以及编码 11、全 1 掩码两例均命中，响应 00001。关闭配置后为 10010。原规格对 10 的描述有冲突。",
+      "assessment": "PMP.scala 53–56、98、233–244 行区分配置写入规范化与组合掩码比较。直接驱动的编码未必能经 CSR 写入。 确认 CSR 可达编码与掩码含义，统一规格第 134、140 行后复验。",
+      "rtl": "PMPChecker:496",
+      "scala": "PMP.scala",
+      "evidence": [
+        "reports/replay/pmp/original/trace.txt"
+      ]
+    }
+  ]
+}
