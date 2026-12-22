@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "config": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/module_final.json",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/TLBFA_design_document_zh.md",
+  "clock_check": {
+    "filelist": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/inputs/TLBFA/filelist.f",
+    "clock": "clock",
+    "defines": [
+      "SYNTHESIS"
+    ]
+  },
+  "simulations": [],
+  "top": "TLBFA",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "`csr.ctx`/请求在采样沿稳定",
+      "line": 287,
+      "owner": "environment"
+    },
+    "CK-EVENT-RESULT": {
+      "kind": "assert",
+      "requirement": "命中表项字段等于响应",
+      "line": 288,
+      "owner": "dut"
+    },
+    "CK-REFILL-VISIBLE": {
+      "kind": "assert",
+      "requirement": "重填下一拍可见且同拍屏蔽该路",
+      "line": 289,
+      "owner": "dut"
+    },
+    "CK-RECOVERY": {
+      "kind": "assert",
+      "requirement": "fence 清除匹配项且优先于同路重填",
+      "line": 290,
+      "owner": "dut"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位后无命中",
+      "line": 291,
+      "owner": "dut"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "路号与多命中边界可达",
+      "line": 292,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "transactions": {
+      "lock": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check",
+      "scope": "slice",
+      "links": {
+        "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT": "CK-API-INPUT",
+        "FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT": "CK-EVENT-RESULT",
+        "FG-CORE/FC-BEHAVIOR/CK-REFILL-VISIBLE": "CK-REFILL-VISIBLE",
+        "FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY": "CK-COVER-BOUNDARY",
+        "FG-RECOVERY/FC-RECOVERY/CK-RECOVERY": "CK-RECOVERY",
+        "FG-RECOVERY/FC-RECOVERY/CK-RESET": "CK-RESET"
+      }
+    },
+    "vectors": {
+      "lock": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/full_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/full_registered.json",
+      "plan": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full",
+      "scope": "full",
+      "links": {
+        "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT": "CK-API-INPUT",
+        "FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT": "CK-EVENT-RESULT",
+        "FG-CORE/FC-BEHAVIOR/CK-REFILL-VISIBLE": "CK-REFILL-VISIBLE",
+        "FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY": "CK-COVER-BOUNDARY",
+        "FG-RECOVERY/FC-RECOVERY/CK-RECOVERY": "CK-RECOVERY",
+        "FG-RECOVERY/FC-RECOVERY/CK-RESET": "CK-RESET"
+      }
+    }
+  },
+  "blockers": {
+    "CK-RESET": "已命中后无请求复位仍保留旧 hit 和 PPN，Verilator 复现。",
+    "CK-EVENT-RESULT": "定向叶项向量不覆盖全输入，事务断言未证。",
+    "CK-REFILL-VISIBLE": "路号扫描为固定载荷，任意历史写与 touch 尚未证明。",
+    "CK-RECOVERY": "只检查整空间失效场景，地址、标识符与非匹配保持未闭合。",
+    "CK-API-INPUT": "沿稳定与无 X/Z 为外部要求，未取得独立时序证据。"
+  },
+  "hashes": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/TLBFA_design_document_zh.md": "ff19d4d14c6f282b1e8e4d9ddeff8b03ee1a684e656386a6a9643df0d098b66b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/Check.lean": "acdf5d1edc571d2c5ff974a0593e8cb40c9517424c6afc082712c962f3b3eb5a",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/RTL2LeanGates_0.lean": "ae4e64d0a309861a9972f3896eea02ed1629924ae850641d9403afd8a2aa691d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/RTL2LeanGates_1.lean": "6ee71b36646bc1fd12cc7d27b8293994d66c13992ac45ebb5f347ba90b66a3f0",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/RTL2LeanGates_2.lean": "38c606b158943d19496e62455a3ad2a9953a0633194d830112942595fdc8733d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/RTL2LeanGates_3.lean": "696b1c586f2dc385ed7da2ea4e6cef4efdd155f25dfc47047eb9b2f6dde940c9",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/RTL2LeanGates_4.lean": "eb0c5fde9106608f3a327c26aaba60ecdac40314cc064a56e1659b90d3736bba",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/RTL2LeanGates_5.lean": "f0b9c49029eaa93f82c98ef6137e0818bcffdc73dd21130fde8d80a0963f4004",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/Verification.lean": "572b901385a0977b9d719307ab50df17677d5514f44398866ad1d179ef27af06",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/lakefile.toml": "a2279be346d312ca778e3535e549b3c78f1ae0ce9c7250ac1921e5e92735c0d4",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/manifest.json": "d9018977208c8dbaec9e7fe50164eb7342c0ab2df53ecb1d9355a07e4b1b77ac",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/check/model.ir.json": "baf819b60816db7590b811debb91d49c3af070396ca7101bc2ccc955503c373c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean": "42bce8af51ca630561455ebdea5b02ffe6bffce1c02b089f8c3da9e1180935fa",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_0.lean": "2e5d1a164ddecd106b044c4be8e0d549a6b56953feb095e5f9d463a0755b0ed6",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_1.lean": "9333c1cf1520b86b750977f3b68321f89308250eea7b72d44d47ddd914aec87b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_2.lean": "b8b78e6d6c7b1df71a8a88ff76110580a89b5bf15bb6c90d17a7e1079506b017",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_3.lean": "ebdc93328656090a86dfde6c2b7e6263121c7e5bb1b62e9ce6b7f15099642be7",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_4.lean": "61aedeed973857bef3702be233b3247370307f3575d7a0ca0f963bec004986cf",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_5.lean": "166298f3bb3041c8dd58ae3ea58f8370fa7d9684b4218d16af4f4770b2cefbf4",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_6.lean": "ab20bf07ef09f042d9e4ce36fdc169a997723762f0d573e57e6762ba3186a820",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_7.lean": "a2fc03f636117c9370dc4e3b7cb543a23f0ebd3bf70d50737dcfe2a56e186682",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_8.lean": "485a354a9447db61dcc0675080077b3df267211969afda75b40a53a46194937f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_9.lean": "b2e7df7a7511bc59f49b482584d8a72a4ec503f55839aeeec731f33cd98cc30d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/TLBFA.lean": "119f7314e3da840e51dfbf86bb28e93f36150a481e542ee3c6ef0dbad97995e4",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/Verification.lean": "9bd7ad1557dc36293489fdad7bc524935d9bc9bf893614c88ec2b8e0ea2196b2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/lakefile.toml": "4d3d02c4f30d85c716fe843c0aea11c0cf6e84bd72d13f6b8829fa6c039653d3",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/manifest.json": "fe534d8e6d6f55ebde3e55c7aa3c8d8edced5aa8e5ec26a3eff9d161ae41beae",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/model.ir.json": "7878cb5c71b49a4d8b9e51c7f77153bf82e476df89f7e6f02310b81dad1d62f4",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/checks/top.sv": "d37aa933c66ced329972f64d9eca7b275c1e7801b474a6bdfa234181e0c4c192",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/config_evidence.json": "e1933aa8c3a4a1458dcad332835cf38ae7a76236ff2cbbbe3063243c3e0bfc67",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/config_model.lock.json": "f7b1281de88c042e5f1d47eccfcc3c938c0fe95f17f06cc0fe6b4860e60f9e21",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_fences.lean": "4a898e26f6cfd2c27f23c5c381bf1d91406b958fc7f8e2f49ddf004c5e8a4ec9",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_modes.lean": "f7d38f7f22055cd3b6cb407957ab64bc23b3cc280ebf21940000c1965e20462c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p0_goal_reset.lean": "f772e0854ca53af6d6b5e4b1023e825dd94c95719828f1231194dd019fe6767f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p10_goal_mask.lean": "95b93336ea11436b5d532e1abce953b27e62716bfbe2b949a37e7bb07eb7bfb2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p4_goal_zero.lean": "5fe1e921a91db72518f489ff5cbfaf1621927d81e3061a66954f563c1816d765",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p5_goal_last.lean": "1d9b4918476f5ec199c2e96a9f3027a654915db3eddb0ce2135d17feb6eed5c5",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p6_goal_out.lean": "1dd98b9e2c0a7e677d1519d5123af1981542a88b1b7dcf047f04eb556f9ceb0d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p7_goal_merge.lean": "5855a744a08214e5e001253a40582f0fd0b03701832b1c5cab319f11ce521bf1",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p8_goal_cross.lean": "4aa3840df2e1557f0dbb50f6c76e9fefe86fcffd32ac02cd2932df685da01a5d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_p9_goal_collision.lean": "7e39f19b562f60825080c345d816dd9be67dc44c972561024ed6d7a493a369a2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_selectors.lean": "920d26f09a7f25137e25d870516ebfdb0ed7429e86eff8b30d54048b43a7f51c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/full_model.lock.json": "b36e1977e8605e15b457c8919a3c0cc43b98041d8479ccf4c4143d2a12dea2e8",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/full_registered.json": "8126569a9f6ccb5d2011f9c520c9a7a25129f1f94c92339f57a0e53febbd096f",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/inputs/TLBFA/TLBFA.sv": "7dc97554c848fd1e3653eabb3f7215985d99d6e4137e34b02877a5f83c47a311",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/inputs/TLBFA/filelist.f": "94ba5b5fd5fef653317b3fd85b870ec758aad5d2884b9cccf361a1cad9cddd8b",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/module_final.json": "6af2bb6bf30e7a2723065a4a98d6e1d8a8657daeb1286cf84deb456aa3ffcf50",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/plan_functions.md": "eef102b4fd58c3f63262a79759f0ba5d02122ad6c5a19dd07c7b333c57ab10bc"
+  }
+}

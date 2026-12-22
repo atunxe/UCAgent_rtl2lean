@@ -1,0 +1,347 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "PTWFilterEntry",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwfilter_entry/outputs/PTWFilterEntry_design_document_zh.md",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "lookup 有效期间 payload 稳定，PTW 响应与 CSR 合法",
+      "line": 316,
+      "owner": "environment",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT",
+          "status": "environment",
+          "properties": [
+            {
+              "id": "p0_env_response_mode",
+              "status": "assumption",
+              "kind": "assume"
+            }
+          ]
+        }
+      ],
+      "blocker": "仅形式化了有效响应模式；CSR 切换、合法页表字段与旧响应约束需上游确认。",
+      "status": "conflict"
+    },
+    "CK-ACCEPT": {
+      "kind": "assert",
+      "requirement": "接受集合与去重/分配规则一致",
+      "line": 317,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-ACCEPT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_duplicate",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-ACCEPT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p3_goal_fine_page_accept",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "按文档模式 1 应取较细页级，实际按 S1 抑制。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-ISSUE": {
+      "kind": "assert",
+      "requirement": "每周期至多一个发射，payload 属于被选中条目，未重复发射",
+      "line": 318,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-ISSUE/CK-ISSUE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_drain",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ISSUE/CK-ISSUE",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p1_goal_stall_hold",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "无 flush 或响应时，高优先级新请求仍可替换背压载荷。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-REFILL": {
+      "kind": "assert",
+      "requirement": "回收集合等于响应覆盖集合，完成指示与集合一致",
+      "line": 319,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-REFILL",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_large",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-REFILL",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p2_goal_gpa_needs_hit",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "空命中时 getGpa 可高；模式 1 页级语义待确认。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-SUPPRESS": {
+      "kind": "assert",
+      "requirement": "同周期响应覆盖的 lookup 不产生新条目",
+      "line": 320,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-SUPPRESS",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_overlap",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-SUPPRESS",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p7_goal_covered_zero",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "空表模式 0 子集和四路定向场景不能覆盖所有响应与驻留组合。",
+      "status": "conflict"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "bank 满、4 路并发与多命中可达",
+      "line": 321,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p8_goal_bank_full",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p9_goal_four_issue_candidates",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p10_goal_multi",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p11_goal_suppressed",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-HINT": {
+      "kind": "assert",
+      "requirement": "hint 索引与响应指示与条目状态一致",
+      "line": 322,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-HINT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_valid_equal",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-HINT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p4_goal_fine_page_hint",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "模式 1 的 S1 大页和 S2 小页重叠时 full 与文档不符。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-FAST": {
+      "kind": "assert",
+      "requirement": "快速提示一拍延迟且编码符合匹配向量",
+      "line": 323,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-FAST",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_latency",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-FAST",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p6_goal_fast_requires_previous",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "前拍必要条件与定向逐槽检查不能覆盖任意轨迹下完整编码。",
+      "status": "conflict"
+    },
+    "CK-FLUSH": {
+      "kind": "assert",
+      "requirement": "flush/reset 后无有效条目、无完成脉冲",
+      "line": 324,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-FLUSH",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_restart",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-FLUSH",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p5_goal_no_stale_completion",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "flush 后旧响应可暴露无效槽的 getGpa。",
+      "counterexample": true,
+      "status": "counterexample"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "no_clock_obstacle_detected",
+    "exit_code": 0,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 0，锁存器 0"
+  },
+  "batches": {
+    "original": {
+      "scope": "full",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    },
+    "monitor": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 1,
+    "bounded_proven": 0,
+    "counterexample": 5,
+    "covered": 4,
+    "proven": 9,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "monitor"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

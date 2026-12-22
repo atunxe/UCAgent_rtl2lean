@@ -1,0 +1,62 @@
+[
+  {
+    "file": "reviewed/LeanGoals.lean",
+    "property": null,
+    "purpose": "Scenario definitions and checked propositions"
+  },
+  {
+    "file": "evidence/proof_goal_duplicate.lean",
+    "property": "lean_goal_duplicate",
+    "purpose": "[FG-API/FC-INPUT-CONTRACT/CK-API-INPUT] Duplicate refills outside single-hit contract merge page bits."
+  },
+  {
+    "file": "evidence/proof_goal_lookup.lean",
+    "property": "lean_goal_lookup",
+    "purpose": "[FG-CORE/FC-LOOKUP/CK-LOOKUP-HIT] Ordinary page positive and negative keys."
+  },
+  {
+    "file": "evidence/proof_goal_payload.lean",
+    "property": "lean_goal_payload",
+    "purpose": "[FG-CORE/FC-LOOKUP/CK-RESP-PAYLOAD] Selected translation attributes and page number."
+  },
+  {
+    "file": "evidence/proof_goal_write.lean",
+    "property": "lean_goal_write",
+    "purpose": "[FG-CORE/FC-CORE/CK-REFILL-WRITE] Next request sees second key."
+  },
+  {
+    "file": "evidence/proof_goal_delay.lean",
+    "property": "lean_goal_delay",
+    "purpose": "[FG-CORE/FC-CORE/CK-REPLACE-PLRU] Delayed touch observable via first key."
+  },
+  {
+    "file": "evidence/proof_goal_collision.lean",
+    "property": "lean_goal_collision",
+    "purpose": "[FG-CORE/FC-CORE/CK-COVER-BOUNDARY] Same-way read masked, new key visible."
+  },
+  {
+    "file": "evidence/proof_goal_sfence.lean",
+    "property": "lean_goal_sfence",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-SFENCE] Selective ASID invalidation."
+  },
+  {
+    "file": "evidence/proof_goal_hfence.lean",
+    "property": "lean_goal_hfence",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-HFENCE] Virtual entry flush and ordinary entry retention."
+  },
+  {
+    "file": "evidence/proof_goal_reset.lean",
+    "property": "lean_goal_reset",
+    "purpose": "[FG-RECOVERY/FC-RESET/CK-RESET] First query after reset cannot hit stale translation."
+  },
+  {
+    "file": "evidence/proof_goal_idle.lean",
+    "property": "lean_goal_idle",
+    "purpose": "[FG-RECOVERY/FC-RESET/CK-RESET] Idle reset retains prior response; reset with active query misses."
+  },
+  {
+    "file": "evidence/proof_goal_overlap.lean",
+    "property": "lean_goal_overlap",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-SFENCE] Concurrent read and fence, next read, delayed flush and reset priority."
+  }
+]

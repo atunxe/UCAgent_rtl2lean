@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "top": "BitmapSelect",
+  "model_module": "BitmapSelect",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "checks/check_select.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/bitmap",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_select.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_select.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_select.sv": "bf6027c5027254c47a74f433a0db484a6a7e4ab46b968b964247dc2b872ce624"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

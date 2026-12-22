@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model",
+  "top": "Selector",
+  "model_module": "Selector",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/proof_range.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean",
+      "sha256": "29bf44f343c2730a8de29feca35c9cbee23cc1d98a4f9fe12e5af7964c4cea92"
+    },
+    {
+      "module": "proof_range",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/proof_range.lean",
+      "sha256": "66844e787eeed9fd04e94828a6aa520c9953d4695339d8fd7b943f4815c7e273"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_range",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/proof_range.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_range",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean:4:5",
+      "end_line": 5,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_range",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-INPUT] All PLRU states produce legal write indices.",
+      "statement": "∀ (tree : BitVec 47), (Model.step Model.initialState { refill_idx_state_reg := tree }).snd.outputs.victim.toNat < 48",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean",
+        "line": 4,
+        "column": 5,
+        "end_line": 5
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_range",
+        "theorem": "RTL2LeanProofs.lean_goal_range"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_range",
+          "axioms": [
+            "propext"
+          ],
+          "line": 6,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/proof_range.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "eeeb19fdb3290b5bc4997743048ee87ec6988849393c0859f19d2d540c7b1220",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/lakefile.toml",
+      "sha256": "c2a36b5db5b2c00e35e824d38ef0983f1a9589b6b26e1ae996927676747f5023"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/manifest.json",
+      "sha256": "41b85bc6b7bfd2688528a31fedfb49734e7d9419487492abd4e4a13e22a59b7d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/model.ir.json",
+      "sha256": "24d7b186326d626a2d19dded5d40d75d1fab136931aca6d323b507f9a99a1d28"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/Verification.lean",
+      "sha256": "3ac32af539229a21af59579e40838de9c109f2d85aed4c8abc2f99fbbbdb079e"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/Selector.lean",
+      "sha256": "ac6785b35d15737fbfb54e6c201326dba9b6d7e5f94a72b73c11de7378fb438e"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_range": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean:4-5",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-INPUT] All PLRU states produce legal write indices.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

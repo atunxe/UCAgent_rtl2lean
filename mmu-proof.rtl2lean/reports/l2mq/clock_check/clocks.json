@@ -1,0 +1,58 @@
+{
+  "domains": [
+    {
+      "net": 2,
+      "aliases": [
+        "clock",
+        "io_out_q.clock",
+        "io_out_q.ram_ext.R0_clk",
+        "io_out_q.ram_ext.W0_clk"
+      ],
+      "driver": null,
+      "polarity": "1",
+      "root_posedge": true,
+      "counts": {
+        "$adff": 3,
+        "$mem_v2": 1
+      },
+      "loads": [
+        {
+          "name": "$flatten\\io_out_q.$procdff$59",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\io_out_q.$procdff$62",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\io_out_q.$procdff$65",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "io_out_q.ram_ext.Memory",
+          "type": "$mem_v2",
+          "pin": "WR_CLK"
+        }
+      ]
+    }
+  ],
+  "latches": [],
+  "non_root_or_negative_domains": 0,
+  "outcome": "no_clock_obstacle_detected",
+  "exit_code": 0,
+  "top": "L2TlbMissQueue",
+  "clock": "clock",
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "inputs": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/inputs/L2TlbMissQueue/filelist.f": "f548f32635db4c936b351746a9151fcab2b2780b4e706ec9550a14b5f394c850",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/inputs/L2TlbMissQueue/L2TlbMissQueue.sv": "45e06483e64375e7afb45778c0d55178b209c2e2bfc2c8f0ca04572ef8fd968d",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/inputs/L2TlbMissQueue/Queue40_L2TlbMQBundle.sv": "5dfd6d1d64cbfa46efcdaf073dfcdc430759c302182f791563c9a0ee0651ad66",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/inputs/L2TlbMissQueue/ram_40x47.sv": "d6319ce48d3ec5ed5dac3daa1efedcca47dae75cba2f3ff601a5ed0fee873875"
+  },
+  "scope": "structural_only"
+}

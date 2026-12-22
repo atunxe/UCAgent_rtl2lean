@@ -2,6 +2,18 @@
 
 用于 RTL 模块验证的 **rtl2lean-workflow 1.5.0**。模块审计自动生成离线 HTML，支持直接导出历史结果。原生 rtl2lean 固定为 `0.1.0+4b138ea`，需另行安装。
 
+## MMU 验证记录
+
+[按组件查看断言与证明](mmu-assertions/README.md) · [证明归档](mmu-proof.rtl2lean/README.md) · [批次索引](mmu-proof.rtl2lean/bundle.json)
+
+2026 年 12 月 22 日用工作流 1.5.0、原生 4b138ea 对 GPT 补测和既有项目的 21 个组件执行锁定复验。61 个批次中有 284 条断言与自定义命题，182 条已证、47 条反例、55 条未决。另有 131 条覆盖和 7 条假设。21 个组件均未完成整模签核。归档保留当时的原始结论。可用以下命令检查文件和复查单个批次。
+
+```bash
+(cd mmu-proof.rtl2lean && sha256sum --quiet -c SHA256SUMS)
+(cd mmu-assertions && sha256sum --quiet -c SHA256SUMS)
+python3 recheck_mmu.py bitmap monitor
+```
+
 ## 快速验证
 
 使用 Linux 或 WSL，在仓库根目录执行。启动器依赖 `~/rtl2lean-20261217-4b138ea/` 中的 `start.sh`、Python 虚拟环境和 `opencode-bin/rtl2lean`，以及配套的 Lean、Lake 和 Yosys。运行示例无需安装 OpenCode。
@@ -67,7 +79,7 @@ python3 workflow/install-opencode.py
 (cd workflow && ~/rtl2lean-20261217-4b138ea/start.sh python -m unittest -v test_locked_workflow test_spec_audit test_report_html)
 ```
 
-以下项目回归另需本地验证工程和相应的 RTL2Spec 数据。仓库不包含实际项目的 RTL、证明清单、波形、生成模型或运行日志。L2 回归要求同时检出两个预期反例及相应仿真冲突。
+以下项目回归另需本地验证工程和相应的 RTL2Spec 数据。下列回归依赖原始项目的目录结构。已归档批次可用上面的独立复查脚本核对。L2 回归要求同时检出两个预期反例及相应仿真冲突。
 
 ```bash
 bash workflow/regress-ptw.sh "$PWD/workflow/rtl2lean-locked"

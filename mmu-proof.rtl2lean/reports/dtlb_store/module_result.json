@@ -1,0 +1,228 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "TLB_2",
+  "spec": "@PROJECTS@/rtl2lean-verify/dtlb_store/spec_reviewed.md",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "valid 期间 payload 稳定、无 ready 依赖",
+      "line": 407,
+      "owner": "environment",
+      "evidence": [],
+      "blocker": null,
+      "status": "environment"
+    },
+    "CK-EVENT-TRANSLATE": {
+      "kind": "assert",
+      "requirement": "resp_valid 对应上一拍请求，地址与 miss 正确",
+      "line": 408,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "outputs",
+          "path": "FG-CORE/FC-TRANSLATE/CK-EVENT-TRANSLATE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_latency",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "仅有效时序已证，地址、旁路与 miss 未全证。",
+      "status": "conflict"
+    },
+    "CK-MISS-PTW": {
+      "kind": "assert",
+      "requirement": "未命中且未 kill 时请求 PTW，且不重复",
+      "line": 409,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "strict",
+          "path": "FG-CORE/FC-MISS-PTW/CK-MISS-PTW",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p0_goal_kill",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "请求拍 kill 脉冲未阻止响应拍 PTW，需确认 kill 采样协议。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-REFILL": {
+      "kind": "assert",
+      "requirement": "回填仅在门控成立时写入",
+      "line": 410,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-PERM": {
+      "kind": "assert",
+      "requirement": "异常集合与命令/权限一致",
+      "line": 411,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-GPA": {
+      "kind": "assert",
+      "requirement": "GPA 匹配时 gpaddr 正确或要求重放",
+      "line": 412,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-FLUSH": {
+      "kind": "assert",
+      "requirement": "失效范围内项不再命中",
+      "line": 413,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位清除有效状态且不产生响应",
+      "line": 414,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "outputs",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-RESET",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p1_goal_reset",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "已证响应抑制；存储及 GPA 清除未全证，另见 kill、计数冲突。",
+      "status": "conflict"
+    },
+    "CK-PMP": {
+      "kind": "assert",
+      "requirement": "pmp 输出与响应同拍一致",
+      "line": 415,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "outputs",
+          "path": "FG-CORE/FC-PMP/CK-PMP",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p2_goal_mirror",
+              "status": "proven",
+              "kind": "assert"
+            },
+            {
+              "id": "p3_goal_commands",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "有效、地址、命令已证；模式选择待证。",
+      "status": "conflict"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "边界与同拍竞争可达",
+      "line": 416,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-PERF": {
+      "kind": "assert",
+      "requirement": "计数与事件一致",
+      "line": 852,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "outputs",
+          "path": "FG-CORE/FC-PERF/CK-PERF",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p4_goal_width",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        },
+        {
+          "batch": "strict",
+          "path": "FG-CORE/FC-PERF/CK-PERF",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p1_goal_clear",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "严格复位清零反例；已证高位为零不代表事件计数正确。",
+      "counterexample": true,
+      "status": "counterexample"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "no_clock_obstacle_detected",
+    "exit_code": 0,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 0，锁存器 0"
+  },
+  "batches": {
+    "outputs": {
+      "scope": "cone",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    },
+    "strict": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 0,
+    "proven": 5,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "strict"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

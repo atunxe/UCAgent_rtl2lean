@@ -1,0 +1,10 @@
+{
+  "advisory_only": true,
+  "exit_code": 0,
+  "inventory": "@PROJECTS@/rtl2lean-verify/wrapper/cone/config_evidence.json",
+  "model_ir_sha256": "24d7b186326d626a2d19dded5d40d75d1fab136931aca6d323b507f9a99a1d28",
+  "action": "局部计划已通过锁定审计。使用 verify-spec 检查原规格缺口，不能据此签核整模块。",
+  "missing": [],
+  "issues": [],
+  "targets": []
+}

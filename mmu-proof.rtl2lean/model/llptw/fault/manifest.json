@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "top": "Slice",
+  "model_module": "Slice",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "fault/checks/check_slice.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/llptw",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv": "894e5bbed6c3b48956cba8ec7bfdc81085ad3c03e6480572a48508ca1054edb5"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_pmp",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:12:2",
+      "end_line": 12,
+      "instance": "Slice",
+      "label": "goal_pmp",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-PMP-FAULT] Both PMP branch targets: result on fault and read on success.",
+      "statement": "goal_pmp: assert ((_state_T == ((io_pmp_0_resp_ld || io_pmp_0_resp_mmio) ? 4'd6 : 4'd4)) && (_state_T_1 == ((io_pmp_1_resp_ld || io_pmp_1_resp_mmio) ? 4'd6 : 4'd4)))",
+      "lean": {
+        "statement": "Model.p0_goal_pmp_safe",
+        "frame_predicate": "Model.p0_goal_pmp_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_pmp",
+        "trace": "RTL2LeanProofs.p0_goal_pmp_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_pmp_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_pmp_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_permission",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:14:2",
+      "end_line": 14,
+      "instance": "Slice",
+      "label": "goal_permission",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-RESP] First response permission and fault classification.",
+      "statement": "goal_permission: assert (_GEN_221 == !(io_hptw_resp_bits_h_resp_entry_perm_r && !io_hptw_resp_bits_h_resp_gpf && !io_hptw_resp_bits_h_resp_gaf))",
+      "lean": {
+        "statement": "Model.p1_goal_permission_safe",
+        "frame_predicate": "Model.p1_goal_permission_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_permission",
+        "trace": "RTL2LeanProofs.p1_goal_permission_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_permission_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_permission_bounded"
+      }
+    }
+  ]
+}

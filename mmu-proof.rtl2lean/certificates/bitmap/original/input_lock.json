@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-verify/bitmap/build/original",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-verify/bitmap/plan_functions.md",
+    "sha256": "d6f9093734c2e9a245421fb51a61838adf1058aec76bae261f9c7a001b91abe6"
+  },
+  "top": "Bitmap",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv": "85730ddfa5ec8d42f11cb9f0f1c264c6a6559e14935f1ca9357092f3f0b9a573",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv": "18fe08dc7d700880d03901aa4a56abca0f4d03238e631266671e08a09cd0570e",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv": "add4fe95dc0e2c82f63d529d27aee254ce915448d3e976160fccdbdbc73b6a0b"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [],
+  "model_sha256": {
+    "manifest.json": "ff51d8f38a101307d2d855bcdd27962b03b380ab2396d63e242d67bb35051b01",
+    "model.ir.json": "95bb9d22a83f80f00c14e7c1206cce885ea97e2ef30e996397ae7e03a87912e8",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "bb0081a453f440622a411ddc7dc030bde4f31bb506aa86ef7fd3e1b4831f587c",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "3ae299a5b3c60828943fd3c8330c294e6fcf2912eede325fc8a50554764ec33b",
+    "Bitmap.lean": "9c8f99ee95d184638f9ee790eacca0505637afc1435a66e05a19450aeeda6a06",
+    "RTL2LeanGates_0.lean": "dfc0571ff1605275f3c5665c91f98524148a5bb2b0b780bbc9add71164547a83",
+    "RTL2LeanGates_1.lean": "6d04d1005942367656793fab7ee27d28f5280229df84a32d88dd802ad229321b",
+    "RTL2LeanGates_2.lean": "4e1b6203613f2fa7628f62d7e11f5239ff8edd65017643f0378ef0cf7a8ae87b",
+    "RTL2LeanGates_3.lean": "234f43bf9834777149029f2daaf7980d56d2802a96d5a417bd4a434b18f7c325",
+    "RTL2LeanGates_4.lean": "9334cb473c4561f262ba90c6908e9cf2b01792c3c91602363059a75d8ecd978f",
+    "RTL2LeanGates_5.lean": "8d31efeac08e315265193d176fa0b28627aee0a72a75c742f3017e9096867f9e",
+    "LeanGoals.lean": "634db99f5b16ef5a94d52b71f3466033e2ea6a35b544b5bf07cef2ac96af67c3"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

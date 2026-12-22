@@ -1,0 +1,254 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "L2TLB",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/L2TLB_design_document_zh.md",
+  "rows": {
+    "CK-API-REQ": {
+      "kind": "assume",
+      "requirement": "接受时 payload 稳定且无 X",
+      "line": 406,
+      "owner": "environment",
+      "evidence": [],
+      "blocker": null,
+      "status": "environment"
+    },
+    "CK-API-RESP-READY": {
+      "kind": "assume",
+      "requirement": "端口 0 反压时 valid/payload 保持",
+      "line": 407,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": "严格端口0背压保持与flush撤销冲突，run3第24、run4第33拍；未获豁免。",
+      "status": "conflict"
+    },
+    "CK-ADMIT-COUNT": {
+      "kind": "assert",
+      "requirement": "`tlbCounter` 等于接受减消费且不超过 40",
+      "line": 408,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-LOOKUP-HIT": {
+      "kind": "assert",
+      "requirement": "命中扇区与参考模型一致",
+      "line": 409,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-LOOKUP-MISS": {
+      "kind": "assert",
+      "requirement": "未命中不被当作稳定命中",
+      "line": 410,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-MISS-DISPATCH": {
+      "kind": "assert",
+      "requirement": "未命中进入预期遍历器",
+      "line": 411,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-MEM-REQ-FORMAT": {
+      "kind": "assert",
+      "requirement": "`mem.a` 地址 64 字节对齐且源 ID 合法",
+      "line": 412,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "gate",
+          "path": "FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p0_goal_format",
+              "status": "proven",
+              "kind": "assert"
+            },
+            {
+              "id": "p1_goal_hold",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p2_goal_resume",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "正文A严格保持与WFI门控冲突，Gate第3拍及run1第21拍；地址对齐和ID透传本身未失败。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-MEM-RESP-ASSEMBLE": {
+      "kind": "assert",
+      "requirement": "两拍数据按序拼成 512 位扇区",
+      "line": 413,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-RESP-COMPLETE": {
+      "kind": "assert",
+      "requirement": "每事务在正确端口完成一次",
+      "line": 414,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-FLUSH-DRAIN": {
+      "kind": "assert",
+      "requirement": "flush 后旧响应不写回",
+      "line": 415,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "drain",
+          "path": "FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_drop",
+              "status": "proven",
+              "kind": "assert"
+            },
+            {
+              "id": "p1_goal_fresh",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p2_goal_stale",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "只证回填选择，未闭合标记历史至SRAM写入；sfence到内部flush实测两拍，正文写一拍。",
+      "status": "conflict"
+    },
+    "CK-WFI-SAFE": {
+      "kind": "assert",
+      "requirement": "无在途响应后两拍内 wfiSafe",
+      "line": 416,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "gate",
+          "path": "FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p3_goal_safe",
+              "status": "proven",
+              "kind": "assert"
+            },
+            {
+              "id": "p4_goal_idle",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-CSR-PERM": {
+      "kind": "assert",
+      "requirement": "权限与异常标志与配置一致",
+      "line": 417,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-PERF-COUNTER": {
+      "kind": "cover",
+      "requirement": "19 个计数可达非零",
+      "line": 418,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-DFT-PASS": {
+      "kind": "cover",
+      "requirement": "三个 bore 通道可达",
+      "line": 419,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "旁路、满队列、端口阻塞可达",
+      "line": 420,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-COVER-RECOVERY": {
+      "kind": "cover",
+      "requirement": "flush/WFI 恢复路径可达",
+      "line": 421,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "review_required",
+    "exit_code": 3,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 3，锁存器 3"
+  },
+  "batches": {
+    "gate": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    },
+    "drain": {
+      "scope": "slice",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 4,
+    "proven": 3,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "gate"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

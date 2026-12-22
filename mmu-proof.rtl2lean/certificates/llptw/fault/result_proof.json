@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/llptw/fault/model",
+  "top": "Slice",
+  "model_module": "Slice",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_pmp.lean",
+    "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_permission.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "proof_goal_pmp",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_pmp.lean",
+      "sha256": "028d5f1a2c69ef79750c4ccb310171e9d984757677de97093007bb029b3745ed"
+    },
+    {
+      "module": "proof_goal_permission",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_permission.lean",
+      "sha256": "1084b73b1a4e09bb29b9702aa6f448727d55fccf5e524716c0514c1a5a5c54d3"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "proof_goal_pmp",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_pmp.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_permission",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_permission.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 2,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_pmp",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:12:2",
+      "end_line": 12,
+      "instance": "Slice",
+      "label": "goal_pmp",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-PMP-FAULT] Both PMP branch targets: result on fault and read on success.",
+      "statement": "goal_pmp: assert ((_state_T == ((io_pmp_0_resp_ld || io_pmp_0_resp_mmio) ? 4'd6 : 4'd4)) && (_state_T_1 == ((io_pmp_1_resp_ld || io_pmp_1_resp_mmio) ? 4'd6 : 4'd4)))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv",
+        "line": 12,
+        "column": 2,
+        "end_line": 12
+      },
+      "lean": {
+        "statement": "Model.p0_goal_pmp_safe",
+        "frame_predicate": "Model.p0_goal_pmp_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_pmp",
+        "trace": "RTL2LeanProofs.p0_goal_pmp_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_pmp_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_pmp_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_pmp",
+          "axioms": [
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_pmp.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_permission",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:14:2",
+      "end_line": 14,
+      "instance": "Slice",
+      "label": "goal_permission",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-RESP] First response permission and fault classification.",
+      "statement": "goal_permission: assert (_GEN_221 == !(io_hptw_resp_bits_h_resp_entry_perm_r && !io_hptw_resp_bits_h_resp_gpf && !io_hptw_resp_bits_h_resp_gaf))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv",
+        "line": 14,
+        "column": 2,
+        "end_line": 14
+      },
+      "lean": {
+        "statement": "Model.p1_goal_permission_safe",
+        "frame_predicate": "Model.p1_goal_permission_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_permission",
+        "trace": "RTL2LeanProofs.p1_goal_permission_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_permission_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_permission_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p1_goal_permission",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_permission.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "fecd90083ff17701e2e509973a49f8b7f84023f3376d436b536df154039a8b50",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/lakefile.toml",
+      "sha256": "d341895d777ab1ddc8c7e9c19e1845e72ee36408a4c27d1b84a7c7b4465cc13d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/manifest.json",
+      "sha256": "166eba2aea3fb2f24bdd668fc6471894c3a371b0d59a92b5f5ca08f0033b710a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/model.ir.json",
+      "sha256": "2abc86e6e13aa9fa81456e02a185e68437fac081f23e077e7f0ce7615790abec"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/Verification.lean",
+      "sha256": "5ca92cd0fac040c9589f9ccbdb27ede74c89c3145f11938b9ebd160e3476ff88"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/fault/model/Slice.lean",
+      "sha256": "79720913483f970e2420a3ac80990d1858cee79a4374ae9f2fbd1232a37f70b7"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 2,
+    "required": 2
+  },
+  "property_links": {
+    "p0_goal_pmp": {
+      "location": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:12-12",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-PMP-FAULT] Both PMP branch targets: result on fault and read on success.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_permission": {
+      "location": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:14-14",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-RESP] First response permission and fault classification.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

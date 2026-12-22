@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "top": "PTWRepeaterNB",
+  "model_module": "PTWRepeaterNB",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "../mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv",
+    "../mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify",
+  "input_files": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv": "2974e300874a9b0873745582b8d995a81907d274866b97e143ae7787ee21ed25",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv": "2c78ee77ff0a0bed04033e02fa3651b99db49069529a057a789ee28490a3baa4"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

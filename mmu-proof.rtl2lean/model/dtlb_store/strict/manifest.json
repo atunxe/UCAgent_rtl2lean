@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "top": "top_repro",
+  "model_module": "top_repro",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2",
+    "RTL2LeanGates_3",
+    "RTL2LeanGates_4",
+    "RTL2LeanGates_5"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_3.sv",
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_5.sv",
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLBFA_2.sv",
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLB_2.sv",
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbAccessCheck.sv",
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbRequestPrepare_1.sv",
+    "../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbStorageWrapper_2.sv",
+    "checks/top_repro.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/dtlb_store",
+  "input_files": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_5.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLBFA_2.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLB_2.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbAccessCheck.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbRequestPrepare_1.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbStorageWrapper_2.sv",
+    "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/top_repro.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_3.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_5.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLBFA_2.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLB_2.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbAccessCheck.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbRequestPrepare_1.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbStorageWrapper_2.sv",
+      "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/top_repro.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_3.sv": "8bb75aa83aa3186f514cbefec0b11aef757ae1770789d01661d6b80085e5395d",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/DelayN_5.sv": "6cc4a2285e03cb125e7ea0a50b9cdea707da4a74d20429225311edaf0d393590",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLBFA_2.sv": "f3c665568f476266bc234f710f86ab9b7dadf41fee7e843b025650339206ea90",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TLB_2.sv": "3df8848a0d299aae58f3c22b497f408d17479c7332169b0603d92851d4345997",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbAccessCheck.sv": "5e6ab93e45b58508d49be1df43235012f1b9e2dbb352fc1797c6589fcf741dc8",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbRequestPrepare_1.sv": "e97da2c345c7f7461eb46b9809dbb035b926cea5db68abcf69494de9b80e210a",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/TlbStorageWrapper_2.sv": "c36d13099ea504830a9113096ec68316efc8f0f31ae6b43d374150e3dba508b2",
+      "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/top_repro.sv": "29440e102d884d3782af2c95e720de044105e78fda4746a2f9319206848d9957"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_kill",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/top_repro.sv:182:3",
+      "end_line": 182,
+      "instance": "top_repro",
+      "label": "goal_kill",
+      "description": "[FG-CORE/FC-MISS-PTW/CK-MISS-PTW] A kill pulse at request acceptance prevents a PTW request on the response cycle.",
+      "statement": "goal_kill: assert (!aligned || phase!=7 || !io_ptw_req_0_valid)",
+      "lean": {
+        "statement": "Model.p0_goal_kill_safe",
+        "frame_predicate": "Model.p0_goal_kill_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_kill",
+        "trace": "RTL2LeanProofs.p0_goal_kill_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_kill_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_kill_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_clear",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/top_repro.sv:184:3",
+      "end_line": 184,
+      "instance": "top_repro",
+      "label": "goal_clear",
+      "description": "[FG-CORE/FC-PERF/CK-PERF] After the first warm reset edge both performance outputs are cleared.",
+      "statement": "goal_clear: assert (!aligned || phase!=12 || !(|io_perf_0_value) && !(|io_perf_1_value))",
+      "lean": {
+        "statement": "Model.p1_goal_clear_safe",
+        "frame_predicate": "Model.p1_goal_clear_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_clear",
+        "trace": "RTL2LeanProofs.p1_goal_clear_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_clear_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_clear_bounded"
+      }
+    }
+  ]
+}

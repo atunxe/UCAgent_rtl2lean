@@ -1,0 +1,10 @@
+{
+  "advisory_only": true,
+  "exit_code": 0,
+  "inventory": "@PROJECTS@/rtl2lean-verify/ptwrepeater/config_review.json",
+  "model_ir_sha256": "6b8a573fb3fc1b03ed2d20ee9f0bfe844ad7112e5b106bf5e43af6bf28e7acd8",
+  "action": "局部计划已通过锁定审计。使用 verify-spec 检查原规格缺口，不能据此签核整模块。",
+  "missing": [],
+  "issues": [],
+  "targets": []
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/model",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/plan_functions.md",
+    "sha256": "a7609a97ecbb1c1e03a52157d80393da1710867f14cb9e8e6d423d704af86842"
+  },
+  "top": "Protocol",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-verify/ptwrepeater",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv",
+    "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/checks/check_protocol.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv": "2974e300874a9b0873745582b8d995a81907d274866b97e143ae7787ee21ed25",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv": "2c78ee77ff0a0bed04033e02fa3651b99db49069529a057a789ee28490a3baa4",
+    "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/checks/check_protocol.sv": "5bf3d8cee909c048ac00236318d0ffb3026560b8688af18bf64c1db251d1ada5"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_env_req",
+      "kind": "assume",
+      "label": "env_req",
+      "statement": "env_req: assume (!waitq || (io_tlb_req_0_valid && oldq==rq))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/checks/check_protocol.sv:146:2"
+    },
+    {
+      "id": "p1_env_resp",
+      "kind": "assume",
+      "label": "env_resp",
+      "statement": "env_resp: assume (!waitr || (io_ptw_resp_valid && oldr==rsp))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/checks/check_protocol.sv:148:2"
+    },
+    {
+      "id": "p2_goal_late",
+      "kind": "cover",
+      "label": "goal_late",
+      "statement": "goal_late: cover (phase==5 && io_tlb_resp_valid && io_ptw_req_0_valid)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/checks/check_protocol.sv:159:2"
+    },
+    {
+      "id": "p3_goal_wait",
+      "kind": "cover",
+      "label": "goal_wait",
+      "statement": "goal_wait: cover (!reset && !s2 && waitq && waitr && io_ptw_req_0_valid && io_tlb_resp_valid)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/checks/check_protocol.sv:161:2"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "cbaa128824372b97661a2a8dd7036e2b10669d7c61a613671e366821e7bebf0d",
+    "model.ir.json": "ceeda9ab265e7dee3666d361739629ca1ae24f72218e6f1d7da79fee6c0778dc",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "a8eb05627e8130797ad784062ff02b8d287cca1dea4e8dc6b5d17bfcf9f0cb12",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "6b691a6a5e08fd4472d9a5256cc19ea5b674f9ee02f4d6f87174313e8541288e",
+    "Protocol.lean": "ac4bc064c977be23ec0349a23261a375c9de4eac39ed06f4a5e2da96fd5d6812"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

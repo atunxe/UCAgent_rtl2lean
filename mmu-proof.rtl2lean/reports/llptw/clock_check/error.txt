@@ -1,0 +1,1 @@
+Yosys preflight failed, see @PROJECTS@/mmu-cex-check-20261221/check/llptw/module/clock_check/yosys.log

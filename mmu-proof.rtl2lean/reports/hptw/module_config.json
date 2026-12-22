@@ -1,0 +1,25 @@
+{
+ "top":"HPTW", "clock":"clock", "defines":["SYNTHESIS"],
+ "spec":"HPTW_design_document_zh.md", "filelist":"inputs/HPTW/filelist.f",
+ "owners":{"CK-API-INPUT":"environment"},
+ "blockers":{
+  "CK-API-INPUT":"输入稳定、响应唯一与最终返回未获系统级保证；未作为假设施加。",
+  "CK-ACCEPT":"仅定向事务与同拍身份关系；接受与 flush 同拍时下一拍仍 ready，严格表述需裁定。",
+  "CK-WALK-ADDR":"尚无全 PTE 参考等价证明；中间级 PMP 跨拍错址。",
+  "CK-MEM-HS":"背压期间升 mask 撤销 valid；单次消费未全证。",
+  "CK-PMP-FAULT":"中间层授权地址 0x2008，实读 0x2010；直接拒绝仅定向检查。",
+  "CK-BITMAP":"未对所有载荷、背压时长、way 和异常优先级证明。",
+  "CK-JMP":"拒绝后复位首笔旁路可继承 GAF，所有缓存编码未全证。",
+  "CK-RESP":"未对任意等待、取消及全部响应字段证明。",
+  "CK-FLUSH":"未证明所有延迟旧返回与新请求交错。",
+  "CK-RESET":"accessFault 无异步复位；首笔旁路继承错误已命中，任意初态未全证。",
+  "CK-COVER-BOUNDARY":"等待已命中，严格保持失败，边界验收未闭合。",
+  "CK-COVER-CONFIG":"64 组合定向样例，尚未核对全部配置对应的结果编码。",
+  "CK-COVER-RECOVERY":"首笔旁路继承错误，恢复分箱尚未全部通过。"
+ },
+ "batches":[
+  {"name":"original","scope":"full","lock":"config_model.lock.json","inventory":"config_evidence.json"},
+  {"name":"stall","scope":"slice","lock":"checks/config_model.lock.json","inventory":"checks/aligned.json"},
+  {"name":"timing","scope":"slice","lock":"timing/config_model.lock.json","inventory":"timing/config_evidence.json"}
+ ]
+}

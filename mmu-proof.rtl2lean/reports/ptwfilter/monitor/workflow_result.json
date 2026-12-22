@@ -1,0 +1,16 @@
+{
+  "workflow_version": "1.5.0",
+  "outcome": "counterexample",
+  "exit_code": 1,
+  "scope": "local_plan",
+  "module_signoff": "not_evaluated",
+  "native_exit_code": 1,
+  "native_summary": {
+    "assumption": 1,
+    "bounded_proven": 0,
+    "counterexample": 4,
+    "covered": 15,
+    "proven": 0,
+    "unresolved": 20
+  }
+}

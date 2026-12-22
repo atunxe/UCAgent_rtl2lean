@@ -1,0 +1,46 @@
+> 仅检查锁定的局部计划。整模块状态见 verify-spec 的 module_result.json。
+
+
+# Pack verification map
+
+Plan `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/plan_functions.md`
+Model `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed`
+Timebase `rising_edge`
+Lean exit `3` · Verification exit `3`
+
+Mapped **12/13** · Goal checkpoints resolved **1/13** · Environment only **0** (excluded from proof counts)
+
+| Checkpoint | Plan line | Status | Goal · status · source |
+| --- | ---: | --- | --- |
+| `FG-API/FC-CSR-CONTRACT/CK-CSR-ACCEPT` | 9 | missing | — |
+| `FG-API/FC-CSR-CONTRACT/CK-CSR-CAPTURE` | 13 | open | `lean_goal_csr_capture_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:463`<br>定向 75 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_csr_capture_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:466`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 CSR-CAPTURE |
+| `FG-API/FC-CSR-CONTRACT/CK-NO-EFFECT` | 17 | open | `lean_goal_no_effect_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:475`<br>定向 18 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_no_effect_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:478`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 NO-EFFECT |
+| `FG-API/FC-OUTPUT-MAP/CK-OUTPUT-MAP` | 23 | open | `lean_goal_output_map_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:469`<br>定向 11 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_output_map_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:472`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 OUTPUT-MAP |
+| `FG-CORE/FC-PMP-CONFIG/CK-PMP-CFG` | 31 | open | `lean_goal_pmp_cfg_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:493`<br>定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pmp_cfg_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:496`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMP-CFG |
+| `FG-CORE/FC-PMP-CONFIG/CK-PMP-ADDR` | 35 | open | `lean_goal_pmp_addr_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:499`<br>定向 39 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pmp_addr_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:502`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMP-ADDR |
+| `FG-CORE/FC-PMP-CONFIG/CK-COVER-BOUNDARY` | 39 | resolved | `p0_goal_locked_ends` (cover) · covered at cycle 5 · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_pack.sv:617`<br>First and last normalized locked all-one PMP configuration visible together.<br>`lean_goal_cover_boundary_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:529`<br>定向 43 拍，按两拍事务参考逐拍核对 480 端口（非全称） |
+| `FG-CORE/FC-PMA-CONFIG/CK-PMA-CFG` | 45 | open | `lean_goal_pma_cfg_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:511`<br>定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pma_cfg_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:514`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMA-CFG |
+| `FG-CORE/FC-PMA-CONFIG/CK-PMA-ADDR` | 49 | open | `lean_goal_pma_addr_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:517`<br>定向 39 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pma_addr_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:520`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMA-ADDR |
+| `FG-MASK/FC-RANGE-MASK/CK-PMP-MASK` | 57 | open | `lean_goal_pmp_mask_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:505`<br>定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pmp_mask_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:508`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMP-MASK |
+| `FG-MASK/FC-RANGE-MASK/CK-PMA-MASK` | 61 | open | `lean_goal_pma_mask_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:523`<br>定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pma_mask_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:526`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMA-MASK |
+| `FG-LOCK/FC-LOCK-IMMUTABILITY/CK-PMP-LOCK` | 69 | open | `lean_goal_pmp_lock_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:487`<br>定向 17 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_pmp_lock_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:490`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 PMP-LOCK |
+| `FG-RECOVERY/FC-RESET-RECOVERY/CK-RESET` | 77 | open | `lean_goal_reset_vectors` (lean · custom) · proven · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:481`<br>定向 12 拍，按两拍事务参考逐拍核对 480 端口（非全称）<br>`lean_goal_reset_all` (lean · custom) · unresolved (`lean_evidence_required`) · `@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:484`<br>全称：任意初态及复位开始的任意输入历史，按规格核对 RESET |
+
+## Lean files
+
+| File | Purpose | Goal | Compilation | Matched evidence |
+| --- | --- | --- | --- | --- |
+| `LeanGoals.lean` | Model custom goal definitions | `helper` | compiled | — |
+| `proof_csr_capture.lean` | FG-API/FC-CSR-CONTRACT/CK-CSR-CAPTURE 定向 75 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_csr_capture_vectors` | compiled | `RTL2LeanProofs.lean_goal_csr_capture_vectors` · accepted |
+| `proof_output_map.lean` | FG-API/FC-OUTPUT-MAP/CK-OUTPUT-MAP 定向 11 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_output_map_vectors` | compiled | `RTL2LeanProofs.lean_goal_output_map_vectors` · accepted |
+| `proof_no_effect.lean` | FG-API/FC-CSR-CONTRACT/CK-NO-EFFECT 定向 18 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_no_effect_vectors` | compiled | `RTL2LeanProofs.lean_goal_no_effect_vectors` · accepted |
+| `proof_reset.lean` | FG-RECOVERY/FC-RESET-RECOVERY/CK-RESET 定向 12 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_reset_vectors` | compiled | `RTL2LeanProofs.lean_goal_reset_vectors` · accepted |
+| `proof_pmp_lock.lean` | FG-LOCK/FC-LOCK-IMMUTABILITY/CK-PMP-LOCK 定向 17 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pmp_lock_vectors` | compiled | `RTL2LeanProofs.lean_goal_pmp_lock_vectors` · accepted |
+| `proof_pmp_cfg.lean` | FG-CORE/FC-PMP-CONFIG/CK-PMP-CFG 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pmp_cfg_vectors` | compiled | `RTL2LeanProofs.lean_goal_pmp_cfg_vectors` · accepted |
+| `proof_pmp_addr.lean` | FG-CORE/FC-PMP-CONFIG/CK-PMP-ADDR 定向 39 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pmp_addr_vectors` | compiled | `RTL2LeanProofs.lean_goal_pmp_addr_vectors` · accepted |
+| `proof_pmp_mask.lean` | FG-MASK/FC-RANGE-MASK/CK-PMP-MASK 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pmp_mask_vectors` | compiled | `RTL2LeanProofs.lean_goal_pmp_mask_vectors` · accepted |
+| `proof_pma_cfg.lean` | FG-CORE/FC-PMA-CONFIG/CK-PMA-CFG 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pma_cfg_vectors` | compiled | `RTL2LeanProofs.lean_goal_pma_cfg_vectors` · accepted |
+| `proof_pma_addr.lean` | FG-CORE/FC-PMA-CONFIG/CK-PMA-ADDR 定向 39 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pma_addr_vectors` | compiled | `RTL2LeanProofs.lean_goal_pma_addr_vectors` · accepted |
+| `proof_pma_mask.lean` | FG-MASK/FC-RANGE-MASK/CK-PMA-MASK 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_pma_mask_vectors` | compiled | `RTL2LeanProofs.lean_goal_pma_mask_vectors` · accepted |
+| `proof_cover_boundary.lean` | FG-CORE/FC-PMP-CONFIG/CK-COVER-BOUNDARY 定向 43 拍，按两拍事务参考逐拍核对 480 端口（非全称） | `lean_goal_cover_boundary_vectors` | compiled | `RTL2LeanProofs.lean_goal_cover_boundary_vectors` · accepted |
+| `proof_ends_idle.lean` | 显式低到高复位后端点锁定覆盖 | `p0_goal_locked_ends` | compiled | `RTL2LeanProofs.p0_goal_locked_ends_witness` · accepted |

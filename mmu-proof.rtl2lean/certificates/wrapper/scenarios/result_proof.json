@@ -1,0 +1,1026 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed",
+  "top": "TlbStorageWrapper",
+  "model_module": "TlbStorageWrapper",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_duplicate.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_lookup.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_payload.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_write.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_delay.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_collision.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_sfence.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_hfence.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_reset.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_idle.lean",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_overlap.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+      "sha256": "56b543e4600b27462abaef25b4ab1a9db2c7b96e187314489a893189da7015a4"
+    },
+    {
+      "module": "proof_goal_duplicate",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_duplicate.lean",
+      "sha256": "e6ea6917d33d23acaed1b786a3937666449298ea8da2563a8621fd37da0e1396"
+    },
+    {
+      "module": "proof_goal_lookup",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_lookup.lean",
+      "sha256": "cb942a2ecd973993a511b5dfe7aa9826c357275875ac091a9f0b2ecc4464076c"
+    },
+    {
+      "module": "proof_goal_payload",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_payload.lean",
+      "sha256": "f776700b37f96916a637941a4fc30c4ace7c8332d915e3008252010e25a7c014"
+    },
+    {
+      "module": "proof_goal_write",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_write.lean",
+      "sha256": "f04bd3125d2c08a7aadb07f1e7ad7c4b3d9c1e78b1eccd8723bdf6efd98f45f4"
+    },
+    {
+      "module": "proof_goal_delay",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_delay.lean",
+      "sha256": "dce77b5b8a88bf4cae1464502e88d83594666c1b43f570da7ccec36fbb057a8e"
+    },
+    {
+      "module": "proof_goal_collision",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_collision.lean",
+      "sha256": "1a49fe78d4dc02aafa3b423c70769630f82e7ff38a1ff82f834902bd95ff2772"
+    },
+    {
+      "module": "proof_goal_sfence",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_sfence.lean",
+      "sha256": "689bea010903c62fc00f007f06e4a39957ec629f05f957c922ad4163a34553b8"
+    },
+    {
+      "module": "proof_goal_hfence",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_hfence.lean",
+      "sha256": "acec0c12f230f02ded8fb8558095441854a458ec028991a2b504f050d6c3ca21"
+    },
+    {
+      "module": "proof_goal_reset",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_reset.lean",
+      "sha256": "7a346c1030eb497e19373c702d6f444d4cb39b76b1a714f32e4aa46f1428485e"
+    },
+    {
+      "module": "proof_goal_idle",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_idle.lean",
+      "sha256": "913d9b8b61438347875f93012474cb209444d3ce22a9bc30fae8d4d3816c86c8"
+    },
+    {
+      "module": "proof_goal_overlap",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_overlap.lean",
+      "sha256": "cf6d8ac3f60a79d40633e10a66179bfe9e68fd839fc2f8a98ae9abd0867e51a1"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_goal_duplicate",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_duplicate.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_lookup",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_lookup.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_payload",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_payload.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_write",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_write.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_delay",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_delay.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_collision",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_collision.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_sfence",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_sfence.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_hfence",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_hfence.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_reset",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_reset.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_idle",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_idle.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_overlap",
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_overlap.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 11,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_duplicate",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:27:5",
+      "end_line": 28,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_duplicate",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-INPUT] Duplicate refills outside single-hit contract merge page bits.",
+      "statement": "(Cases.resp\n      [Cases.rst, Cases.idle, Cases.wr, Cases.idle,\n        let __src := Cases.wr;\n        { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n          io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n          io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n          io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n          io_r_req_0_valid := __src.io_r_req_0_valid, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n          io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n          io_sfence_bits_id := __src.io_sfence_bits_id, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n          io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n          io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n          io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n          io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n          io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n          io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n          io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n          io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n          io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n          io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n          io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n          io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n          io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n          io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n          io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n          io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n          io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n          io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf, io_w_bits_data_s1_ppn_low_0 := 2,\n          io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n          io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n          io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n          io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n          io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n          io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n          io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n          io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n          io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n          io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n          io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n          io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n          io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n          io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n          io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n          io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n          io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n          io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n          io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n          io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n          io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n          io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n          io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n          io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n          io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n          io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n          io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n          io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n          io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n          io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n          io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n          io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n          io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n          io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n          io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n          io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n          reset := __src.reset },\n        Cases.rd]).io_r_resp_0_bits_ppn_0 =\n  74567",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 27,
+        "column": 5,
+        "end_line": 28
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_duplicate",
+        "theorem": "RTL2LeanProofs.lean_goal_duplicate"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_duplicate",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_duplicate.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_lookup",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:30:5",
+      "end_line": 30,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_lookup",
+      "description": "[FG-CORE/FC-LOOKUP/CK-LOOKUP-HIT] Ordinary page positive and negative keys.",
+      "statement": "Cases.hit [Cases.wr, Cases.rd] = 1 ∧ Cases.hit [Cases.wr, Cases.alt] = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 30,
+        "column": 5,
+        "end_line": 30
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_lookup",
+        "theorem": "RTL2LeanProofs.lean_goal_lookup"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_lookup",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_lookup.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_payload",
+      "index": 2,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:32:5",
+      "end_line": 35,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_payload",
+      "description": "[FG-CORE/FC-LOOKUP/CK-RESP-PAYLOAD] Selected translation attributes and page number.",
+      "statement": "let o := Cases.resp [Cases.rst, Cases.idle, Cases.wr, Cases.rd];\no.io_r_resp_0_bits_ppn_0 = 74565 ∧\n  o.io_r_resp_0_bits_perm_0_r = 1 ∧\n    o.io_r_resp_0_bits_perm_0_v = 1 ∧ o.io_r_resp_0_bits_pbmt_0 = 2 ∧ o.io_r_resp_0_bits_s2xlate_0 = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 32,
+        "column": 5,
+        "end_line": 35
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_payload",
+        "theorem": "RTL2LeanProofs.lean_goal_payload"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_payload",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_payload.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_write",
+      "index": 3,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:37:5",
+      "end_line": 37,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_write",
+      "description": "[FG-CORE/FC-CORE/CK-REFILL-WRITE] Next request sees second key.",
+      "statement": "Cases.hit [Cases.other, Cases.alt] = 1",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 37,
+        "column": 5,
+        "end_line": 37
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_write",
+        "theorem": "RTL2LeanProofs.lean_goal_write"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_write",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_write.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_delay",
+      "index": 4,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:39:5",
+      "end_line": 39,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_delay",
+      "description": "[FG-CORE/FC-CORE/CK-REPLACE-PLRU] Delayed touch observable via first key.",
+      "statement": "Cases.hit [Cases.wr, Cases.other, Cases.rd] = 0 ∧ Cases.hit [Cases.wr, Cases.idle, Cases.other, Cases.rd] = 1",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 39,
+        "column": 5,
+        "end_line": 39
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_delay",
+        "theorem": "RTL2LeanProofs.lean_goal_delay"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_delay",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_delay.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_collision",
+      "index": 5,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:41:5",
+      "end_line": 42,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_collision",
+      "description": "[FG-CORE/FC-CORE/CK-COVER-BOUNDARY] Same-way read masked, new key visible.",
+      "statement": "Cases.hit\n      [Cases.wr,\n        let __src := Cases.other;\n        { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n          io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n          io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n          io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n          io_r_req_0_valid := 1, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n          io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n          io_sfence_bits_id := __src.io_sfence_bits_id, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n          io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n          io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n          io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n          io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n          io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n          io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n          io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n          io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n          io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n          io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n          io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n          io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n          io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n          io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n          io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n          io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n          io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n          io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n          io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n          io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n          io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n          io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n          io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n          io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n          io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n          io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n          io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n          io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n          io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n          io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n          io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n          io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n          io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n          io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n          io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n          io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n          io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n          io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n          io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n          io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n          io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n          io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n          io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n          io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n          io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n          io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n          io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n          io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n          io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n          io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n          io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n          io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n          io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n          io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n          io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n          reset := __src.reset }] =\n    0 ∧\n  Cases.hit\n      [Cases.wr,\n        let __src := Cases.other;\n        { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n          io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n          io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n          io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n          io_r_req_0_valid := 1, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n          io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n          io_sfence_bits_id := __src.io_sfence_bits_id, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n          io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n          io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n          io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n          io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n          io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n          io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n          io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n          io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n          io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n          io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n          io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n          io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n          io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n          io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n          io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n          io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n          io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n          io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n          io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n          io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n          io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n          io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n          io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n          io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n          io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n          io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n          io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n          io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n          io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n          io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n          io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n          io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n          io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n          io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n          io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n          io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n          io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n          io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n          io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n          io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n          io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n          io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n          io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n          io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n          io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n          io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n          io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n          io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n          io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n          io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n          io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n          io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n          io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n          io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n          io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n          reset := __src.reset },\n        Cases.alt] =\n    1",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 41,
+        "column": 5,
+        "end_line": 42
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_collision",
+        "theorem": "RTL2LeanProofs.lean_goal_collision"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_collision",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_collision.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_sfence",
+      "index": 6,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:44:5",
+      "end_line": 44,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_sfence",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-SFENCE] Selective ASID invalidation.",
+      "statement": "Cases.hit [Cases.wr, Cases.flush, Cases.rd] = 0 ∧\n  Cases.hit\n      [Cases.wr,\n        let __src := Cases.flush;\n        { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n          io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n          io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n          io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n          io_r_req_0_valid := __src.io_r_req_0_valid, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n          io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n          io_sfence_bits_id := 1, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n          io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n          io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n          io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n          io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n          io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n          io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n          io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n          io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n          io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n          io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n          io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n          io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n          io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n          io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n          io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n          io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n          io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n          io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n          io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n          io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n          io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n          io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n          io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n          io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n          io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n          io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n          io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n          io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n          io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n          io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n          io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n          io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n          io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n          io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n          io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n          io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n          io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n          io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n          io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n          io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n          io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n          io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n          io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n          io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n          io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n          io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n          io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n          io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n          io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n          io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n          io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n          io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n          io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n          io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n          io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n          reset := __src.reset },\n        Cases.rd] =\n    1",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 44,
+        "column": 5,
+        "end_line": 44
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_sfence",
+        "theorem": "RTL2LeanProofs.lean_goal_sfence"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_sfence",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_sfence.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_hfence",
+      "index": 7,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:46:5",
+      "end_line": 47,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_hfence",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-HFENCE] Virtual entry flush and ordinary entry retention.",
+      "statement": "Cases.virt Cases.idle = 1 ∧\n  Cases.virt Cases.hv = 0 ∧\n    Cases.virt Cases.hg = 0 ∧\n      Cases.hit [Cases.wr, Cases.hv, Cases.rd] = 1 ∧ Cases.hit [Cases.wr, Cases.hg, Cases.rd] = 1",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 46,
+        "column": 5,
+        "end_line": 47
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_hfence",
+        "theorem": "RTL2LeanProofs.lean_goal_hfence"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_hfence",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_hfence.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_reset",
+      "index": 8,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:49:5",
+      "end_line": 49,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_reset",
+      "description": "[FG-RECOVERY/FC-RESET/CK-RESET] First query after reset cannot hit stale translation.",
+      "statement": "Cases.hit [Cases.wr, Cases.rd, Cases.rst, Cases.rst, Cases.rd] = 0 ∧\n  Cases.hit [Cases.wr, Cases.rd, Cases.rst, Cases.idle, Cases.rd] = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 49,
+        "column": 5,
+        "end_line": 49
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_reset",
+        "theorem": "RTL2LeanProofs.lean_goal_reset"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_reset",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_reset.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_idle",
+      "index": 9,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:51:5",
+      "end_line": 51,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_idle",
+      "description": "[FG-RECOVERY/FC-RESET/CK-RESET] Idle reset retains prior response; reset with active query misses.",
+      "statement": "Cases.hit [Cases.wr, Cases.rd, Cases.rst, Cases.rst] = 1 ∧\n  Cases.hit\n      [Cases.wr, Cases.rd,\n        let __src := Cases.rst;\n        { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n          io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n          io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n          io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n          io_r_req_0_valid := 1, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n          io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n          io_sfence_bits_id := __src.io_sfence_bits_id, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n          io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n          io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n          io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n          io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n          io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n          io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n          io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n          io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n          io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n          io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n          io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n          io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n          io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n          io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n          io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n          io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n          io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n          io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n          io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n          io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n          io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n          io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n          io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n          io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n          io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n          io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n          io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n          io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n          io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n          io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n          io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n          io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n          io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n          io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n          io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n          io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n          io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n          io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n          io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n          io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n          io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n          io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n          io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n          io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n          io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n          io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n          io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n          io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n          io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n          io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n          io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n          io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n          io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n          io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n          io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n          reset := __src.reset }] =\n    0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 51,
+        "column": 5,
+        "end_line": 51
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_idle",
+        "theorem": "RTL2LeanProofs.lean_goal_idle"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_idle",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_idle.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_overlap",
+      "index": 10,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:53:5",
+      "end_line": 56,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_overlap",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-SFENCE] Concurrent read and fence, next read, delayed flush and reset priority.",
+      "statement": "Cases.hit\n      [Cases.wr,\n        let __src := Cases.flush;\n        { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n          io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n          io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n          io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n          io_r_req_0_valid := 1, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n          io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n          io_sfence_bits_id := __src.io_sfence_bits_id, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n          io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n          io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n          io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n          io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n          io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n          io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n          io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n          io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n          io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n          io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n          io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n          io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n          io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n          io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n          io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n          io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n          io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n          io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n          io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n          io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n          io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n          io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n          io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n          io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n          io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n          io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n          io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n          io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n          io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n          io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n          io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n          io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n          io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n          io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n          io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n          io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n          io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n          io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n          io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n          io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n          io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n          io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n          io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n          io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n          io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n          io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n          io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n          io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n          io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n          io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n          io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n          io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n          io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n          io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n          io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n          reset := __src.reset }] =\n    1 ∧\n  Cases.hit\n        [Cases.wr,\n          let __src := Cases.flush;\n          { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n            io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n            io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n            io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate, io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn,\n            io_r_req_0_valid := 1, io_sfence_bits_addr := __src.io_sfence_bits_addr,\n            io_sfence_bits_hg := __src.io_sfence_bits_hg, io_sfence_bits_hv := __src.io_sfence_bits_hv,\n            io_sfence_bits_id := __src.io_sfence_bits_id, io_sfence_bits_rs1 := __src.io_sfence_bits_rs1,\n            io_sfence_bits_rs2 := __src.io_sfence_bits_rs2, io_sfence_valid := __src.io_sfence_valid,\n            io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n            io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n            io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n            io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n            io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n            io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n            io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n            io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n            io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n            io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n            io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n            io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n            io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n            io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n            io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n            io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n            io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n            io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n            io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n            io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n            io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n            io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n            io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n            io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n            io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n            io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n            io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n            io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n            io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n            io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n            io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n            io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n            io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n            io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n            io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n            io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n            io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n            io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n            io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n            io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n            io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n            io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n            io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n            io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n            io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n            io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n            io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n            io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n            io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n            io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n            io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n            io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n            io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf, io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n            io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid,\n            reset := __src.reset },\n          Cases.rd] =\n      0 ∧\n    Cases.hit [Cases.wr, Cases.rd, Cases.idle, Cases.flush, Cases.rd] = 0 ∧\n      Cases.hit\n          [let __src := Cases.wr;\n            { io_csr_hgatp_vmid := __src.io_csr_hgatp_vmid, io_csr_mbmc_BME := __src.io_csr_mbmc_BME,\n              io_csr_mbmc_CMODE := __src.io_csr_mbmc_CMODE, io_csr_priv_fenceVirt := __src.io_csr_priv_fenceVirt,\n              io_csr_satp_asid := __src.io_csr_satp_asid, io_csr_vsatp_asid := __src.io_csr_vsatp_asid,\n              io_r_req_0_bits_s2xlate := __src.io_r_req_0_bits_s2xlate,\n              io_r_req_0_bits_vpn := __src.io_r_req_0_bits_vpn, io_r_req_0_valid := __src.io_r_req_0_valid,\n              io_sfence_bits_addr := __src.io_sfence_bits_addr, io_sfence_bits_hg := __src.io_sfence_bits_hg,\n              io_sfence_bits_hv := __src.io_sfence_bits_hv, io_sfence_bits_id := __src.io_sfence_bits_id,\n              io_sfence_bits_rs1 := __src.io_sfence_bits_rs1, io_sfence_bits_rs2 := __src.io_sfence_bits_rs2,\n              io_sfence_valid := 1, io_w_bits_data_s1_af := __src.io_w_bits_data_s1_af,\n              io_w_bits_data_s1_entry_asid := __src.io_w_bits_data_s1_entry_asid,\n              io_w_bits_data_s1_entry_level := __src.io_w_bits_data_s1_entry_level,\n              io_w_bits_data_s1_entry_n := __src.io_w_bits_data_s1_entry_n,\n              io_w_bits_data_s1_entry_pbmt := __src.io_w_bits_data_s1_entry_pbmt,\n              io_w_bits_data_s1_entry_perm_a := __src.io_w_bits_data_s1_entry_perm_a,\n              io_w_bits_data_s1_entry_perm_d := __src.io_w_bits_data_s1_entry_perm_d,\n              io_w_bits_data_s1_entry_perm_g := __src.io_w_bits_data_s1_entry_perm_g,\n              io_w_bits_data_s1_entry_perm_r := __src.io_w_bits_data_s1_entry_perm_r,\n              io_w_bits_data_s1_entry_perm_u := __src.io_w_bits_data_s1_entry_perm_u,\n              io_w_bits_data_s1_entry_perm_w := __src.io_w_bits_data_s1_entry_perm_w,\n              io_w_bits_data_s1_entry_perm_x := __src.io_w_bits_data_s1_entry_perm_x,\n              io_w_bits_data_s1_entry_ppn := __src.io_w_bits_data_s1_entry_ppn,\n              io_w_bits_data_s1_entry_tag := __src.io_w_bits_data_s1_entry_tag,\n              io_w_bits_data_s1_entry_v := __src.io_w_bits_data_s1_entry_v,\n              io_w_bits_data_s1_entry_vmid := __src.io_w_bits_data_s1_entry_vmid,\n              io_w_bits_data_s1_pf := __src.io_w_bits_data_s1_pf,\n              io_w_bits_data_s1_ppn_low_0 := __src.io_w_bits_data_s1_ppn_low_0,\n              io_w_bits_data_s1_ppn_low_1 := __src.io_w_bits_data_s1_ppn_low_1,\n              io_w_bits_data_s1_ppn_low_2 := __src.io_w_bits_data_s1_ppn_low_2,\n              io_w_bits_data_s1_ppn_low_3 := __src.io_w_bits_data_s1_ppn_low_3,\n              io_w_bits_data_s1_ppn_low_4 := __src.io_w_bits_data_s1_ppn_low_4,\n              io_w_bits_data_s1_ppn_low_5 := __src.io_w_bits_data_s1_ppn_low_5,\n              io_w_bits_data_s1_ppn_low_6 := __src.io_w_bits_data_s1_ppn_low_6,\n              io_w_bits_data_s1_ppn_low_7 := __src.io_w_bits_data_s1_ppn_low_7,\n              io_w_bits_data_s1_pteidx_0 := __src.io_w_bits_data_s1_pteidx_0,\n              io_w_bits_data_s1_pteidx_1 := __src.io_w_bits_data_s1_pteidx_1,\n              io_w_bits_data_s1_pteidx_2 := __src.io_w_bits_data_s1_pteidx_2,\n              io_w_bits_data_s1_pteidx_3 := __src.io_w_bits_data_s1_pteidx_3,\n              io_w_bits_data_s1_pteidx_4 := __src.io_w_bits_data_s1_pteidx_4,\n              io_w_bits_data_s1_pteidx_5 := __src.io_w_bits_data_s1_pteidx_5,\n              io_w_bits_data_s1_pteidx_6 := __src.io_w_bits_data_s1_pteidx_6,\n              io_w_bits_data_s1_pteidx_7 := __src.io_w_bits_data_s1_pteidx_7,\n              io_w_bits_data_s1_valididx_0 := __src.io_w_bits_data_s1_valididx_0,\n              io_w_bits_data_s1_valididx_1 := __src.io_w_bits_data_s1_valididx_1,\n              io_w_bits_data_s1_valididx_2 := __src.io_w_bits_data_s1_valididx_2,\n              io_w_bits_data_s1_valididx_3 := __src.io_w_bits_data_s1_valididx_3,\n              io_w_bits_data_s1_valididx_4 := __src.io_w_bits_data_s1_valididx_4,\n              io_w_bits_data_s1_valididx_5 := __src.io_w_bits_data_s1_valididx_5,\n              io_w_bits_data_s1_valididx_6 := __src.io_w_bits_data_s1_valididx_6,\n              io_w_bits_data_s1_valididx_7 := __src.io_w_bits_data_s1_valididx_7,\n              io_w_bits_data_s2_entry_level := __src.io_w_bits_data_s2_entry_level,\n              io_w_bits_data_s2_entry_n := __src.io_w_bits_data_s2_entry_n,\n              io_w_bits_data_s2_entry_pbmt := __src.io_w_bits_data_s2_entry_pbmt,\n              io_w_bits_data_s2_entry_perm_a := __src.io_w_bits_data_s2_entry_perm_a,\n              io_w_bits_data_s2_entry_perm_d := __src.io_w_bits_data_s2_entry_perm_d,\n              io_w_bits_data_s2_entry_perm_r := __src.io_w_bits_data_s2_entry_perm_r,\n              io_w_bits_data_s2_entry_perm_w := __src.io_w_bits_data_s2_entry_perm_w,\n              io_w_bits_data_s2_entry_perm_x := __src.io_w_bits_data_s2_entry_perm_x,\n              io_w_bits_data_s2_entry_ppn := __src.io_w_bits_data_s2_entry_ppn,\n              io_w_bits_data_s2_entry_tag := __src.io_w_bits_data_s2_entry_tag,\n              io_w_bits_data_s2_entry_vmid := __src.io_w_bits_data_s2_entry_vmid,\n              io_w_bits_data_s2_gaf := __src.io_w_bits_data_s2_gaf,\n              io_w_bits_data_s2_gpf := __src.io_w_bits_data_s2_gpf,\n              io_w_bits_data_s2xlate := __src.io_w_bits_data_s2xlate, io_w_valid := __src.io_w_valid, reset := 1 },\n            Cases.rd] =\n        0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean",
+        "line": 53,
+        "column": 5,
+        "end_line": 56
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_overlap",
+        "theorem": "RTL2LeanProofs.lean_goal_overlap"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_overlap",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 2,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_overlap.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "6dfbbe9477ed681b43d756bb7a9688ebf358346942f5175308d168b4a94f92a0",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/lakefile.toml",
+      "sha256": "10bc4c1aa695aeb59873535be1121a03284000eafe073d91fc5ef1b914a2dc46"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/manifest.json",
+      "sha256": "5e4fa53a6a1a08a5c2a8ef48f7854e88a806e7e470959065dca47e83a1b510f1"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/model.ir.json",
+      "sha256": "af788b8334434c42365d0fd162f80286d469eadc097fa84adcf878f769b23372"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/Runtime.lean",
+      "sha256": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/Verification.lean",
+      "sha256": "87343f946344f6a03b491e064c6b2deac94ccbc65f22705eeb2083914fb9af40"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/TlbStorageWrapper.lean",
+      "sha256": "0f11e4fc372f18e535d7835aa70f74981de42c28311706db0c1d4807fb0000e4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_0.lean",
+      "sha256": "089838e5ca932c980cf536f6d93fe25543d739b4f9f67d538bfd366cfa6deb0b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_1.lean",
+      "sha256": "b0c7db9788059f7332bc224edffd91d1c1f51816bee17aab8150ffb9a8e022d4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_2.lean",
+      "sha256": "1e9b32b12cde224deeede56ae69e8ddf407b0a4d812043741151cb4d75fa69bb"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_3.lean",
+      "sha256": "075eba47d10c0f0358b8cbbf621d987ca7698f96a172bfe031009d7819f45cd4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_4.lean",
+      "sha256": "9795fe99460f4c22de42a6f8e3bea9089c555cc410bfe260dda621389518d5ed"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_5.lean",
+      "sha256": "61f5c27ed99a1ec1b885a522b8de7935d253fcbdb0d2463e73503b687089fb06"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_6.lean",
+      "sha256": "45e61f98a70cc667c9a1f3b72b9aa93af85a8d9df618772a6d98e08a59d11f61"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_7.lean",
+      "sha256": "85361b5bafd0cb6fd48666e6e753b9f986251c5246339dc5cc9be23e89fff378"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_8.lean",
+      "sha256": "9786bb735e4e1ea42179a3343196893070ccc39bef17d443770ad9e8013c1ea5"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_9.lean",
+      "sha256": "98f3ac646958c03bd2f375a9a87e13f12decceeb227518a779214eb8c9c31089"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_duplicate": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:27-28",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-INPUT] Duplicate refills outside single-hit contract merge page bits.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_lookup": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:30-30",
+      "description": "[FG-CORE/FC-LOOKUP/CK-LOOKUP-HIT] Ordinary page positive and negative keys.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_payload": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:32-35",
+      "description": "[FG-CORE/FC-LOOKUP/CK-RESP-PAYLOAD] Selected translation attributes and page number.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_write": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:37-37",
+      "description": "[FG-CORE/FC-CORE/CK-REFILL-WRITE] Next request sees second key.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/0"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_delay": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:39-39",
+      "description": "[FG-CORE/FC-CORE/CK-REPLACE-PLRU] Delayed touch observable via first key.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/4/evidence/0"
+        ],
+        "refs": [
+          "#/properties/4",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/4/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_collision": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:41-42",
+      "description": "[FG-CORE/FC-CORE/CK-COVER-BOUNDARY] Same-way read masked, new key visible.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/5/evidence/0"
+        ],
+        "refs": [
+          "#/properties/5",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/5/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_sfence": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:44-44",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-SFENCE] Selective ASID invalidation.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/6/evidence/0"
+        ],
+        "refs": [
+          "#/properties/6",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/6/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_hfence": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:46-47",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-HFENCE] Virtual entry flush and ordinary entry retention.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/7/evidence/0"
+        ],
+        "refs": [
+          "#/properties/7",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/7/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_reset": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:49-49",
+      "description": "[FG-RECOVERY/FC-RESET/CK-RESET] First query after reset cannot hit stale translation.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/8/evidence/0"
+        ],
+        "refs": [
+          "#/properties/8",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/8/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_idle": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:51-51",
+      "description": "[FG-RECOVERY/FC-RESET/CK-RESET] Idle reset retains prior response; reset with active query misses.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/9/evidence/0"
+        ],
+        "refs": [
+          "#/properties/9",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/9/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_overlap": {
+      "location": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean:53-56",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-SFENCE] Concurrent read and fence, next read, delayed flush and reset priority.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/10/evidence/0"
+        ],
+        "refs": [
+          "#/properties/10",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/10/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

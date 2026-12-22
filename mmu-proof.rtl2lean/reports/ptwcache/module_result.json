@@ -1,0 +1,260 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "PtwCache",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/PtwCache_design_document_zh.md",
+  "rows": {
+    "CK-API-REQ": {
+      "kind": "assume",
+      "requirement": "未接受请求载荷保持；`resp` 不与接受同拍有效",
+      "line": 386,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-REQ",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p2_goal_overlap",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "严格同拍互斥被旧响应反驳；输入保持和本请求时延待核。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-API-REFILL": {
+      "kind": "assume",
+      "requirement": "`levelOH_*` 单热；回填单拍一层",
+      "line": 387,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-REFILL",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p1_goal_block",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "只证回填阻塞入口；同拍可查与阻塞表述冲突，单层写与复制一致性未核。",
+      "status": "conflict"
+    },
+    "CK-API-BITMAP": {
+      "kind": "assume",
+      "requirement": "唤醒与回填同拍时 `ready=0`",
+      "line": 388,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-BITMAP",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_conflict",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "只证冲突双阻塞；唤醒保持和标签协议未核。",
+      "status": "conflict"
+    },
+    "CK-HIT-PRIO": {
+      "kind": "assert",
+      "requirement": "命中层级与 ppn 按 L0→SP→L1→L2→L3 选择",
+      "line": 389,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-REFILL-EFFECT": {
+      "kind": "assert",
+      "requirement": "回填后同 VPN 查询命中并返回写入字段",
+      "line": 390,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-BYPASS-FLAG": {
+      "kind": "assert",
+      "requirement": "同 VPN 回填时 `bypassed` 置起且 `hit` 不变",
+      "line": 391,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-BITMAP-CHECK": {
+      "kind": "assert",
+      "requirement": "核查命中时返回 8 PTE 与正确 hitway/SPlevel",
+      "line": 392,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    },
+    "CK-PERF-COUNT": {
+      "kind": "assert",
+      "requirement": "`perf` 等于两拍前事件计数",
+      "line": 393,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-OBSERVE/FC-OBSERVE/CK-PERF-COUNT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p7_goal_count",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "通道 6 为事件脉冲，累计计数契约有反例。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "背压、回填和唤醒冲突可达",
+      "line": 394,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p8_goal_full",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p9_goal_empty",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p10_goal_wait",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "三项等待见证不包含同拍旁路、全未命中与完整协议检查。",
+      "status": "conflict"
+    },
+    "CK-FLUSH-EFFECT": {
+      "kind": "assert",
+      "requirement": "冲刷后在途无 `resp` 且失效项不再命中",
+      "line": 395,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-FLUSH-EFFECT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p4_goal_cancel",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p5_goal_admit",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p6_goal_clear",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "sfence 同拍响应和入口握手反例；失效与 CSR 路径未核。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-RESET-RECOVERY": {
+      "kind": "assert",
+      "requirement": "复位期间 `resp.valid=0`，释放后无伪命中",
+      "line": 396,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-RESET-RECOVERY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p3_goal_reset",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "只证响应有效位，未证明重新回填前无伪命中。",
+      "status": "conflict"
+    },
+    "CK-DFT-BYPASS": {
+      "kind": "assume",
+      "requirement": "DFT 端口无效时不影响功能路径",
+      "line": 397,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": "功能模式固定输入不能证明 DFT 隔离；门控 SRAM 整模转换受阻。",
+      "status": "conflict"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "review_required",
+    "exit_code": 3,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 2，锁存器 2"
+  },
+  "batches": {
+    "control": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 4,
+    "covered": 3,
+    "proven": 4,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "control"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

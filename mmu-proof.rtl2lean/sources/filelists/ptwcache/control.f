@@ -1,0 +1,14 @@
+sources/rtl/ptwcache/ClockGate.sv
+sources/rtl/ptwcache/MbistPipePtwL0.sv
+sources/rtl/ptwcache/MbistPipePtwL1.sv
+sources/rtl/ptwcache/PtwCache.sv
+sources/rtl/ptwcache/SRAMTemplate_290.sv
+sources/rtl/ptwcache/SRAMTemplate_291.sv
+sources/rtl/ptwcache/SRAMTemplate_305.sv
+sources/rtl/ptwcache/SplittedSRAM_1.sv
+sources/rtl/ptwcache/SplittedSRAM_2.sv
+sources/rtl/ptwcache/array_4x786.sv
+sources/rtl/ptwcache/array_64x114.sv
+sources/rtl/ptwcache/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv
+sources/rtl/ptwcache/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv
+sources/monitors/ptwcache/control/top_bound.sv

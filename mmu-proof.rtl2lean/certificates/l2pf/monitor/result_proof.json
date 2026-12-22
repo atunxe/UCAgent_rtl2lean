@@ -1,0 +1,1813 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "counterexample",
+  "project": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed",
+  "top": "L2TlbPrefetch",
+  "model_module": "L2TlbPrefetch",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/support_trace.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_stall.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_full.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_wrap.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_duplicate.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_pointer.lean",
+    "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_storage.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "support_trace",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/support_trace.lean",
+      "sha256": "64cd411d08a63a466ac8256d89531ad7f84c94a6cd689b2c52b8ca4ca3b80ac3"
+    },
+    {
+      "module": "proof_stall",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_stall.lean",
+      "sha256": "22d56ae83beb762f78a02b1cc033e10887a920be1394f621d1cfa6f515d1187b"
+    },
+    {
+      "module": "proof_full",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_full.lean",
+      "sha256": "565b66a792f372d48db6d89e7293ac4edb2d695b22bba20dc0a8c0442795c048"
+    },
+    {
+      "module": "proof_wrap",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_wrap.lean",
+      "sha256": "8cbb265c1933da20f53b459bed29c913332f678b2b2a3c2d55dd4ea7977086bb"
+    },
+    {
+      "module": "proof_duplicate",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_duplicate.lean",
+      "sha256": "9d54bfd2429c15c1ca103d9d95aa9e82ed2dd02b68c9419c5584e1e6e4a32f58"
+    },
+    {
+      "module": "proof_flush_pointer",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_pointer.lean",
+      "sha256": "55b595fb5e88abf42a64d162d93f30f264f4c956027d23fba54a8c5f3614da9c"
+    },
+    {
+      "module": "proof_flush_storage",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_storage.lean",
+      "sha256": "c0f33fc6d002bbbfe87e0ee835b3a2d3cd0ca8be58e80097f44135ff251f6ed2"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "support_trace",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/support_trace.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_stall",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_stall.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_full",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_full.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_wrap",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_wrap.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_duplicate",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_duplicate.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_flush_pointer",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_pointer.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_flush_storage",
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_storage.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 4,
+    "proven": 0,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_stall",
+      "index": 0,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:182:5",
+      "end_line": 182,
+      "instance": "L2TlbPrefetch",
+      "label": "goal_stall",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] Consecutive stalls.",
+      "statement": "goal_stall: cover (stall && !reset && !flush && io_out_valid && !io_out_ready)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv",
+        "line": 182,
+        "column": 5,
+        "end_line": 182
+      },
+      "lean": {
+        "statement": "Model.p0_goal_stall_reachable",
+        "frame_predicate": "Model.p0_goal_stall_hit",
+        "theorem": "RTL2LeanProofs.p0_goal_stall",
+        "trace": "RTL2LeanProofs.p0_goal_stall_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 3,
+        "initial": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "initial_registers": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x1"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_stall.lean",
+          "name": "RTL2LeanProofs.p0_goal_stall_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p0_goal_stall",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_full",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:184:5",
+      "end_line": 184,
+      "instance": "L2TlbPrefetch",
+      "label": "goal_full",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] Four valid slots after reset.",
+      "statement": "goal_full: cover (started && !reset && old_v_0 && old_v_1 && old_v_2 && old_v_3)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv",
+        "line": 184,
+        "column": 5,
+        "end_line": 184
+      },
+      "lean": {
+        "statement": "Model.p1_goal_full_reachable",
+        "frame_predicate": "Model.p1_goal_full_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_full",
+        "trace": "RTL2LeanProofs.p1_goal_full_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 8,
+        "initial": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "initial_registers": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x1"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 4,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 5,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000008",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000008",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 6,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000010",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000010",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 7,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 8,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x0"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_full.lean",
+          "name": "RTL2LeanProofs.p1_goal_full_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p1_goal_full",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p2_goal_wrap",
+      "index": 2,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:186:5",
+      "end_line": 186,
+      "instance": "L2TlbPrefetch",
+      "label": "goal_wrap",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] Last group wraps to zero.",
+      "statement": "goal_wrap: cover (wrap && !reset && io_out_valid && io_out_bits_req_info_vpn == 0)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv",
+        "line": 186,
+        "column": 5,
+        "end_line": 186
+      },
+      "lean": {
+        "statement": "Model.p2_goal_wrap_reachable",
+        "frame_predicate": "Model.p2_goal_wrap_hit",
+        "theorem": "RTL2LeanProofs.p2_goal_wrap",
+        "trace": "RTL2LeanProofs.p2_goal_wrap_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 2,
+        "initial": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "initial_registers": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x1"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_wrap.lean",
+          "name": "RTL2LeanProofs.p2_goal_wrap_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p2_goal_wrap",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p3_goal_duplicate",
+      "index": 3,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:188:5",
+      "end_line": 188,
+      "instance": "L2TlbPrefetch",
+      "label": "goal_duplicate",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] A repeated consumed group is suppressed.",
+      "statement": "goal_duplicate: cover (duplicate && !reset && !io_out_valid)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv",
+        "line": 188,
+        "column": 5,
+        "end_line": 188
+      },
+      "lean": {
+        "statement": "Model.p3_goal_duplicate_reachable",
+        "frame_predicate": "Model.p3_goal_duplicate_hit",
+        "theorem": "RTL2LeanProofs.p3_goal_duplicate",
+        "trace": "RTL2LeanProofs.p3_goal_duplicate_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 9,
+        "initial": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "initial_registers": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x1"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 4,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 5,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000008",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000008",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 6,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000010",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000010",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 7,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 8,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 9,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000018",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_duplicate.lean",
+          "name": "RTL2LeanProofs.p3_goal_duplicate_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p3_goal_duplicate",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p4_goal_flush_pointer",
+      "index": 4,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:190:5",
+      "end_line": 190,
+      "instance": "L2TlbPrefetch",
+      "label": "goal_flush_pointer",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-FLUSH] Flush with acceptance must freeze the pointer per P-FLUSH.",
+      "statement": "goal_flush_pointer: assert (!conflict || reset || previous == old_index)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv",
+        "line": 190,
+        "column": 5,
+        "end_line": 190
+      },
+      "lean": {
+        "statement": "Model.p4_goal_flush_pointer_safe",
+        "frame_predicate": "Model.p4_goal_flush_pointer_holds",
+        "theorem": "RTL2LeanProofs.p4_goal_flush_pointer",
+        "trace": "RTL2LeanProofs.p4_goal_flush_pointer_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p4_goal_flush_pointer_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p4_goal_flush_pointer_bounded"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 11,
+        "initial": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "initial_registers": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x1"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 4,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 5,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000008",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000008",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 6,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000010",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000010",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 7,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 8,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 9,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000018",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 10,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x1",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000020",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 11,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000020",
+              "io_out_valid": "0x0"
+            }
+          }
+        ]
+      },
+      "status": "counterexample",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_pointer.lean",
+          "name": "RTL2LeanProofs.p4_goal_flush_pointer_counterexample",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p4_goal_flush_pointer",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p5_goal_flush_storage",
+      "index": 5,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:192:5",
+      "end_line": 192,
+      "instance": "L2TlbPrefetch",
+      "label": "goal_flush_storage",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-FLUSH] Flush must prevent physical history writes per P-HISTORY.",
+      "statement": "goal_flush_storage: assert (!conflict || reset || saved == groups)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv",
+        "line": 192,
+        "column": 5,
+        "end_line": 192
+      },
+      "lean": {
+        "statement": "Model.p5_goal_flush_storage_safe",
+        "frame_predicate": "Model.p5_goal_flush_storage_holds",
+        "theorem": "RTL2LeanProofs.p5_goal_flush_storage",
+        "trace": "RTL2LeanProofs.p5_goal_flush_storage_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p5_goal_flush_storage_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p5_goal_flush_storage_bounded"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 11,
+        "initial": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "initial_registers": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x1"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 4,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 5,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000008",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000008",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 6,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000010",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000010",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 7,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 8,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x3fffffffff",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000018",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 9,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000018",
+              "io_in_valid": "0x1",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000000",
+              "io_out_valid": "0x0"
+            }
+          },
+          {
+            "cycle": 10,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x1",
+              "io_sfence_valid": "0x1",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000020",
+              "io_out_valid": "0x1"
+            }
+          },
+          {
+            "cycle": 11,
+            "inputs": {
+              "io_csr_hgatp_changed": "0x0",
+              "io_csr_hgatp_mode": "0x0",
+              "io_csr_priv_virt": "0x0",
+              "io_csr_priv_virt_changed": "0x0",
+              "io_csr_satp_changed": "0x0",
+              "io_csr_vsatp_changed": "0x0",
+              "io_csr_vsatp_mode": "0x0",
+              "io_in_bits_vpn": "0x0000000000",
+              "io_in_valid": "0x0",
+              "io_out_ready": "0x0",
+              "io_sfence_valid": "0x0",
+              "reset": "0x0"
+            },
+            "outputs": {
+              "io_out_bits_req_info_s2xlate": "0x0",
+              "io_out_bits_req_info_vpn": "0x0000000020",
+              "io_out_valid": "0x0"
+            }
+          }
+        ]
+      },
+      "status": "counterexample",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/proof_flush_storage.lean",
+          "name": "RTL2LeanProofs.p5_goal_flush_storage_counterexample",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p5_goal_flush_storage",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 1,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "c890c73b38f5591926ccd6a8e8b9b0e7aacc436a607b43a7c2df3e108a5fe4a7",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/lakefile.toml",
+      "sha256": "e67924b6287ce1aa5db7d6fe8b2fcdf0e4353e8dcfe0098037b5343f7ce49735"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/manifest.json",
+      "sha256": "0a5cff3622ea2f4b121ff1c97fd46b209511f2746e881d0667566f4fbddf8875"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/model.ir.json",
+      "sha256": "e75f26500d8d5fb4451bc8bc764571ce5ea0d61c7435ee605180a4588f4415a5"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/Verification.lean",
+      "sha256": "6bffb66543b5174b6450c4f0788d68cf30ad1dc5e27a9e0074e2adf23bcf83c5"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/build/observed/L2TlbPrefetch.lean",
+      "sha256": "4e1f0126842426ab76aadfdb5d7bd6b29000cf58ad13f486cd18d9348d6510ba"
+    }
+  ],
+  "certificate_sha256": "ee2538f4f00de6962be1fa703aa6676d88814ba236a1a671c3ce88fb382eb185",
+  "certificate_source": "import Verification\n\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\ntheorem certified_p0_goal_stall :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «reset» := BitVec.ofNat _ 0x1, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }] }\n     trace.verifies 0 3 .hit && trace.matches 3 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x1\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":3}\") = true := by\n  native_decide\n\ntheorem certified_p1_goal_full :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «reset» := BitVec.ofNat _ 0x1, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x8, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x10, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }] }\n     trace.verifies 1 8 .hit && trace.matches 8 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x1\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x8\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x8\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x10\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x10\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":8}\") = true := by\n  native_decide\n\ntheorem certified_p2_goal_wrap :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «reset» := BitVec.ofNat _ 0x1, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }] }\n     trace.verifies 2 2 .hit && trace.matches 2 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x1\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":2}\") = true := by\n  native_decide\n\ntheorem certified_p3_goal_duplicate :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «reset» := BitVec.ofNat _ 0x1, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x8, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x10, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x18, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }] }\n     trace.verifies 3 9 .hit && trace.matches 9 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x1\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x8\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x8\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x10\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x10\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x18\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":9}\") = true := by\n  native_decide\n\ntheorem certified_p4_goal_flush_pointer :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «reset» := BitVec.ofNat _ 0x1, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x8, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x10, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x18, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x1, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }] }\n     trace.verifies 4 11 .failed && trace.matches 11 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x1\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x8\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x8\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x10\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x10\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x18\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x20\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x1\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x20\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":11}\") = true := by\n  native_decide\n\ntheorem certified_p5_goal_flush_storage :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «reset» := BitVec.ofNat _ 0x1, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x8, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x10, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x3fffffffff, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x1, «io_in_bits_vpn» := BitVec.ofNat _ 0x18, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x1, «io_out_ready» := BitVec.ofNat _ 0x1, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }, { «reset» := BitVec.ofNat _ 0x0, «io_sfence_valid» := BitVec.ofNat _ 0x0, «io_out_ready» := BitVec.ofNat _ 0x0, «io_in_valid» := BitVec.ofNat _ 0x0, «io_in_bits_vpn» := BitVec.ofNat _ 0x0, «io_csr_vsatp_mode» := BitVec.ofNat _ 0x0, «io_csr_vsatp_changed» := BitVec.ofNat _ 0x0, «io_csr_satp_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt_changed» := BitVec.ofNat _ 0x0, «io_csr_priv_virt» := BitVec.ofNat _ 0x0, «io_csr_hgatp_mode» := BitVec.ofNat _ 0x0, «io_csr_hgatp_changed» := BitVec.ofNat _ 0x0 }] }\n     trace.verifies 5 11 .failed && trace.matches 11 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x1\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x8\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x8\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x10\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x10\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x18\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x3fffffffff\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x1\\\",\\\"io_in_bits_vpn\\\":\\\"0x18\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x1\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x20\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x1\\\",\\\"io_out_ready\\\":\\\"0x1\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_out_valid\\\":\\\"0x0\\\",\\\"io_out_bits_req_info_vpn\\\":\\\"0x20\\\",\\\"io_out_bits_req_info_s2xlate\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"reset\\\":\\\"0x0\\\",\\\"io_sfence_valid\\\":\\\"0x0\\\",\\\"io_out_ready\\\":\\\"0x0\\\",\\\"io_in_valid\\\":\\\"0x0\\\",\\\"io_in_bits_vpn\\\":\\\"0x0\\\",\\\"io_csr_vsatp_mode\\\":\\\"0x0\\\",\\\"io_csr_vsatp_changed\\\":\\\"0x0\\\",\\\"io_csr_satp_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt_changed\\\":\\\"0x0\\\",\\\"io_csr_priv_virt\\\":\\\"0x0\\\",\\\"io_csr_hgatp_mode\\\":\\\"0x0\\\",\\\"io_csr_hgatp_changed\\\":\\\"0x0\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":11}\") = true := by\n  native_decide\n",
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 6,
+    "required": 6
+  },
+  "property_links": {
+    "p0_goal_stall": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:182-182",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] Consecutive stalls.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/1"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/properties/0/evidence/1",
+          "#/proof_sources",
+          "#/properties/0/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_full": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:184-184",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] Four valid slots after reset.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/1"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/properties/1/evidence/1",
+          "#/proof_sources",
+          "#/properties/1/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p2_goal_wrap": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:186-186",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] Last group wraps to zero.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/1"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/properties/2/evidence/1",
+          "#/proof_sources",
+          "#/properties/2/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p3_goal_duplicate": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:188-188",
+      "description": "[FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY] A repeated consumed group is suppressed.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/1"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/properties/3/evidence/1",
+          "#/proof_sources",
+          "#/properties/3/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p4_goal_flush_pointer": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:190-190",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-FLUSH] Flush with acceptance must freeze the pointer per P-FLUSH.",
+      "status": "counterexample",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_counterexample",
+        "report": null,
+        "claim_refs": [
+          "#/properties/4/evidence/1"
+        ],
+        "refs": [
+          "#/properties/4",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/4/evidence/0",
+          "#/properties/4/evidence/1",
+          "#/proof_sources",
+          "#/properties/4/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "failed",
+      "pytest_satisfied": false
+    },
+    "p5_goal_flush_storage": {
+      "location": "@PROJECTS@/rtl2lean-verify/l2pf/monitor/check_instrumented.sv:192-192",
+      "description": "[FG-L2PF/FC-RECOVERY/CK-FLUSH] Flush must prevent physical history writes per P-HISTORY.",
+      "status": "counterexample",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_counterexample",
+        "report": null,
+        "claim_refs": [
+          "#/properties/5/evidence/1"
+        ],
+        "refs": [
+          "#/properties/5",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/5/evidence/0",
+          "#/properties/5/evidence/1",
+          "#/proof_sources",
+          "#/properties/5/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "failed",
+      "pytest_satisfied": false
+    }
+  }
+}

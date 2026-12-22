@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "top": "Bitmap",
+  "model_module": "Bitmap",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2",
+    "RTL2LeanGates_3",
+    "RTL2LeanGates_4",
+    "RTL2LeanGates_5"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "./Arbiter8_bitmapCacheReqBundle.sv",
+    "./Bitmap.sv",
+    "./RRArbiterInit.sv"
+  ],
+  "source_root": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap",
+  "input_files": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv": "85730ddfa5ec8d42f11cb9f0f1c264c6a6559e14935f1ca9357092f3f0b9a573",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv": "18fe08dc7d700880d03901aa4a56abca0f4d03238e631266671e08a09cd0570e",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv": "add4fe95dc0e2c82f63d529d27aee254ce915448d3e976160fccdbdbc73b6a0b"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

@@ -1,0 +1,17 @@
+{
+  "advisory_only": true,
+  "exit_code": 3,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/config_evidence.json",
+  "model_ir_sha256": "528d324f68a15dd64ba152b6d82ab32bc9de12692cd280393d85ba2c61deb9fb",
+  "action": "检查遗漏的检查点和证据。覆盖项需要见证，未决安全断言需要原始 Lean 安全定理。",
+  "missing": [
+    "FG-CORE/FC-BEHAVIOR/CK-ENQ-STORE",
+    "FG-CORE/FC-BEHAVIOR/CK-FIFO-ORDER",
+    "FG-CORE/FC-PAYLOAD/CK-EGRESS-PAYLOAD",
+    "FG-RECOVERY/FC-RECOVERY/CK-FLUSH",
+    "FG-RECOVERY/FC-RECOVERY/CK-RESET"
+  ],
+  "issues": [],
+  "targets": [],
+  "candidate_inventories": []
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "../build/packed/LeanGoals.lean",
+    "property": null,
+    "purpose": "Model custom goal definitions"
+  },
+  {
+    "file": "checks/proof_csr_capture.lean",
+    "property": "lean_goal_csr_capture_vectors",
+    "purpose": "FG-API/FC-CSR-CONTRACT/CK-CSR-CAPTURE 定向 75 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_output_map.lean",
+    "property": "lean_goal_output_map_vectors",
+    "purpose": "FG-API/FC-OUTPUT-MAP/CK-OUTPUT-MAP 定向 11 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_no_effect.lean",
+    "property": "lean_goal_no_effect_vectors",
+    "purpose": "FG-API/FC-CSR-CONTRACT/CK-NO-EFFECT 定向 18 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_reset.lean",
+    "property": "lean_goal_reset_vectors",
+    "purpose": "FG-RECOVERY/FC-RESET-RECOVERY/CK-RESET 定向 12 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pmp_lock.lean",
+    "property": "lean_goal_pmp_lock_vectors",
+    "purpose": "FG-LOCK/FC-LOCK-IMMUTABILITY/CK-PMP-LOCK 定向 17 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pmp_cfg.lean",
+    "property": "lean_goal_pmp_cfg_vectors",
+    "purpose": "FG-CORE/FC-PMP-CONFIG/CK-PMP-CFG 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pmp_addr.lean",
+    "property": "lean_goal_pmp_addr_vectors",
+    "purpose": "FG-CORE/FC-PMP-CONFIG/CK-PMP-ADDR 定向 39 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pmp_mask.lean",
+    "property": "lean_goal_pmp_mask_vectors",
+    "purpose": "FG-MASK/FC-RANGE-MASK/CK-PMP-MASK 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pma_cfg.lean",
+    "property": "lean_goal_pma_cfg_vectors",
+    "purpose": "FG-CORE/FC-PMA-CONFIG/CK-PMA-CFG 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pma_addr.lean",
+    "property": "lean_goal_pma_addr_vectors",
+    "purpose": "FG-CORE/FC-PMA-CONFIG/CK-PMA-ADDR 定向 39 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_pma_mask.lean",
+    "property": "lean_goal_pma_mask_vectors",
+    "purpose": "FG-MASK/FC-RANGE-MASK/CK-PMA-MASK 定向 15 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "checks/proof_cover_boundary.lean",
+    "property": "lean_goal_cover_boundary_vectors",
+    "purpose": "FG-CORE/FC-PMP-CONFIG/CK-COVER-BOUNDARY 定向 43 拍，按两拍事务参考逐拍核对 480 端口（非全称）"
+  },
+  {
+    "file": "../checks/proof_ends_idle.lean",
+    "property": "p0_goal_locked_ends",
+    "purpose": "显式低到高复位后端点锁定覆盖"
+  }
+]

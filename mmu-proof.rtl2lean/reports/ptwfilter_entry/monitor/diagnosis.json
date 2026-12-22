@@ -1,0 +1,61 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/config_evidence_all.json",
+  "model_ir_sha256": "775c4ba51172cee018124df0853a1735bdd1f789408498b5aba6b01b507a5e39",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p1_goal_stall_hold",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:89:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p1_goal_stall_hold_safe",
+      "cycle": 4
+    },
+    {
+      "id": "p2_goal_gpa_needs_hit",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:91:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p2_goal_gpa_needs_hit_safe",
+      "cycle": 15
+    },
+    {
+      "id": "p3_goal_fine_page_accept",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:93:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p3_goal_fine_page_accept_safe",
+      "cycle": 3
+    },
+    {
+      "id": "p4_goal_fine_page_hint",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:95:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p4_goal_fine_page_hint_safe",
+      "cycle": 2
+    },
+    {
+      "id": "p5_goal_no_stale_completion",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:97:1",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p5_goal_no_stale_completion_safe",
+      "cycle": 15
+    }
+  ]
+}

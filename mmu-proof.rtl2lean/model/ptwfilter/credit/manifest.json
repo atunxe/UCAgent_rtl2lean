@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "top": "Credit",
+  "model_module": "Credit",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "checks/credit.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/credit.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/credit.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/credit.sv": "2d2254d215db9cca78e9445b7520ac2534df2c424761d825d41f82198e970040"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_ready",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/credit.sv:5:3",
+      "end_line": 5,
+      "instance": "Credit",
+      "label": "goal_ready",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ACCEPT-READY] Credit on both sides of capacity with and without a presented request",
+      "statement": "goal_ready: assert property (io_tlb_req_0_ready == (counter < 8 || (counter == 8 && !io_tlb_req_0_valid)))",
+      "lean": {
+        "statement": "Model.p0_goal_ready_safe",
+        "frame_predicate": "Model.p0_goal_ready_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_ready",
+        "trace": "RTL2LeanProofs.p0_goal_ready_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_ready_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_ready_bounded"
+      }
+    }
+  ]
+}

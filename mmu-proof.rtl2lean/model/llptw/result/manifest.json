@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "top": "Slice",
+  "model_module": "Slice",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "result/checks/check_slice.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/llptw",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv": "69a7dd8f490ebeb42b143495841ee546ad6a6d656e93b7d9227b5f4734033d96"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_af",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/result/checks/check_slice.sv:37:2",
+      "end_line": 37,
+      "instance": "Slice",
+      "label": "goal_af",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT] AF of first completed slot from indexed fault and current bitmap policy.",
+      "statement": "goal_af: assert ((!(state_0 == 6 ) || io_out_bits_af == (entries_0_af || (entries_0_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_1 == 6 && state_0 != 6 ) || io_out_bits_af == (entries_1_af || (entries_1_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_2 == 6 && state_0 != 6 && state_1 != 6 ) || io_out_bits_af == (entries_2_af || (entries_2_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_3 == 6 && state_0 != 6 && state_1 != 6 && state_2 != 6 ) || io_out_bits_af == (entries_3_af || (entries_3_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_4 == 6 && state_0 != 6 && state_1 != 6 && state_2 != 6 && state_3 != 6 ) || io_out_bits_af == (entries_4_af || (entries_4_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))) && (!(state_5 == 6 && state_0 != 6 && state_1 != 6 && state_2 != 6 && state_3 != 6 && state_4 != 6 ) || io_out_bits_af == (entries_5_af || (entries_5_cf && io_csr_mbmc_BME && !io_csr_mbmc_CMODE))))",
+      "lean": {
+        "statement": "Model.p0_goal_af_safe",
+        "frame_predicate": "Model.p0_goal_af_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_af",
+        "trace": "RTL2LeanProofs.p0_goal_af_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_af_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_af_bounded"
+      }
+    }
+  ]
+}

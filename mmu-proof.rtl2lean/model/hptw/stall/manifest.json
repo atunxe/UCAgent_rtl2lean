@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "top": "Stall",
+  "model_module": "Stall",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/HPTW/HPTW.sv",
+    "checks/top_stall.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/checks/top_stall.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/inputs/HPTW/HPTW.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/inputs/HPTW/HPTW.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/checks/top_stall.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/checks/top_stall.sv": "575ed73aa480691db89f955e909d73d02c049cb414623b8d37f3cfbe4697d0cf",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/inputs/HPTW/HPTW.sv": "18ed1faa77e2c45bc2d4553a0668169b48b1ccba0c531fa51461f5b8e1776690"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_hold",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/checks/top_stall.sv:60:6",
+      "end_line": 60,
+      "instance": "Stall",
+      "label": "goal_hold",
+      "description": "[FG-MEM/FC-MEM/CK-MEM-HS] Stalled request stays valid with unchanged address until accepted.",
+      "statement": "goal_hold: assert(io_mem_req_valid && io_mem_req_bits_addr==prev_addr)",
+      "lean": {
+        "statement": "Model.p0_goal_hold_safe",
+        "frame_predicate": "Model.p0_goal_hold_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_hold",
+        "trace": "RTL2LeanProofs.p0_goal_hold_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_hold_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_hold_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_retry",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/checks/top_stall.sv:63:4",
+      "end_line": 63,
+      "instance": "Stall",
+      "label": "goal_retry",
+      "description": "[FG-WALK/FC-WALK/CK-COVER-BOUNDARY] Mask withdrawal followed by a successful retry.",
+      "statement": "goal_retry: cover(!reset && withdrawn && io_mem_req_valid && io_mem_req_ready)",
+      "lean": {
+        "statement": "Model.p1_goal_retry_reachable",
+        "frame_predicate": "Model.p1_goal_retry_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_retry",
+        "trace": "RTL2LeanProofs.p1_goal_retry_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

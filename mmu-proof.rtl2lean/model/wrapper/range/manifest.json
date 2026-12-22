@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "top": "Selector",
+  "model_module": "Selector",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/selector.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/selector.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-verify/wrapper/cone/selector.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-verify/wrapper/cone/selector.sv": "3ae9cc60b7c2e8b9409b8b87205e6fadd15a4ce7a4261286f89d4aaa09db4c10"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

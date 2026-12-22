@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "top": "TLB",
+  "model_module": "TLB",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2",
+    "RTL2LeanGates_3",
+    "RTL2LeanGates_4",
+    "RTL2LeanGates_5",
+    "RTL2LeanGates_6",
+    "RTL2LeanGates_7",
+    "RTL2LeanGates_8",
+    "RTL2LeanGates_9",
+    "RTL2LeanGates_10"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/TLB/DelayN_3.sv",
+    "inputs/TLB/DelayN_5.sv",
+    "inputs/TLB/TLB.sv",
+    "inputs/TLB/TLBFA.sv",
+    "inputs/TLB/TlbAccessCheck.sv",
+    "inputs/TLB/TlbRequestPrepare.sv",
+    "inputs/TLB/TlbStorageWrapper.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/DelayN_3.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/DelayN_5.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TLB.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TLBFA.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbAccessCheck.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbRequestPrepare.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbStorageWrapper.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/DelayN_3.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/DelayN_5.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TLB.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TLBFA.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbAccessCheck.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbRequestPrepare.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbStorageWrapper.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/DelayN_3.sv": "8bb75aa83aa3186f514cbefec0b11aef757ae1770789d01661d6b80085e5395d",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/DelayN_5.sv": "6cc4a2285e03cb125e7ea0a50b9cdea707da4a74d20429225311edaf0d393590",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TLB.sv": "4b70ad50e7faa0c81bbf48b61ff0eb593cd1301ae6893d7efaeac50e7ce6a4aa",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TLBFA.sv": "7dc97554c848fd1e3653eabb3f7215985d99d6e4137e34b02877a5f83c47a311",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbAccessCheck.sv": "5e6ab93e45b58508d49be1df43235012f1b9e2dbb352fc1797c6589fcf741dc8",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbRequestPrepare.sv": "9959c8bb8da8bcee3d82c4d6005b603e6c71d0a76d7301da0da2829893d94129",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/inputs/TLB/TlbStorageWrapper.sv": "02451f8115376df2419bc8031825461bf9227fde7e100e279cacc50a034177b0"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

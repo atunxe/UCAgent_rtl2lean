@@ -1,0 +1,8 @@
+{
+  "inventory": "c5554ab9cbd5a5f5d1dc0ec8f858db032669e5e0e8f2440b561b2207c74fb60b",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean": "9118a43b2fdcb62b4feeeb12a2f6102502f8f20854b2b4f1b11f19570e5f6293",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_ready.lean": "cfd330e1e3961c80e6dc8ee6e498260d2affee81a0c2910397ca6e6e3ddd7264",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_order.lean": "a5a6adb8c642f029014ad18c28a7eb0e77cf0b98d0d223af40f927af48de039d"
+  }
+}

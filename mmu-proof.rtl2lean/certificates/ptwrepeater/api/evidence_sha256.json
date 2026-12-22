@@ -1,0 +1,7 @@
+{
+  "inventory": "bee2bc405f12d886d92b7d139dcc90088a8d1e1fde79c52239ffb56192db7e8d",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/evidence/proof_goal_late.lean": "5b26a6363094e29578f4ca0ea3149841e6ff0ce4133bc5bcb717c34fb95851ca",
+    "@PROJECTS@/rtl2lean-verify/ptwrepeater/api/evidence/proof_goal_wait.lean": "c2f2ca61359e6fbab16c6417f2eedd05574c2fc96eacdad0448bf45ef7ec6934"
+  }
+}

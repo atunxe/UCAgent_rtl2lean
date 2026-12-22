@@ -1,0 +1,9 @@
+{
+  "inventory": "8126569a9f6ccb5d2011f9c520c9a7a25129f1f94c92339f57a0e53febbd096f",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean": "42bce8af51ca630561455ebdea5b02ffe6bffce1c02b089f8c3da9e1180935fa",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_modes.lean": "f7d38f7f22055cd3b6cb407957ab64bc23b3cc280ebf21940000c1965e20462c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_selectors.lean": "920d26f09a7f25137e25d870516ebfdb0ed7429e86eff8b30d54048b43a7f51c",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_fences.lean": "4a898e26f6cfd2c27f23c5c381bf1d91406b958fc7f8e2f49ddf004c5e8a4ec9"
+  }
+}

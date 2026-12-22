@@ -1,0 +1,10 @@
+{
+  "advisory_only": true,
+  "exit_code": 0,
+  "inventory": "@PROJECTS@/rtl2lean-verify/llptw/config/config_evidence.json",
+  "model_ir_sha256": "d19df97d883c10bc6c79fbc7a0adade7e036708c0f33a88f4604119c9a2d9e17",
+  "action": "局部计划已通过锁定审计。使用 verify-spec 检查原规格缺口，不能据此签核整模块。",
+  "missing": [],
+  "issues": [],
+  "targets": []
+}
