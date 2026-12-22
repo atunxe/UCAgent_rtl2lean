@@ -54,7 +54,11 @@ class Mapping(unittest.TestCase):
     def test_old_lock(self):
         lock = dict(schema=1, workflow_version="1.2.0", model_sha256={"test": "original"})
         actual = dict(lock, workflow_version=VERSION)
+        check_snapshot(dict(lock, workflow_version="1.5.0"), actual)
         check_snapshot(dict(lock, workflow_version="1.4.0"), actual)
+        with self.assertRaises(ValueError):
+            check_snapshot(dict(lock, workflow_version="1.5.0", tools_at_lock={"native_source": "old"}),
+                           dict(actual, tools_at_lock={"native_source": "new"}))
         check_snapshot(dict(lock, workflow_version="1.3.0"), actual)
         check_snapshot(lock, actual)
         with self.assertRaises(ValueError):

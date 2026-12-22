@@ -18,7 +18,11 @@ sys.path.insert(0, str(SCRIPTS))
 import checkpoints as ck
 import ut
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
+NATIVE_BUILDS = {
+    "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+    "de21997490db07cf602c549956e6eab88552fab8": "6e600650370976a19e034a9ec2c1a5f818e2c643d85bd57df17ea9e5a483c1c2",
+}
 INCLUDE = re.compile(r"\x60include\b\s*(?:\"([^\"\r\n]+)\")?")
 
 
@@ -74,6 +78,16 @@ def dep_files(sources, includes):
     return result
 
 
+def native_release(native):
+    release = read(native.parent.parent / "packages/rtl2lean-release.json")
+    expected = NATIVE_BUILDS.get(release["source"])
+    if release.get("version") != "0.1.0" or not expected:
+        raise ValueError("unexpected rtl2lean native release")
+    if sha(NATIVE_ROOT / "_native.abi3.so") != expected:
+        raise ValueError("native extension does not match the release")
+    return release
+
+
 def model_snapshot(project, plan, native):
     manifest_path = project / "manifest.json"
     manifest = read(manifest_path)
@@ -113,9 +127,7 @@ def model_snapshot(project, plan, native):
         if Path(name).name != name:
             raise ValueError(f"invalid model filename {name!r}")
     native_dist = native.parent.parent
-    release = read(native_dist / "packages/rtl2lean-release.json")
-    if release["source"] != "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40":
-        raise ValueError("unexpected rtl2lean native release")
+    release = native_release(native)
     pkg_files = list(NATIVE_ROOT.rglob("*.so"))
     pkg_files.extend(SCRIPTS / n for n in ("ut.py", "checkpoints.py"))
     # Pin the installed package files that provide the executable as well as its release metadata.
@@ -169,7 +181,7 @@ def checked_paths(args):
 
 def check_snapshot(expected, actual):
     # Previous schema-1 locks differ only in the workflow version.
-    if expected.get("workflow_version") in ("1.2.0", "1.3.0", "1.4.0") and expected.get("schema") == 1:
+    if expected.get("workflow_version") in ("1.2.0", "1.3.0", "1.4.0", "1.5.0") and expected.get("schema") == 1:
         expected = dict(expected, workflow_version=VERSION)
     require_fixed(expected, actual)
 
@@ -255,8 +267,12 @@ def verify(args, native):
 
 def main(native, argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog="Other commands: native (pinned rtl2lean); example, doctor, verify, report (legacy workflow).")
+    try:
+        build = native_release(native)["source"][:7]
+    except (OSError, KeyError, ValueError) as error:
+        parser.error(str(error))
     parser.add_argument("--version", action="version",
-                        version=f"rtl2lean-workflow {VERSION} (native rtl2lean 0.1.0+4b138ea)")
+                        version=f"rtl2lean-workflow {VERSION} (native rtl2lean 0.1.0+{build})")
     sub = parser.add_subparsers(dest="command", required=True)
     for name, help_text in (
         ("lock-model", "record RTL paths, conversion settings, tool versions, and Lean model hashes"),

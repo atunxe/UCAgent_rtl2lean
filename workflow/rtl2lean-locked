@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 workflow=$(dirname -- "$(readlink -f -- "$0")")
-native_root="$HOME/rtl2lean-20261217-4b138ea"
+case "${RTL2LEAN_BUILD:-auto}" in
+    auto)
+        native_root="$HOME/rtl2lean-20261222-de21997"
+        if [[ ! -x "$native_root/opencode-bin/rtl2lean" ]]; then
+            native_root="$HOME/rtl2lean-20261217-4b138ea"
+        fi
+        ;;
+    de21997) native_root="$HOME/rtl2lean-20261222-de21997" ;;
+    4b138ea) native_root="$HOME/rtl2lean-20261217-4b138ea" ;;
+    *) echo "Expected RTL2LEAN_BUILD=de21997 or 4b138ea" >&2; exit 2 ;;
+esac
 native="$native_root/opencode-bin/rtl2lean"
 case "${1:-}" in
     native)

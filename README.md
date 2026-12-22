@@ -1,6 +1,6 @@
 # UCAgent_rtl2lean
 
-用于 RTL 模块验证的 **rtl2lean-workflow 1.5.0**。模块审计自动生成离线 HTML，支持直接导出历史结果。原生 rtl2lean 固定为 `0.1.0+4b138ea`，需另行安装。
+用于 RTL 模块验证的 **rtl2lean-workflow 1.5.1**。模块审计自动生成离线 HTML，支持直接导出历史结果。支持原生 rtl2lean `0.1.0+de21997` 和历史构建 `0.1.0+4b138ea`。原生包、SDK 与许可需另行安装。
 
 ## MMU 验证记录
 
@@ -11,12 +11,14 @@
 ```bash
 (cd mmu-proof.rtl2lean && sha256sum --quiet -c SHA256SUMS)
 (cd mmu-assertions && sha256sum --quiet -c SHA256SUMS)
-python3 recheck_mmu.py bitmap monitor
+RTL2LEAN_BUILD=4b138ea python3 recheck_mmu.py bitmap monitor
 ```
 
 ## 快速验证
 
-使用 Linux 或 WSL，在仓库根目录执行。启动器依赖 `~/rtl2lean-20261217-4b138ea/` 中的 `start.sh`、Python 虚拟环境和 `opencode-bin/rtl2lean`，以及配套的 Lean、Lake 和 Yosys。运行示例无需安装 OpenCode。
+使用 Linux 或 WSL，在仓库根目录执行。启动器优先使用 `~/rtl2lean-20261222-de21997/`，缺少新版启动器时使用 `~/rtl2lean-20261217-4b138ea/`。每个目录需要相应的 `start.sh`、Python 虚拟环境和 `opencode-bin/rtl2lean`，以及配套的 Lean、Lake 和 Yosys。运行示例无需安装 OpenCode。
+
+Linux x86-64 上，新构建使用 CPython 3.12、UCLicense SDK 0.2.1 及 de21997 对应的发布清单 `packages/rtl2lean-release.json`。首次运行须由使用者阅读并确认适用的用户许可协议。切换构建可设置 `RTL2LEAN_BUILD=de21997` 或 `RTL2LEAN_BUILD=4b138ea`。原生版本会写入锁，工作流校验原生扩展的 SHA-256。请用原构建复验历史锁，升级后为新验证创建独立模型和锁。
 
 ```bash
 ./workflow/rtl2lean-locked --version
@@ -56,13 +58,13 @@ bash workflow/install-locked.sh
 ~/.local/bin/rtl2lean-workflow --version
 ```
 
-安装器保留历史版本，遇到同版本文件内容不同会停止，避免覆盖现有安装。已有本机版 1.4.0 的用户可直接运行仓库中的回归脚本。仓库版通过 `--specs` 指定 L2 规格目录。旧版 `example`、`doctor`、`verify` 和 `report` 命令另外依赖 `~/UCEnterprise-main/rtl2lean-ai/rtl2lean-workflow`。
+如需保留原默认入口，改用 `bash workflow/install-locked.sh --side-by-side`，随后使用 `~/.local/bin/rtl2lean-workflow-1.5.1`。安装器保留历史版本，遇到同版本文件内容不同会停止，避免覆盖现有安装。已有本机版 1.4.0 的用户可直接运行仓库中的回归脚本。仓库版通过 `--specs` 指定 L2 规格目录。旧版 `example`、`doctor`、`verify` 和 `report` 命令另外依赖 `~/UCEnterprise-main/rtl2lean-ai/rtl2lean-workflow`。
 
 OpenCode 更新脚本用于已有部署。它需要已有的 `rtl2lean-open-evidence` 和 `rtl2lean-ut` 技能、`rtl2lean-open` 命令及 `~/rtl2lean-open-evidence/opencode/` 部署源。脚本先备份配置，再更新已识别的说明。
 
 ```bash
 python3 workflow/install-opencode.py
-~/rtl2lean-20261217-4b138ea/start-opencode.sh
+~/rtl2lean-20261222-de21997/start-opencode.sh
 ```
 
 在新会话中输入以下请求。
@@ -76,7 +78,7 @@ python3 workflow/install-opencode.py
 在固定工具链中运行单元测试。
 
 ```bash
-(cd workflow && ~/rtl2lean-20261217-4b138ea/start.sh python -m unittest -v test_locked_workflow test_spec_audit test_report_html)
+(cd workflow && ~/rtl2lean-20261222-de21997/start.sh python -m unittest -v test_locked_workflow test_spec_audit test_report_html)
 ```
 
 以下项目回归另需本地验证工程和相应的 RTL2Spec 数据。下列回归依赖原始项目的目录结构。已归档批次可用上面的独立复查脚本核对。L2 回归要求同时检出两个预期反例及相应仿真冲突。
@@ -92,7 +94,7 @@ python3 workflow/regress-l2.py "$out/results" --wf "$PWD/workflow/rtl2lean-locke
 
 ## 查看模块的离线 HTML 报告
 
-`verify-spec --out DIR` 写出模块汇总后自动生成 `DIR/report/report_final.html`。报告独立于其他批次和运行，HTML 输出故障不会改变验证的退出码。已有 1.4.0 的模型及规格锁可直接复验，仍会检查所有输入和证据。若锁校验提前失败、没有模块汇总，则不会生成报告。
+`verify-spec --out DIR` 写出模块汇总后自动生成 `DIR/report/report_final.html`。报告独立于其他批次和运行，HTML 输出故障不会改变验证的退出码。在原生工具及其他输入不变时，已有 1.4.0 和 1.5.0 的模型及规格锁可直接复验，仍会检查所有输入和证据。若锁校验提前失败、没有模块汇总，则不会生成报告。
 
 历史结果可直接导出。参数可以是含 `module/module_result.json` 的组件目录，也可以直接指向含 `module_result.json` 的审计输出目录。
 

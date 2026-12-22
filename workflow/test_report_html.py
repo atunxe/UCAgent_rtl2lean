@@ -68,6 +68,7 @@ class Reports(unittest.TestCase):
         old = dict(schema=1, workflow_version="1.4.0", hashes={"a": "original"})
         current = dict(old, workflow_version=VERSION)
         check_spec_lock(old, current)
+        check_spec_lock(dict(old, workflow_version="1.5.0"), current)
         self.assertEqual(old["workflow_version"], "1.4.0")
         for bad in [dict(old, hashes={"a": "changed"}), dict(old, workflow_version="unknown")]:
             with self.assertRaises(ValueError):
