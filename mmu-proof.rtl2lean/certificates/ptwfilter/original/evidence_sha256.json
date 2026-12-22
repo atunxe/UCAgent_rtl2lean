@@ -1,0 +1,7 @@
+{
+  "inventory": "68b4603adcc4ccb3b1578548e5a69215763fbff62b08dd0a2a0878a283e0f9d5",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean": "0a8f938005c3ee9828f7fdd60e9fa7a58145a7ff40116b02cd9fb02c4f287c39",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/full/proof_ready.lean": "2e7988d7f4908d1ccd5f9950c11318e8acc1f870e6195bf81cbd58b1eeee51eb"
+  }
+}

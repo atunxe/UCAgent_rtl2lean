@@ -1,0 +1,124 @@
+{
+  "advisory_only": true,
+  "exit_code": 3,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/packed/config_evidence_final.json",
+  "model_ir_sha256": "7817f9685057692976babb78482fa15f67c067c9dc5894a8db4deb63c0382a83",
+  "action": "检查遗漏的检查点和证据。覆盖项需要见证，未决安全断言需要原始 Lean 安全定理。",
+  "missing": [
+    "FG-API/FC-CSR-CONTRACT/CK-CSR-ACCEPT"
+  ],
+  "issues": [],
+  "targets": [
+    {
+      "id": "lean_goal_csr_capture_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:466:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_csr_capture_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_output_map_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:472:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_output_map_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_no_effect_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:478:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_no_effect_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_reset_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:484:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_reset_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pmp_lock_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:490:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pmp_lock_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pmp_cfg_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:496:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pmp_cfg_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pmp_addr_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:502:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pmp_addr_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pmp_mask_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:508:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pmp_mask_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pma_cfg_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:514:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pma_cfg_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pma_addr_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:520:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pma_addr_all",
+      "cycle": null
+    },
+    {
+      "id": "lean_goal_pma_mask_all",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/build/packed/LeanGoals.lean:526:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_pma_mask_all",
+      "cycle": null
+    }
+  ],
+  "candidate_inventories": []
+}

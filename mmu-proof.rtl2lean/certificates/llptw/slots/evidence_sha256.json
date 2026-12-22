@@ -1,0 +1,8 @@
+{
+  "inventory": "49d59b15e75be04e672be166e8267f2f454438d7d52c146aa34258139fe8712a",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/llptw/slots/evidence/proof_goal_full.lean": "2ccb11780e0b80842632ac08818b39f36bb6083766139785d52435980d1986db",
+    "@PROJECTS@/rtl2lean-verify/llptw/slots/evidence/proof_goal_presence.lean": "09358013168cc9220e03b3b452455609aed97d97f6157763af47efa9bac06e29",
+    "@PROJECTS@/rtl2lean-verify/llptw/slots/evidence/proof_goal_notice.lean": "fba98171a54d56aa9f90527541c9aff85be30b8c778128aecfa4580cc493baf2"
+  }
+}

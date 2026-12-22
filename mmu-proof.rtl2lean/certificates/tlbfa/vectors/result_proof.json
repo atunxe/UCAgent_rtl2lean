@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full",
+  "top": "TLBFA",
+  "model_module": "TLBFA",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_modes.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_selectors.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_fences.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean",
+      "sha256": "42bce8af51ca630561455ebdea5b02ffe6bffce1c02b089f8c3da9e1180935fa"
+    },
+    {
+      "module": "proof_modes",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_modes.lean",
+      "sha256": "f7d38f7f22055cd3b6cb407957ab64bc23b3cc280ebf21940000c1965e20462c"
+    },
+    {
+      "module": "proof_selectors",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_selectors.lean",
+      "sha256": "920d26f09a7f25137e25d870516ebfdb0ed7429e86eff8b30d54048b43a7f51c"
+    },
+    {
+      "module": "proof_fences",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_fences.lean",
+      "sha256": "4a898e26f6cfd2c27f23c5c381bf1d91406b958fc7f8e2f49ddf004c5e8a4ec9"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_modes",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_modes.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_selectors",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_selectors.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_fences",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_fences.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 3,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_modes",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean:49:5",
+      "end_line": 49,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_modes",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT] CASE-NORMAL: four representative leaf translations and mismatched category misses from a zero seed.",
+      "statement": "(List.range 4).all Cases.modes = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean",
+        "line": 49,
+        "column": 5,
+        "end_line": 49
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_modes",
+        "theorem": "RTL2LeanProofs.lean_goal_modes"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_modes",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_modes.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_selectors",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean:51:5",
+      "end_line": 51,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_selectors",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-REFILL-VISIBLE] CASE-BOUNDARY: sweep 64 selectors with fixed leaf, replacement, simultaneous read and readback from a zero seed.",
+      "statement": "(List.range 64).all Cases.wayCase = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean",
+        "line": 51,
+        "column": 5,
+        "end_line": 51
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_selectors",
+        "theorem": "RTL2LeanProofs.lean_goal_selectors"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_selectors",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_selectors.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_fences",
+      "index": 2,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean:53:5",
+      "end_line": 53,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_fences",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] CASE-RECOVERY: three whole-space fences with and without a colliding fill from a zero seed.",
+      "statement": "((List.range 3).all fun n => Cases.invalidate n false && Cases.invalidate n true) = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean",
+        "line": 53,
+        "column": 5,
+        "end_line": 53
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_fences",
+        "theorem": "RTL2LeanProofs.lean_goal_fences"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_fences",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/evidence/proof_fences.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "691bc7479f0757612bb172c85748cdbc65440fc6cb3ae4b5c88272e67850724f",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/lakefile.toml",
+      "sha256": "4d3d02c4f30d85c716fe843c0aea11c0cf6e84bd72d13f6b8829fa6c039653d3"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/manifest.json",
+      "sha256": "fe534d8e6d6f55ebde3e55c7aa3c8d8edced5aa8e5ec26a3eff9d161ae41beae"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/model.ir.json",
+      "sha256": "7878cb5c71b49a4d8b9e51c7f77153bf82e476df89f7e6f02310b81dad1d62f4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/Runtime.lean",
+      "sha256": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/Verification.lean",
+      "sha256": "9bd7ad1557dc36293489fdad7bc524935d9bc9bf893614c88ec2b8e0ea2196b2"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/TLBFA.lean",
+      "sha256": "119f7314e3da840e51dfbf86bb28e93f36150a481e542ee3c6ef0dbad97995e4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_0.lean",
+      "sha256": "2e5d1a164ddecd106b044c4be8e0d549a6b56953feb095e5f9d463a0755b0ed6"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_1.lean",
+      "sha256": "9333c1cf1520b86b750977f3b68321f89308250eea7b72d44d47ddd914aec87b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_2.lean",
+      "sha256": "b8b78e6d6c7b1df71a8a88ff76110580a89b5bf15bb6c90d17a7e1079506b017"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_3.lean",
+      "sha256": "ebdc93328656090a86dfde6c2b7e6263121c7e5bb1b62e9ce6b7f15099642be7"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_4.lean",
+      "sha256": "61aedeed973857bef3702be233b3247370307f3575d7a0ca0f963bec004986cf"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_5.lean",
+      "sha256": "166298f3bb3041c8dd58ae3ea58f8370fa7d9684b4218d16af4f4770b2cefbf4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_6.lean",
+      "sha256": "ab20bf07ef09f042d9e4ce36fdc169a997723762f0d573e57e6762ba3186a820"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_7.lean",
+      "sha256": "a2fc03f636117c9370dc4e3b7cb543a23f0ebd3bf70d50737dcfe2a56e186682"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_8.lean",
+      "sha256": "485a354a9447db61dcc0675080077b3df267211969afda75b40a53a46194937f"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/RTL2LeanGates_9.lean",
+      "sha256": "b2e7df7a7511bc59f49b482584d8a72a4ec503f55839aeeec731f33cd98cc30d"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_modes": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean:49-49",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-EVENT-RESULT] CASE-NORMAL: four representative leaf translations and mismatched category misses from a zero seed.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_selectors": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean:51-51",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-REFILL-VISIBLE] CASE-BOUNDARY: sweep 64 selectors with fixed leaf, replacement, simultaneous read and readback from a zero seed.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_fences": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlbfa/attempt-zb24gvnp/build/full/LeanGoals.lean:53-53",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] CASE-RECOVERY: three whole-space fences with and without a colliding fill from a zero seed.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "top":"TLB_2", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"spec_reviewed.md",
+  "filelist":"../../mmu-multi-ready-20261206-rtl2spec-output/dtlb_store/workspace/inputs/TLB_2/filelist.f",
+  "owners":{"CK-API-INPUT":"environment"},
+  "blockers":{
+    "CK-MISS-PTW":"请求拍 kill 脉冲未阻止响应拍 PTW，需确认 kill 采样协议。",
+    "CK-PERF":"严格复位清零反例；已证高位为零不代表事件计数正确。",
+    "CK-RESET":"已证响应抑制；存储及 GPA 清除未全证，另见 kill、计数冲突。",
+    "CK-EVENT-TRANSLATE":"仅有效时序已证，地址、旁路与 miss 未全证。",
+    "CK-PMP":"有效、地址、命令已证；模式选择待证。"
+  },
+  "batches":[
+    {"name":"outputs","scope":"cone","lock":"config_model.lock.json","inventory":"config_evidence_all.json"},
+    {"name":"strict","scope":"slice","lock":"config_repro.lock.json","inventory":"config_witness.json"}
+  ]
+}

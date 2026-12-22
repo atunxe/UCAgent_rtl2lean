@@ -1,0 +1,18 @@
+[
+  {"file":"../build/pipe/LeanGoals.lean","property":null,"purpose":"锁定自定义目标定义"},
+  {
+    "file": "Support.lean",
+    "property": null,
+    "purpose": "\u5bc4\u5b58\u4f4d\u6295\u5f71"
+  },
+  {
+    "file": "proof_perf.lean",
+    "property": "lean_goal_perf",
+    "purpose": "\u5168 19 \u8def\u4e8c\u62cd"
+  },
+  {
+    "file": "proof_safe.lean",
+    "property": "lean_goal_safe",
+    "purpose": "WFI \u65f6\u5e8f"
+  }
+]

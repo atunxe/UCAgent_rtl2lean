@@ -1,0 +1,1415 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/bitmap/build/original",
+  "top": "Bitmap",
+  "model_module": "Bitmap",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cfg_bma.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_pmp_fault.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_ready.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_accept.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_hit.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_miss.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_dup_merge.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_addr_id.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_resp_data.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_order.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_payload.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_refill.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_qualify.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_hold.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_flush_clear.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_reset_clear.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+      "sha256": "634db99f5b16ef5a94d52b71f3466033e2ea6a35b544b5bf07cef2ac96af67c3"
+    },
+    {
+      "module": "proof_lean_goal_cfg_bma",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cfg_bma.lean",
+      "sha256": "224ac566806b96f52ce769babc46c98a514f86fe0ec093e095661cd9d339e70d"
+    },
+    {
+      "module": "proof_lean_goal_pmp_fault",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_pmp_fault.lean",
+      "sha256": "fef92faf99686cabf5c1dd567f70ad93909ef308f5e65163469d9dc8cc8c8be7"
+    },
+    {
+      "module": "proof_lean_goal_req_ready",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_ready.lean",
+      "sha256": "c24c5bd9a3087aa56708e518793f8929f4887230e13a077f44e3ba9c178d014e"
+    },
+    {
+      "module": "proof_lean_goal_req_accept",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_accept.lean",
+      "sha256": "94290a6ce5b4ef5e553eeb9f0c8813b77a0ae541018186a774423b1c798a7ce0"
+    },
+    {
+      "module": "proof_lean_goal_cache_hit",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_hit.lean",
+      "sha256": "70dcd40ac6f3ff64fd1e13c4f13359a6e99d941cdb1c1a20cdd7a53c0652bd8e"
+    },
+    {
+      "module": "proof_lean_goal_cache_miss",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_miss.lean",
+      "sha256": "86adaab9133401dba3b7812797d7809c8843143397de60a7e8f02c9d88f00521"
+    },
+    {
+      "module": "proof_lean_goal_dup_merge",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_dup_merge.lean",
+      "sha256": "db6e877c90223c3d011eea4e5e0c297ef8d3dab31a5485bae8a0e23cccf0e8a8"
+    },
+    {
+      "module": "proof_lean_goal_mem_addr_id",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_addr_id.lean",
+      "sha256": "1813d6e366c10b4bd63bd2ded1d2306ae99eefa21ef214ff57d63f142d2a318d"
+    },
+    {
+      "module": "proof_lean_goal_mem_resp_data",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_resp_data.lean",
+      "sha256": "faaf7d96d458da3e54d38faa0f9c871d67c931227e727bd018a68417328b9406"
+    },
+    {
+      "module": "proof_lean_goal_resp_order",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_order.lean",
+      "sha256": "63f84ebb8c56fe19e21dee70bc51776087c98f6f9eb926eb5f40d906a2170d95"
+    },
+    {
+      "module": "proof_lean_goal_resp_payload",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_payload.lean",
+      "sha256": "9de03bcaaf761c71368b04e1c2dd02fbe27c1ae45b7db619dc0d5290d813b5c5"
+    },
+    {
+      "module": "proof_lean_goal_refill",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_refill.lean",
+      "sha256": "f25a0a16364fc744505b161061019951d2e0a0ed5bb08b0ccc807765b78550b6"
+    },
+    {
+      "module": "proof_lean_goal_wakeup_qualify",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_qualify.lean",
+      "sha256": "5443ebe65d7484ad5df9069b76f7be7119bf79c88de446f1824aad51a0a6f02c"
+    },
+    {
+      "module": "proof_lean_goal_wakeup_hold",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_hold.lean",
+      "sha256": "5f782b0a276f6e2abed63ac29090eab3f3dabee57fc08fb41d09c0b7f29cbcd3"
+    },
+    {
+      "module": "proof_lean_goal_flush_clear",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_flush_clear.lean",
+      "sha256": "a124395b66845bbe72708fef4646124eed1f1b6721b28f3f7ec1bb97bb266d6f"
+    },
+    {
+      "module": "proof_lean_goal_reset_clear",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_reset_clear.lean",
+      "sha256": "7198bf61e483a8c09d9c853c0be44f2d4e835b7931170262cd4cca1af1fa17e7"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_lean_goal_cfg_bma",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cfg_bma.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_pmp_fault",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_pmp_fault.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_req_ready",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_ready.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_req_accept",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_accept.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_cache_hit",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_hit.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_cache_miss",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_miss.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_dup_merge",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_dup_merge.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_mem_addr_id",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_addr_id.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_mem_resp_data",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_resp_data.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_resp_order",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_order.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_resp_payload",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_payload.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_refill",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_refill.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_wakeup_qualify",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_qualify.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_wakeup_hold",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_hold.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_flush_clear",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_flush_clear.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_lean_goal_reset_clear",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_reset_clear.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 16,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_cfg_bma",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2905:5",
+      "end_line": 2905,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_cfg_bma",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-BMA] 有限场景 3 组：配置实时性",
+      "statement": "BitmapChecks.cases_cfg_bma.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2905,
+        "column": 5,
+        "end_line": 2905
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_cfg_bma",
+        "theorem": "RTL2LeanProofs.lean_goal_cfg_bma"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_cfg_bma",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cfg_bma.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_pmp_fault",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2907:5",
+      "end_line": 2907,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_pmp_fault",
+      "description": "[FG-API/FC-PMP/CK-PMP-FAULT] 有限场景 4 组：访问错误写回",
+      "statement": "BitmapChecks.cases_pmp_fault.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2907,
+        "column": 5,
+        "end_line": 2907
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_pmp_fault",
+        "theorem": "RTL2LeanProofs.lean_goal_pmp_fault"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_pmp_fault",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_pmp_fault.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_req_ready",
+      "index": 2,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2909:5",
+      "end_line": 2909,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_req_ready",
+      "description": "[FG-API/FC-REQ-CONTRACT/CK-REQ-READY] 有限场景 1 组：ready 与空闲槽一致",
+      "statement": "BitmapChecks.cases_req_ready.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2909,
+        "column": 5,
+        "end_line": 2909
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_req_ready",
+        "theorem": "RTL2LeanProofs.lean_goal_req_ready"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_req_ready",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_ready.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_req_accept",
+      "index": 3,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2911:5",
+      "end_line": 2911,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_req_accept",
+      "description": "[FG-API/FC-REQ-CONTRACT/CK-REQ-ACCEPT] 有限场景 8 组：接受字段正确",
+      "statement": "BitmapChecks.cases_req_accept.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2911,
+        "column": 5,
+        "end_line": 2911
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_req_accept",
+        "theorem": "RTL2LeanProofs.lean_goal_req_accept"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_req_accept",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_accept.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_cache_hit",
+      "index": 4,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2913:5",
+      "end_line": 2913,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_cache_hit",
+      "description": "[FG-CORE/FC-CACHE/CK-CACHE-HIT] 有限场景 1 组：命中形成结果",
+      "statement": "BitmapChecks.cases_cache_hit.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2913,
+        "column": 5,
+        "end_line": 2913
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_cache_hit",
+        "theorem": "RTL2LeanProofs.lean_goal_cache_hit"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_cache_hit",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_hit.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_cache_miss",
+      "index": 5,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2915:5",
+      "end_line": 2915,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_cache_miss",
+      "description": "[FG-CORE/FC-CACHE/CK-CACHE-MISS] 有限场景 1 组：未命中转入内存读",
+      "statement": "BitmapChecks.cases_cache_miss.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2915,
+        "column": 5,
+        "end_line": 2915
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_cache_miss",
+        "theorem": "RTL2LeanProofs.lean_goal_cache_miss"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_cache_miss",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_miss.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_dup_merge",
+      "index": 6,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2917:5",
+      "end_line": 2917,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_dup_merge",
+      "description": "[FG-CORE/FC-DUP/CK-DUP-MERGE] 有限场景 3 组：合并共享一次读",
+      "statement": "BitmapChecks.cases_dup_merge.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2917,
+        "column": 5,
+        "end_line": 2917
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_dup_merge",
+        "theorem": "RTL2LeanProofs.lean_goal_dup_merge"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_dup_merge",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_dup_merge.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_mem_addr_id",
+      "index": 7,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2919:5",
+      "end_line": 2919,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_mem_addr_id",
+      "description": "[FG-CORE/FC-MEM/CK-MEM-ADDR-ID] 有限场景 16 组：地址与编号正确",
+      "statement": "BitmapChecks.cases_mem_addr_id.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2919,
+        "column": 5,
+        "end_line": 2919
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_mem_addr_id",
+        "theorem": "RTL2LeanProofs.lean_goal_mem_addr_id"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_mem_addr_id",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_addr_id.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_mem_resp_data",
+      "index": 8,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2921:5",
+      "end_line": 2921,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_mem_resp_data",
+      "description": "[FG-CORE/FC-MEM/CK-MEM-RESP-DATA] 有限场景 8 组：数据提取正确",
+      "statement": "BitmapChecks.cases_mem_resp_data.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2921,
+        "column": 5,
+        "end_line": 2921
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_mem_resp_data",
+        "theorem": "RTL2LeanProofs.lean_goal_mem_resp_data"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_mem_resp_data",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_resp_data.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_resp_order",
+      "index": 9,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2923:5",
+      "end_line": 2923,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_resp_order",
+      "description": "[FG-CORE/FC-RESP/CK-RESP-ORDER] 有限场景 1 组：输出顺序",
+      "statement": "BitmapChecks.cases_resp_order.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2923,
+        "column": 5,
+        "end_line": 2923
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_resp_order",
+        "theorem": "RTL2LeanProofs.lean_goal_resp_order"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_resp_order",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_order.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_resp_payload",
+      "index": 10,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2925:5",
+      "end_line": 2925,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_resp_payload",
+      "description": "[FG-CORE/FC-RESP/CK-RESP-PAYLOAD] 有限场景 1 组：背压保持",
+      "statement": "BitmapChecks.cases_resp_payload.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2925,
+        "column": 5,
+        "end_line": 2925
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_resp_payload",
+        "theorem": "RTL2LeanProofs.lean_goal_resp_payload"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_resp_payload",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_payload.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_refill",
+      "index": 11,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2927:5",
+      "end_line": 2927,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_refill",
+      "description": "[FG-CORE/FC-RESP/CK-REFILL] 有限场景 9 组：refill 与未命中一致",
+      "statement": "BitmapChecks.cases_refill.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2927,
+        "column": 5,
+        "end_line": 2927
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_refill",
+        "theorem": "RTL2LeanProofs.lean_goal_refill"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_refill",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_refill.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_wakeup_qualify",
+      "index": 12,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2929:5",
+      "end_line": 2929,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_wakeup_qualify",
+      "description": "[FG-CORE/FC-WAKEUP/CK-WAKEUP-QUALIFY] 有限场景 4 组：唤醒资格",
+      "statement": "BitmapChecks.cases_wakeup_qualify.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2929,
+        "column": 5,
+        "end_line": 2929
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_wakeup_qualify",
+        "theorem": "RTL2LeanProofs.lean_goal_wakeup_qualify"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_wakeup_qualify",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_qualify.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_wakeup_hold",
+      "index": 13,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2931:5",
+      "end_line": 2931,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_wakeup_hold",
+      "description": "[FG-CORE/FC-WAKEUP/CK-WAKEUP-HOLD] 有限场景 2 组：唤醒保持与结果抑制",
+      "statement": "BitmapChecks.cases_wakeup_hold.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2931,
+        "column": 5,
+        "end_line": 2931
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_wakeup_hold",
+        "theorem": "RTL2LeanProofs.lean_goal_wakeup_hold"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_wakeup_hold",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_hold.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_flush_clear",
+      "index": 14,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2933:5",
+      "end_line": 2933,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_flush_clear",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH-CLEAR] 有限场景 27 组：flush 清理",
+      "statement": "BitmapChecks.cases_flush_clear.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2933,
+        "column": 5,
+        "end_line": 2933
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_flush_clear",
+        "theorem": "RTL2LeanProofs.lean_goal_flush_clear"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_flush_clear",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_flush_clear.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_reset_clear",
+      "index": 15,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2935:5",
+      "end_line": 2935,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_reset_clear",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET-CLEAR] 有限场景 11 组：复位清理",
+      "statement": "BitmapChecks.cases_reset_clear.all id = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean",
+        "line": 2935,
+        "column": 5,
+        "end_line": 2935
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_reset_clear",
+        "theorem": "RTL2LeanProofs.lean_goal_reset_clear"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_reset_clear",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_reset_clear.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "f51377da51a407fa9b2b514276f59acad9ef235e23c93d6669baaba88145319f",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/lakefile.toml",
+      "sha256": "bb0081a453f440622a411ddc7dc030bde4f31bb506aa86ef7fd3e1b4831f587c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/manifest.json",
+      "sha256": "ff51d8f38a101307d2d855bcdd27962b03b380ab2396d63e242d67bb35051b01"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/model.ir.json",
+      "sha256": "95bb9d22a83f80f00c14e7c1206cce885ea97e2ef30e996397ae7e03a87912e8"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/Runtime.lean",
+      "sha256": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/Verification.lean",
+      "sha256": "3ae299a5b3c60828943fd3c8330c294e6fcf2912eede325fc8a50554764ec33b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/Bitmap.lean",
+      "sha256": "9c8f99ee95d184638f9ee790eacca0505637afc1435a66e05a19450aeeda6a06"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_0.lean",
+      "sha256": "dfc0571ff1605275f3c5665c91f98524148a5bb2b0b780bbc9add71164547a83"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_1.lean",
+      "sha256": "6d04d1005942367656793fab7ee27d28f5280229df84a32d88dd802ad229321b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_2.lean",
+      "sha256": "4e1b6203613f2fa7628f62d7e11f5239ff8edd65017643f0378ef0cf7a8ae87b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_3.lean",
+      "sha256": "234f43bf9834777149029f2daaf7980d56d2802a96d5a417bd4a434b18f7c325"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_4.lean",
+      "sha256": "9334cb473c4561f262ba90c6908e9cf2b01792c3c91602363059a75d8ecd978f"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_5.lean",
+      "sha256": "8d31efeac08e315265193d176fa0b28627aee0a72a75c742f3017e9096867f9e"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_cfg_bma": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2905-2905",
+      "description": "[FG-API/FC-CONFIG/CK-CFG-BMA] 有限场景 3 组：配置实时性",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_pmp_fault": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2907-2907",
+      "description": "[FG-API/FC-PMP/CK-PMP-FAULT] 有限场景 4 组：访问错误写回",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_req_ready": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2909-2909",
+      "description": "[FG-API/FC-REQ-CONTRACT/CK-REQ-READY] 有限场景 1 组：ready 与空闲槽一致",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_req_accept": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2911-2911",
+      "description": "[FG-API/FC-REQ-CONTRACT/CK-REQ-ACCEPT] 有限场景 8 组：接受字段正确",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/0"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_cache_hit": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2913-2913",
+      "description": "[FG-CORE/FC-CACHE/CK-CACHE-HIT] 有限场景 1 组：命中形成结果",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/4/evidence/0"
+        ],
+        "refs": [
+          "#/properties/4",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/4/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_cache_miss": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2915-2915",
+      "description": "[FG-CORE/FC-CACHE/CK-CACHE-MISS] 有限场景 1 组：未命中转入内存读",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/5/evidence/0"
+        ],
+        "refs": [
+          "#/properties/5",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/5/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_dup_merge": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2917-2917",
+      "description": "[FG-CORE/FC-DUP/CK-DUP-MERGE] 有限场景 3 组：合并共享一次读",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/6/evidence/0"
+        ],
+        "refs": [
+          "#/properties/6",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/6/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_mem_addr_id": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2919-2919",
+      "description": "[FG-CORE/FC-MEM/CK-MEM-ADDR-ID] 有限场景 16 组：地址与编号正确",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/7/evidence/0"
+        ],
+        "refs": [
+          "#/properties/7",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/7/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_mem_resp_data": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2921-2921",
+      "description": "[FG-CORE/FC-MEM/CK-MEM-RESP-DATA] 有限场景 8 组：数据提取正确",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/8/evidence/0"
+        ],
+        "refs": [
+          "#/properties/8",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/8/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_resp_order": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2923-2923",
+      "description": "[FG-CORE/FC-RESP/CK-RESP-ORDER] 有限场景 1 组：输出顺序",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/9/evidence/0"
+        ],
+        "refs": [
+          "#/properties/9",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/9/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_resp_payload": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2925-2925",
+      "description": "[FG-CORE/FC-RESP/CK-RESP-PAYLOAD] 有限场景 1 组：背压保持",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/10/evidence/0"
+        ],
+        "refs": [
+          "#/properties/10",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/10/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_refill": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2927-2927",
+      "description": "[FG-CORE/FC-RESP/CK-REFILL] 有限场景 9 组：refill 与未命中一致",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/11/evidence/0"
+        ],
+        "refs": [
+          "#/properties/11",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/11/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_wakeup_qualify": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2929-2929",
+      "description": "[FG-CORE/FC-WAKEUP/CK-WAKEUP-QUALIFY] 有限场景 4 组：唤醒资格",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/12/evidence/0"
+        ],
+        "refs": [
+          "#/properties/12",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/12/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_wakeup_hold": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2931-2931",
+      "description": "[FG-CORE/FC-WAKEUP/CK-WAKEUP-HOLD] 有限场景 2 组：唤醒保持与结果抑制",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/13/evidence/0"
+        ],
+        "refs": [
+          "#/properties/13",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/13/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_flush_clear": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2933-2933",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH-CLEAR] 有限场景 27 组：flush 清理",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/14/evidence/0"
+        ],
+        "refs": [
+          "#/properties/14",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/14/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_reset_clear": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean:2935-2935",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET-CLEAR] 有限场景 11 组：复位清理",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/15/evidence/0"
+        ],
+        "refs": [
+          "#/properties/15",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/15/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

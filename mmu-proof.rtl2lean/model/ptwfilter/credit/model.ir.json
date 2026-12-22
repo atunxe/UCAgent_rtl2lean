@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "top": "Credit",
+  "clock": null,
+  "timebase": "global_timestep",
+  "inputs": [
+    {
+      "name": "counter",
+      "bits": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_tlb_req_0_valid",
+      "bits": [
+        6
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "io_tlb_req_0_ready",
+      "bits": [
+        7
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "registers": [],
+  "gates": [
+    {
+      "bit": 14,
+      "op": "not",
+      "args": [
+        2
+      ]
+    },
+    {
+      "bit": 15,
+      "op": "not",
+      "args": [
+        3
+      ]
+    },
+    {
+      "bit": 16,
+      "op": "not",
+      "args": [
+        "0"
+      ]
+    },
+    {
+      "bit": 17,
+      "op": "not",
+      "args": [
+        4
+      ]
+    },
+    {
+      "bit": 18,
+      "op": "not",
+      "args": [
+        5
+      ]
+    },
+    {
+      "bit": 19,
+      "op": "and",
+      "args": [
+        2,
+        6
+      ]
+    },
+    {
+      "bit": 31,
+      "op": "and",
+      "args": [
+        5,
+        4
+      ]
+    },
+    {
+      "bit": 37,
+      "op": "xor",
+      "args": [
+        2,
+        6
+      ]
+    },
+    {
+      "bit": 48,
+      "op": "or",
+      "args": [
+        2,
+        3
+      ]
+    },
+    {
+      "bit": 55,
+      "op": "not",
+      "args": [
+        6
+      ]
+    },
+    {
+      "bit": 36,
+      "op": "or",
+      "args": [
+        2,
+        14
+      ]
+    },
+    {
+      "bit": 30,
+      "op": "and",
+      "args": [
+        16,
+        16
+      ]
+    },
+    {
+      "bit": 33,
+      "op": "and",
+      "args": [
+        5,
+        17
+      ]
+    },
+    {
+      "bit": 49,
+      "op": "or",
+      "args": [
+        4,
+        18
+      ]
+    },
+    {
+      "bit": 8,
+      "op": "xor",
+      "args": [
+        3,
+        19
+      ]
+    },
+    {
+      "bit": 20,
+      "op": "and",
+      "args": [
+        3,
+        19
+      ]
+    },
+    {
+      "bit": 35,
+      "op": "and",
+      "args": [
+        15,
+        36
+      ]
+    },
+    {
+      "bit": 28,
+      "op": "and",
+      "args": [
+        30,
+        30
+      ]
+    },
+    {
+      "bit": 50,
+      "op": "or",
+      "args": [
+        48,
+        49
+      ]
+    },
+    {
+      "bit": 9,
+      "op": "not",
+      "args": [
+        8
+      ]
+    },
+    {
+      "bit": 10,
+      "op": "xor",
+      "args": [
+        4,
+        20
+      ]
+    },
+    {
+      "bit": 12,
+      "op": "and",
+      "args": [
+        31,
+        20
+      ]
+    },
+    {
+      "bit": 21,
+      "op": "and",
+      "args": [
+        4,
+        20
+      ]
+    },
+    {
+      "bit": 34,
+      "op": "or",
+      "args": [
+        3,
+        35
+      ]
+    },
+    {
+      "bit": 26,
+      "op": "and",
+      "args": [
+        28,
+        28
+      ]
+    },
+    {
+      "bit": 52,
+      "op": "not",
+      "args": [
+        50
+      ]
+    },
+    {
+      "bit": 45,
+      "op": "and",
+      "args": [
+        9,
+        37
+      ]
+    },
+    {
+      "bit": 11,
+      "op": "not",
+      "args": [
+        10
+      ]
+    },
+    {
+      "bit": 13,
+      "op": "not",
+      "args": [
+        12
+      ]
+    },
+    {
+      "bit": 22,
+      "op": "xor",
+      "args": [
+        5,
+        21
+      ]
+    },
+    {
+      "bit": 32,
+      "op": "and",
+      "args": [
+        33,
+        34
+      ]
+    },
+    {
+      "bit": 23,
+      "op": "and",
+      "args": [
+        26,
+        26
+      ]
+    },
+    {
+      "bit": 54,
+      "op": "and",
+      "args": [
+        52,
+        55
+      ]
+    },
+    {
+      "bit": 44,
+      "op": "or",
+      "args": [
+        8,
+        45
+      ]
+    },
+    {
+      "bit": 40,
+      "op": "and",
+      "args": [
+        22,
+        10
+      ]
+    },
+    {
+      "bit": 43,
+      "op": "and",
+      "args": [
+        22,
+        11
+      ]
+    },
+    {
+      "bit": 29,
+      "op": "or",
+      "args": [
+        31,
+        32
+      ]
+    },
+    {
+      "bit": 41,
+      "op": "and",
+      "args": [
+        43,
+        44
+      ]
+    },
+    {
+      "bit": 27,
+      "op": "and",
+      "args": [
+        28,
+        29
+      ]
+    },
+    {
+      "bit": 42,
+      "op": "or",
+      "args": [
+        40,
+        41
+      ]
+    },
+    {
+      "bit": 24,
+      "op": "and",
+      "args": [
+        26,
+        27
+      ]
+    },
+    {
+      "bit": 38,
+      "op": "and",
+      "args": [
+        13,
+        42
+      ]
+    },
+    {
+      "bit": 25,
+      "op": "and",
+      "args": [
+        23,
+        24
+      ]
+    },
+    {
+      "bit": 39,
+      "op": "or",
+      "args": [
+        12,
+        38
+      ]
+    },
+    {
+      "bit": 53,
+      "op": "not",
+      "args": [
+        25
+      ]
+    },
+    {
+      "bit": 7,
+      "op": "not",
+      "args": [
+        39
+      ]
+    },
+    {
+      "bit": 46,
+      "op": "or",
+      "args": [
+        53,
+        54
+      ]
+    },
+    {
+      "bit": 47,
+      "op": "xor",
+      "args": [
+        7,
+        46
+      ]
+    },
+    {
+      "bit": 51,
+      "op": "not",
+      "args": [
+        47
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_ready",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/credit.sv:5:3",
+      "end_line": 5,
+      "instance": "Credit",
+      "label": "goal_ready",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ACCEPT-READY] Credit on both sides of capacity with and without a presented request",
+      "statement": "goal_ready: assert property (io_tlb_req_0_ready == (counter < 8 || (counter == 8 && !io_tlb_req_0_valid)))",
+      "enable": "1",
+      "condition": 51
+    }
+  ]
+}

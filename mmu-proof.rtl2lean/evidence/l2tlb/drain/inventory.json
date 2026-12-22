@@ -1,0 +1,5 @@
+[
+ {"property":"goal_drop","file":"evidence/proof_drop.lean","purpose":"One-hot destination exclusion"},
+ {"property":"goal_fresh","file":"evidence/proof_fresh.lean","purpose":"Normal completion"},
+ {"property":"goal_stale","file":"evidence/proof_stale.lean","purpose":"Expired completion"}
+]

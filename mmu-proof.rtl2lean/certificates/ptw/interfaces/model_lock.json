@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/plan_functions.md",
+    "sha256": "51721c72cdb224e4faf3b574b24cbec542333f6bd19dca60b209cb0f69356ae0"
+  },
+  "top": "PTW",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw",
+  "sources": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/inputs/PTW/PTW.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/inputs/PTW/PTW.sv": "d5cf267adbac5fac3872a53a214925852beef0463349b52bce371d4f6f453289"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [],
+  "model_sha256": {
+    "manifest.json": "c7680c0c961ff05c1e8bb46d4ab85772dba1359f30223bb639a6ee6775cc18b6",
+    "model.ir.json": "f3c3625f5c0f589c1a0de7308ecf14758a3b31a6a0a7581ea57c2022a17a66ec",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "9ff84c14605be81eed84a464df851bccda505caa79781535bac21678380801ba",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "e4f21b7f2d48f9815a989b56f5f325313e2cdce49545c2ac27c01f49a5decc83",
+    "PTW.lean": "604b5eab164f298bcda181c47a1e06eb17390f34ba25d2be8b44b2e5fd61a97e",
+    "RTL2LeanGates_0.lean": "25d5135c3da6d8fd68390c5072dfd145893f2bc8da5aaaaa37bbdde060188e3f",
+    "RTL2LeanGates_1.lean": "de93bf136291adc6596671dac4d6e54496dc54556981225878b1255ca8e55b42",
+    "RTL2LeanGates_2.lean": "c40f1aba0e71dd883eaec2d863d4fcfe49072aa20e8e80762cb44d3feec363e5",
+    "RTL2LeanGates_3.lean": "76ccb45b1ba3926bad2375b2c50263c44e0ddeae4680391478ad8cf80b9220f5",
+    "LeanGoals.lean": "48c15591c2154bf5d3ec9d05bcfae88bf71aca074b3728df8d7f1a2e2a431d0b"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "evidence/proof_goal_af.lean",
+    "property": "goal_af",
+    "purpose": "Universal combinational slice check: goal_af"
+  }
+]

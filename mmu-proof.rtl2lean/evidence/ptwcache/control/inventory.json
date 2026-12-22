@@ -1,0 +1,14 @@
+[
+  {"file":"evidence/proof_conflict.lean","property":"goal_conflict","purpose":"冲突拍双阻塞"},
+  {"file":"evidence/proof_block.lean","property":"goal_block","purpose":"回填禁止请求握手"},
+  {"file":"evidence/support_history.lean","property":null,"purpose":"打包位投影与复位/冲刷历史归纳"},
+  {"file":"evidence/proof_clear.lean","property":"goal_clear","purpose":"冲刷次拍无响应"},
+  {"file":"evidence/proof_reset.lean","property":"goal_reset","purpose":"复位与释放首拍无响应"},
+  {"file":"evidence/proof_overlap.lean","property":"goal_overlap","purpose":"新旧事务重叠"},
+  {"file":"evidence/proof_cancel.lean","property":"goal_cancel","purpose":"冲刷同拍旧响应"},
+  {"file":"evidence/proof_admit.lean","property":"goal_admit","purpose":"冲刷同拍入口握手"},
+  {"file":"evidence/proof_count.lean","property":"goal_count","purpose":"累计值与事件脉冲分离"},
+  {"file":"evidence/proof_full.lean","property":"goal_full","purpose":"满流水等待"},
+  {"file":"evidence/proof_empty.lean","property":"goal_empty","purpose":"空流水回填等待"},
+  {"file":"evidence/proof_wait.lean","property":"goal_wait","purpose":"唤醒冲突等待"}
+]

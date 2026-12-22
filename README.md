@@ -1,6 +1,18 @@
 # UCAgent_rtl2lean
 
-用于 RTL 模块验证的 **rtl2lean-workflow 1.4.0**。包含命令行工作流、OpenCode 接入脚本、Lean 证明示例和回归测试。原生 rtl2lean 固定为 `0.1.0+4b138ea`，需另行安装。
+用于 RTL 模块验证的 **rtl2lean-workflow 1.5.0**。模块审计自动生成离线 HTML，支持直接导出历史结果。原生 rtl2lean 固定为 `0.1.0+4b138ea`，需另行安装。
+
+## MMU 验证记录
+
+[按组件查看断言与证明](mmu-assertions/README.md) · [证明归档](mmu-proof.rtl2lean/README.md) · [批次索引](mmu-proof.rtl2lean/bundle.json)
+
+2026 年 12 月 22 日用工作流 1.5.0、原生 4b138ea 对 GPT 补测和既有项目的 21 个组件执行锁定复验。61 个批次中有 284 条断言与自定义命题，182 条已证、47 条反例、55 条未决。另有 131 条覆盖和 7 条假设。21 个组件均未完成整模签核。归档保留当时的原始结论。可用以下命令检查文件和复查单个批次。
+
+```bash
+(cd mmu-proof.rtl2lean && sha256sum --quiet -c SHA256SUMS)
+(cd mmu-assertions && sha256sum --quiet -c SHA256SUMS)
+python3 recheck_mmu.py bitmap monitor
+```
 
 ## 快速验证
 
@@ -18,7 +30,7 @@ bash examples/mask/run.sh
 | full | `ready_for_review`，退出 0 | 完整模型已满足机械检查，仍需人工复核 |
 | slice | `incomplete`，退出 3 | 局部证明通过，整模块仍有缺口 |
 
-示例会检查两个退出结果。查看终端打印的临时目录下的 `audit/module_report_zh.md` 和 `sliced/module_report_zh.md`。
+示例会检查两个退出结果。查看终端打印的临时目录下的 `audit/report/report_final.html` 和 `sliced/report/report_final.html`。
 
 ## 工作流
 
@@ -27,6 +39,7 @@ bash examples/mask/run.sh
 | `clock-preflight` | 展开原始 RTL，报告派生时钟、极性和锁存器 |
 | `lock-model` / `verify-locked` | 锁定并复验单批模型、计划和 Lean 证据 |
 | `lock-spec` / `verify-spec` | 按原始 CK 清单复验登记批次，汇总反例、未覆盖范围和仿真冲突 |
+| `report-html` | 从已保存的模块审计重新生成离线 HTML，无须运行 Lean |
 | `register-bridge` | 生成并校验寄存器映射引理 |
 | `check-trace` | 复核 L2TLB 指定格式的握手、响应保持、回填与 flush 对照 |
 
@@ -60,13 +73,13 @@ python3 workflow/install-opencode.py
 
 ## 测试
 
-在固定工具链中运行 15 项单元测试。
+在固定工具链中运行单元测试。
 
 ```bash
-(cd workflow && ~/rtl2lean-20261217-4b138ea/start.sh python -m unittest -v test_locked_workflow test_spec_audit)
+(cd workflow && ~/rtl2lean-20261217-4b138ea/start.sh python -m unittest -v test_locked_workflow test_spec_audit test_report_html)
 ```
 
-以下项目回归另需本地验证工程和相应的 RTL2Spec 数据。仓库不包含实际项目的 RTL、证明清单、波形、生成模型或运行日志。L2 回归要求同时检出两个预期反例及相应仿真冲突。
+以下项目回归另需本地验证工程和相应的 RTL2Spec 数据。下列回归依赖原始项目的目录结构。已归档批次可用上面的独立复查脚本核对。L2 回归要求同时检出两个预期反例及相应仿真冲突。
 
 ```bash
 bash workflow/regress-ptw.sh "$PWD/workflow/rtl2lean-locked"
@@ -76,3 +89,17 @@ out=$(mktemp -d)
 python3 workflow/regress-l2.py "$out/results" --wf "$PWD/workflow/rtl2lean-locked" \
   --projects "$HOME/projects/rtl2lean-verify" --specs "${spec_batch:?请指定 RTL2Spec 批次目录}"
 ```
+
+## 查看模块的离线 HTML 报告
+
+`verify-spec --out DIR` 写出模块汇总后自动生成 `DIR/report/report_final.html`。报告独立于其他批次和运行，HTML 输出故障不会改变验证的退出码。已有 1.4.0 的模型及规格锁可直接复验，仍会检查所有输入和证据。若锁校验提前失败、没有模块汇总，则不会生成报告。
+
+历史结果可直接导出。参数可以是含 `module/module_result.json` 的组件目录，也可以直接指向含 `module_result.json` 的审计输出目录。
+
+```bash
+rtl2lean-workflow report-html "$HOME/projects/rtl2lean-verify/dtlb_store/module"
+```
+
+默认写入审计目录内的 `report/report_final.html`，可用 `--out 路径.html` 另存。可直接在浏览器中打开，原文件链接依赖原目录结构。也可用 Python 3.10 以上版本执行 `python3 workflow/report_html.py 审计目录`。报告可能内嵌 Lean 源码和信号数据，分享前请检查内容。
+
+证明率按最终批次的性质条数计算，分母包含 assert、live、custom，分子只计 proven。cover 和环境假设单列。请同时查看原规格 CK 和签核状态。缺少批次文件或计数不一致时，页面会提示核对并隐藏百分比。

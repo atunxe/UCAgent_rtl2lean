@@ -1,0 +1,4 @@
+[
+ {"file":"aligned_hold.lean","property":"goal_hold","purpose":"严格保持的 mask 突变反例"},
+ {"file":"aligned_retry.lean","property":"goal_retry","purpose":"解除 mask 后重试握手"}
+]

@@ -28,4 +28,10 @@ if [[ $rc != 3 ]]; then
     printf 'Expected incomplete slice (exit 3), received %s\n' "$rc" >&2
     exit 1
 fi
-printf 'Full model ready for review. Slice correctly blocked.\n'
+for audit in audit sliced; do
+    test -s "$audit/report/report_final.html"
+    grep -q '100.00%' "$audit/report/report_final.html"
+done
+grep -q ready_for_review audit/report/report_final.html
+grep -q incomplete sliced/report/report_final.html
+printf 'Full model ready for review. Slice correctly blocked. Both reports generated.\n'

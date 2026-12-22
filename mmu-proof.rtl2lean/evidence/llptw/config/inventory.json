@@ -1,0 +1,12 @@
+[
+  {
+    "file": "evidence/proof_goal_entry.lean",
+    "property": "goal_entry",
+    "purpose": "Universal combinational slice check: goal_entry"
+  },
+  {
+    "file": "evidence/proof_goal_stage.lean",
+    "property": "goal_stage",
+    "purpose": "Universal combinational slice check: goal_stage"
+  }
+]

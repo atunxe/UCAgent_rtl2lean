@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model",
+  "top": "Slice",
+  "model_module": "Slice",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_handshake.lean",
+    "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_cancel.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "proof_goal_handshake",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_handshake.lean",
+      "sha256": "1c718f0e31ea956b0dd23bb321f63cf8efbf8be2753a358a46d952a6ed2b553c"
+    },
+    {
+      "module": "proof_goal_cancel",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_cancel.lean",
+      "sha256": "ebab02c3cb418cb34ad81afbf1b4a147ac36da0316a52daa777f950bd9b36844"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "proof_goal_handshake",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_handshake.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_goal_cancel",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_cancel.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 2,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_handshake",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv:11:2",
+      "end_line": 11,
+      "instance": "Slice",
+      "label": "goal_handshake",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-REQ] No HPTW presentation under backpressure.",
+      "statement": "goal_handshake: assert (!io_hptw_req_valid || io_hptw_req_ready)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv",
+        "line": 11,
+        "column": 2,
+        "end_line": 11
+      },
+      "lean": {
+        "statement": "Model.p0_goal_handshake_safe",
+        "frame_predicate": "Model.p0_goal_handshake_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_handshake",
+        "trace": "RTL2LeanProofs.p0_goal_handshake_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_handshake_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_handshake_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_handshake",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_handshake.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_cancel",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv:13:2",
+      "end_line": 13,
+      "instance": "Slice",
+      "label": "goal_cancel",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] All five flush causes suppress three requests.",
+      "statement": "goal_cancel: assert (!(io_sfence_valid || io_csr_satp_changed || io_csr_vsatp_changed || io_csr_hgatp_changed || io_csr_priv_virt_changed) || !(io_mem_req_valid || io_bitmap_req_valid || io_hptw_req_valid))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv",
+        "line": 13,
+        "column": 2,
+        "end_line": 13
+      },
+      "lean": {
+        "statement": "Model.p1_goal_cancel_safe",
+        "frame_predicate": "Model.p1_goal_cancel_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_cancel",
+        "trace": "RTL2LeanProofs.p1_goal_cancel_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_cancel_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_cancel_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p1_goal_cancel",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_cancel.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "bbba5edd59f23c7bf5b023925e10803e9b5eaefa4bd27c03e69ad31ebe7125cd",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/lakefile.toml",
+      "sha256": "d341895d777ab1ddc8c7e9c19e1845e72ee36408a4c27d1b84a7c7b4465cc13d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/manifest.json",
+      "sha256": "0526cc2a527c5529f1bf099beffa8c06a7382c85910eba441c11cd8c3f850463"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/model.ir.json",
+      "sha256": "482bfd8673e40abacad91d0724c6b5f182b64b924c5ac81913460702f25677d7"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/Verification.lean",
+      "sha256": "14c3abebd0996ee8abd77bc11b5f23d69dcbaff3487b2f2d7fd520a718c96086"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model/Slice.lean",
+      "sha256": "0404efa75bbd78952eb9c01f87713f658c1cbd07cd394f1369c98f2a6ef5388a"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 2,
+    "required": 2
+  },
+  "property_links": {
+    "p0_goal_handshake": {
+      "location": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv:11-11",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-REQ] No HPTW presentation under backpressure.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_cancel": {
+      "location": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/checks/check_slice.sv:13-13",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] All five flush causes suppress three requests.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

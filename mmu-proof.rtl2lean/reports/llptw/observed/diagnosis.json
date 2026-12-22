@@ -1,0 +1,51 @@
+{
+  "advisory_only": true,
+  "exit_code": 1,
+  "inventory": "@PROJECTS@/rtl2lean-verify/llptw/observed/config_evidence.json",
+  "model_ir_sha256": "4075b3ae99d5eb37e4485a9ad01a4ac8342801f2034282a7a0ec2b9f00ecff3f",
+  "action": "先回放已核验的反例，核对复位、无请求保持、flush 与响应同拍以及下一拍可见性。保留原始轨迹。",
+  "missing": [],
+  "issues": [],
+  "targets": [
+    {
+      "id": "p0_goal_stable_id",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/observed/checks/check_slice.sv:54:2",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p0_goal_stable_id_safe",
+      "cycle": 0
+    },
+    {
+      "id": "p1_goal_stable_cache",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/observed/checks/check_slice.sv:56:2",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p1_goal_stable_cache_safe",
+      "cycle": 0
+    },
+    {
+      "id": "p2_goal_immediate",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/observed/checks/check_slice.sv:58:2",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p2_goal_immediate_safe",
+      "cycle": 0
+    },
+    {
+      "id": "p3_goal_live",
+      "kind": "assert",
+      "status": "counterexample",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/observed/checks/check_slice.sv:60:2",
+      "reason": null,
+      "in_inventory": true,
+      "statement": "Model.p3_goal_live_safe",
+      "cycle": 0
+    }
+  ]
+}

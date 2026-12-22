@@ -1,0 +1,17 @@
+[
+  {
+    "file": "support_all.lean",
+    "property": null,
+    "purpose": "Exhaustive slice input proof"
+  },
+  {
+    "file": "proof_p0_goal_pmpindex.lean",
+    "property": "p0_goal_pmpindex",
+    "purpose": "[FG-CORE/FC-PMP-MATCH/CK-PMP-HIT] PMP all 32 indices OFF TOR NAPOT debug and overlap output checks"
+  },
+  {
+    "file": "proof_p1_goal_pmaindex.lean",
+    "property": "p1_goal_pmaindex",
+    "purpose": "[FG-CORE/FC-PMA-MATCH/CK-PMA-HIT] PMA all 32 indices OFF TOR NAPOT debug and overlap output checks"
+  }
+]

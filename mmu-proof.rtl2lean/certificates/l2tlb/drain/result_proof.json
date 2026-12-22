@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain",
+  "top": "Drain",
+  "model_module": "Drain",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_drop.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_fresh.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_stale.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "proof_drop",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_drop.lean",
+      "sha256": "750b0bd7a0340dbccfcfc2a0fb930c63c75ef0013282f68bd318f52b7608bbc2"
+    },
+    {
+      "module": "proof_fresh",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_fresh.lean",
+      "sha256": "7462148b2a0cffdc8c74da3b29f1249648c283e704513b1a7630e11fa0a85c85"
+    },
+    {
+      "module": "proof_stale",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_stale.lean",
+      "sha256": "1e3d64b0cf2539edfe5df85fba0c80fb7635f7b4c865d6143fa267557a3cb8ae"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "proof_drop",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_drop.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_fresh",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_fresh.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_stale",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_stale.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 2,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_drop",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv:45:3",
+      "end_line": 45,
+      "instance": "Drain",
+      "label": "goal_drop",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN] A refill must not target an expired transaction or coincide with cancellation.",
+      "statement": "goal_drop: assert (!write || (!flush && !(|(destination & stale))))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv",
+        "line": 45,
+        "column": 3,
+        "end_line": 45
+      },
+      "lean": {
+        "statement": "Model.p0_goal_drop_safe",
+        "frame_predicate": "Model.p0_goal_drop_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_drop",
+        "trace": "RTL2LeanProofs.p0_goal_drop_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_drop_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_drop_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_drop",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 11,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_drop.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_fresh",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv:47:3",
+      "end_line": 47,
+      "instance": "Drain",
+      "label": "goal_fresh",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN] A fresh PTW completion can issue a refill.",
+      "statement": "goal_fresh: cover (auto_out_d_bits_source==6 && refill_helper_3 && write)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv",
+        "line": 47,
+        "column": 3,
+        "end_line": 47
+      },
+      "lean": {
+        "statement": "Model.p1_goal_fresh_reachable",
+        "frame_predicate": "Model.p1_goal_fresh_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_fresh",
+        "trace": "RTL2LeanProofs.p1_goal_fresh_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 0,
+        "initial": "0x0",
+        "initial_registers": "0x0",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "auto_out_d_bits_source": "0x6",
+              "flush": "0x0",
+              "hptw_bypassed": "0x0",
+              "refill_helper_3": "0x1",
+              "stale": "0x0000"
+            },
+            "outputs": {
+              "write": "0x1"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_fresh.lean",
+          "name": "RTL2LeanProofs.p1_goal_fresh_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p1_goal_fresh",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p2_goal_stale",
+      "index": 2,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv:49:3",
+      "end_line": 49,
+      "instance": "Drain",
+      "label": "goal_stale",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN] An expired PTW completion is dropped after release.",
+      "statement": "goal_stale: cover (auto_out_d_bits_source==6 && refill_helper_3 && !flush && stale[6] && !write)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv",
+        "line": 49,
+        "column": 3,
+        "end_line": 49
+      },
+      "lean": {
+        "statement": "Model.p2_goal_stale_reachable",
+        "frame_predicate": "Model.p2_goal_stale_hit",
+        "theorem": "RTL2LeanProofs.p2_goal_stale",
+        "trace": "RTL2LeanProofs.p2_goal_stale_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 0,
+        "initial": "0x0",
+        "initial_registers": "0x0",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "auto_out_d_bits_source": "0x6",
+              "flush": "0x0",
+              "hptw_bypassed": "0x0",
+              "refill_helper_3": "0x1",
+              "stale": "0x0040"
+            },
+            "outputs": {
+              "write": "0x0"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_stale.lean",
+          "name": "RTL2LeanProofs.p2_goal_stale_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p2_goal_stale",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "5576bb5628ae43a20a779957c7d44ca2f01df5ac0e29e9b4cfb4121f97e5f999",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/lakefile.toml",
+      "sha256": "376f29391c8ce6e31c6550d28bc4897d83d015903ce14516d0b7faaea4758158"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/manifest.json",
+      "sha256": "f2ca0ef554119b85384b520f4770d171575d2ab2ee881394fe29b39d49ece04e"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/model.ir.json",
+      "sha256": "c7c0fc799098ba220bbcd37f78432f051236655ab69b6a851be4f9beaf0c9d1b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/Verification.lean",
+      "sha256": "0c0b1143bb357d88811e86343d3a64ec9ad08f1b9b67a9605e4accd40edb775d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/drain/Drain.lean",
+      "sha256": "85686c4bf5e797a9808280627688ab0d69b785bcbf5b616751327f8c801881ba"
+    }
+  ],
+  "certificate_sha256": "f21fca3538bb5358d3c862900f72f8acf122aa5c59991d352a8882b309ec1ce3",
+  "certificate_source": "import Verification\n\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\ntheorem certified_p1_goal_fresh :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «stale» := BitVec.ofNat _ 0x0, «refill_helper_3» := BitVec.ofNat _ 0x1, «hptw_bypassed» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_d_bits_source» := BitVec.ofNat _ 0x6 }] }\n     trace.verifies 1 0 .hit && trace.matches 0 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"write\\\":\\\"0x1\\\"},\\\"inputs\\\":{\\\"stale\\\":\\\"0x0\\\",\\\"refill_helper_3\\\":\\\"0x1\\\",\\\"hptw_bypassed\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_d_bits_source\\\":\\\"0x6\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":0}\") = true := by\n  native_decide\n\ntheorem certified_p2_goal_stale :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «stale» := BitVec.ofNat _ 0x40, «refill_helper_3» := BitVec.ofNat _ 0x1, «hptw_bypassed» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_d_bits_source» := BitVec.ofNat _ 0x6 }] }\n     trace.verifies 2 0 .hit && trace.matches 0 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"write\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"stale\\\":\\\"0x40\\\",\\\"refill_helper_3\\\":\\\"0x1\\\",\\\"hptw_bypassed\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_d_bits_source\\\":\\\"0x6\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":0}\") = true := by\n  native_decide\n",
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 3,
+    "required": 3
+  },
+  "property_links": {
+    "p0_goal_drop": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv:45-45",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN] A refill must not target an expired transaction or coincide with cancellation.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_fresh": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv:47-47",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN] A fresh PTW completion can issue a refill.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/1"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/properties/1/evidence/1",
+          "#/proof_sources",
+          "#/properties/1/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p2_goal_stale": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/checks/check_drain.sv:49-49",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-FLUSH-DRAIN] An expired PTW completion is dropped after release.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/1"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/properties/2/evidence/1",
+          "#/proof_sources",
+          "#/properties/2/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

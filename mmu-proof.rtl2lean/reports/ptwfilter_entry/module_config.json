@@ -1,0 +1,20 @@
+{
+  "top":"PTWFilterEntry", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"../../mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwfilter_entry/outputs/PTWFilterEntry_design_document_zh.md",
+  "filelist":"../../mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwfilter_entry/inputs/PTWFilterEntry/filelist.f",
+  "owners":{"CK-API-INPUT":"environment"},
+  "blockers":{
+    "CK-API-INPUT":"仅形式化了有效响应模式；CSR 切换、合法页表字段与旧响应约束需上游确认。",
+    "CK-ISSUE":"无 flush 或响应时，高优先级新请求仍可替换背压载荷。",
+    "CK-REFILL":"空命中时 getGpa 可高；模式 1 页级语义待确认。",
+    "CK-FLUSH":"flush 后旧响应可暴露无效槽的 getGpa。",
+    "CK-HINT":"模式 1 的 S1 大页和 S2 小页重叠时 full 与文档不符。",
+    "CK-ACCEPT":"按文档模式 1 应取较细页级，实际按 S1 抑制。",
+    "CK-FAST":"前拍必要条件与定向逐槽检查不能覆盖任意轨迹下完整编码。",
+    "CK-SUPPRESS":"空表模式 0 子集和四路定向场景不能覆盖所有响应与驻留组合。"
+  },
+  "batches":[
+    {"name":"original","scope":"full","lock":"full.lock.json","inventory":"full_all.json"},
+    {"name":"monitor","scope":"slice","lock":"mon.lock.json","inventory":"config_evidence_all.json"}
+  ]
+}

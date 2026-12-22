@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/llptw/merge/model",
+  "top": "Slice",
+  "model_module": "Slice",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/merge/evidence/proof_goal_join.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "proof_goal_join",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/evidence/proof_goal_join.lean",
+      "sha256": "a63faca61ea213d041a630840cf222a697243a273c5d9ee012745ab571dd400a"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "proof_goal_join",
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/evidence/proof_goal_join.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_join",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/merge/checks/check_slice.sv:16:2",
+      "end_line": 16,
+      "instance": "Slice",
+      "label": "goal_join",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-DUP-MERGE] Matching read fire requests waiting before enqueue priority.",
+      "statement": "goal_join: assert (!(io_mem_req_ready && _mem_arb_io_out_valid && ((io_in_bits_req_info_vpn ^ _mem_arb_io_out_bits_req_info_vpn) < 8) && io_in_bits_req_info_s2xlate == _mem_arb_io_out_bits_req_info_s2xlate) || to_wait)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/checks/check_slice.sv",
+        "line": 16,
+        "column": 2,
+        "end_line": 16
+      },
+      "lean": {
+        "statement": "Model.p0_goal_join_safe",
+        "frame_predicate": "Model.p0_goal_join_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_join",
+        "trace": "RTL2LeanProofs.p0_goal_join_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_join_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_join_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_join",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/evidence/proof_goal_join.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "9110e1f928c2d7899b2dbfd417fe0af322eb9cadf087fdcfbcb5faa83fe51143",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/lakefile.toml",
+      "sha256": "d341895d777ab1ddc8c7e9c19e1845e72ee36408a4c27d1b84a7c7b4465cc13d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/manifest.json",
+      "sha256": "3cdd49805607f23d2644a4d0fb1b97d13d6d5f05348fb9c2be2ce77392d486f7"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/model.ir.json",
+      "sha256": "2042fd69b0cb224b390585e62283ed278d23cf1f83f5f4522a2f90131ef779fd"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/Verification.lean",
+      "sha256": "8e67cadf2bbdba87cce0650b58470b35fff8107846e1327196b4e19d3bd79424"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/llptw/merge/model/Slice.lean",
+      "sha256": "091cee6cd232416016b596445856e1b09d7a67cdb30c2cb7690486f4f989be2b"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 1,
+    "required": 1
+  },
+  "property_links": {
+    "p0_goal_join": {
+      "location": "@PROJECTS@/rtl2lean-verify/llptw/merge/checks/check_slice.sv:16-16",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-DUP-MERGE] Matching read fire requests waiting before enqueue priority.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

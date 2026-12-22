@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "top": "L2TlbMissQueue",
+  "model_module": "L2TlbMissQueue",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "checks/slice_L2TlbMissQueue.sv",
+    "checks/slice_Queue40_L2TlbMQBundle.sv",
+    "checks/slice_ram_40x47.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_L2TlbMissQueue.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_Queue40_L2TlbMQBundle.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_ram_40x47.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_L2TlbMissQueue.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_Queue40_L2TlbMQBundle.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_ram_40x47.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_L2TlbMissQueue.sv": "096b9219bc68f846a63fa6327fc1d3646882bdf82327724954456421a635d857",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_Queue40_L2TlbMQBundle.sv": "d153469652cb9aa50048f36126894d09a8598f24e2351920c10892943edd95d1",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/checks/slice_ram_40x47.sv": "0ce090146722c3d52aebc69f656476ca248215722da383b89db68b87fab3208d"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full",
+  "top": "PTWFilter",
+  "model_module": "PTWFilter",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/full/proof_ready.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean",
+      "sha256": "0a8f938005c3ee9828f7fdd60e9fa7a58145a7ff40116b02cd9fb02c4f287c39"
+    },
+    {
+      "module": "proof_ready",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/full/proof_ready.lean",
+      "sha256": "2e7988d7f4908d1ccd5f9950c11318e8acc1f870e6195bf81cbd58b1eeee51eb"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_ready",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/full/proof_ready.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_ready",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean:4:5",
+      "end_line": 6,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_ready",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ACCEPT-READY] For every state and input outside reset the presented request must fit the eight credits.",
+      "statement": "∀ (s : Model.State) (u : Model.Inputs),\n  u.reset = 0 →\n    ((Model.step s u).snd.outputs.io_tlb_req_0_ready = 1 ↔\n      BitVec.zeroExtend 5 (BitVec.extractLsb' 647 4 s.regs) + BitVec.zeroExtend 5 u.io_tlb_req_0_valid < 9)",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean",
+        "line": 4,
+        "column": 5,
+        "end_line": 6
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_ready",
+        "theorem": "RTL2LeanProofs.lean_goal_ready"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_ready",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 206,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/full/proof_ready.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "0f5aa902bff3035e710ffe79b6b083761de87ec763acc31346f96ef57eb83db3",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/lakefile.toml",
+      "sha256": "70b6c490d533fdb972da28820d3fd35715966da11dc985c9fb73904c601e54a7"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/manifest.json",
+      "sha256": "c494b71e342295cf4007d71ba0d989d44521c9684114bc3822c23a3de322ec54"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/model.ir.json",
+      "sha256": "08a96a3a8ee9dcf9a4e0975eb68145982591933215c854581a0b8311e1b6956b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/Runtime.lean",
+      "sha256": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/Verification.lean",
+      "sha256": "39212ff1a7c85933f9b05a2355c5bd0239932708ec145b564524d12b9e96b888"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/PTWFilter.lean",
+      "sha256": "8dd9026298d7415b462ca4dbd663b640d574fccd703e8ca295850387e1f19d7e"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/RTL2LeanGates_0.lean",
+      "sha256": "911cdb1e9bde42f3a9a2a3da1bfde8ef6e72f4c5c63b93d7415d0591759cfa28"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/RTL2LeanGates_1.lean",
+      "sha256": "aa2c232235b612654827d6e0d19987fe7545dc6be7148741971b67db0daab418"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_ready": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/full/LeanGoals.lean:4-6",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ACCEPT-READY] For every state and input outside reset the presented request must fit the eight credits.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

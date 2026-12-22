@@ -1,0 +1,4 @@
+[
+ {"file":"../build/full/LeanGoals.lean","property":null,"purpose":"Original model custom contract and its bit projection"},
+ {"file":"proof_ready.lean","property":"lean_goal_ready","purpose":"Universal credit proof on original gate network"}
+]

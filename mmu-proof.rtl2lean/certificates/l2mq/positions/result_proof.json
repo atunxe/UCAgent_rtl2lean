@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions",
+  "top": "positions",
+  "model_module": "positions",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_store.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_order.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_clear.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_reset.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+      "sha256": "84c72139f9bcb9f44ffda5c3775cb91d25ff78e26151cef20decaa68f18febcd"
+    },
+    {
+      "module": "proof_store",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_store.lean",
+      "sha256": "f7001f9e5c487bd71e0f9b6573fc93c49ab673a69dbf88e581c8744a60152060"
+    },
+    {
+      "module": "proof_order",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_order.lean",
+      "sha256": "2002a86f59b0b58ace1603b0615649368eeec669a70bd12deb81666ab1b15fc2"
+    },
+    {
+      "module": "proof_clear",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_clear.lean",
+      "sha256": "5e513c9489e8b1db5a17815f4e1e3eb823f0f645755c4abd0be1f2c58e953719"
+    },
+    {
+      "module": "proof_reset",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_reset.lean",
+      "sha256": "c2c3905d14c72129ec6537b39f434bbe449d3de89030182a40577e5d3e28061c"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_store",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_store.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_order",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_order.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_clear",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_clear.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_reset",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_reset.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 4,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_store",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:35:5",
+      "end_line": 35,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_store",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-ENQ-STORE] Write position, capacity and conservation on every normal transfer from legal positions.",
+      "statement": "∀ (s : Model.State) (c : BitVec 8) (p : BitVec 43), Ring.store s c p = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+        "line": 35,
+        "column": 5,
+        "end_line": 35
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_store",
+        "theorem": "RTL2LeanProofs.lean_goal_store"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_store",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_store.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_order",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:37:5",
+      "end_line": 37,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_order",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-FIFO-ORDER] Head advances in cyclic order exactly on consumption in normal operation.",
+      "statement": "∀ (s : Model.State) (c : BitVec 8) (p : BitVec 43), Ring.order s c p = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+        "line": 37,
+        "column": 5,
+        "end_line": 37
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_order",
+        "theorem": "RTL2LeanProofs.lean_goal_order"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_order",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_order.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_clear",
+      "index": 2,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:39:5",
+      "end_line": 39,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_clear",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH] Any synchronous flush clears all occupancy and positions after pre-edge presentation.",
+      "statement": "∀ (s : Model.State) (c : BitVec 8) (p : BitVec 43), Ring.clear s c p = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+        "line": 39,
+        "column": 5,
+        "end_line": 39
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_clear",
+        "theorem": "RTL2LeanProofs.lean_goal_clear"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_clear",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_clear.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_reset",
+      "index": 3,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:41:5",
+      "end_line": 41,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_reset",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET] Asynchronous reset clears positions and exposes empty and ready regardless of other controls.",
+      "statement": "∀ (s : Model.State) (c : BitVec 8) (p : BitVec 43), Ring.reset s c p = true",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean",
+        "line": 41,
+        "column": 5,
+        "end_line": 41
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_reset",
+        "theorem": "RTL2LeanProofs.lean_goal_reset"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_reset",
+          "axioms": [
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 5,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/evidence/proof_reset.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "a7c84fca158fa04eadcb87018b747f8a655281a2eaa3994b98cccf962d47258e",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/lakefile.toml",
+      "sha256": "f4cf5567aa22d51ce1818b29476e193070840d479329ddc7d02d05be47b9ee5c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/manifest.json",
+      "sha256": "e210eeec92083289a361b88f9cb5bfd978336d5b3fdf7d7622ec5b277e26d12c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/model.ir.json",
+      "sha256": "f358c499bb7557ba860432e67f85c31c386047ef876d1da382f9ac516ec2e8d6"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/Verification.lean",
+      "sha256": "0009f3020bd785bc08b5d6ec1f2261d6c9ce5f094080bed203a7aad4c7cc2b22"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/positions.lean",
+      "sha256": "34ebf745d44162d0b1c5cd96abd6a3cee1267bcbacc63162a434b2b652933cd6"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_store": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:35-35",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-ENQ-STORE] Write position, capacity and conservation on every normal transfer from legal positions.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_order": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:37-37",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-FIFO-ORDER] Head advances in cyclic order exactly on consumption in normal operation.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_clear": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:39-39",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH] Any synchronous flush clears all occupancy and positions after pre-edge presentation.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_reset": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/positions/LeanGoals.lean:41-41",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET] Asynchronous reset clears positions and exposes empty and ready regardless of other controls.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/0"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

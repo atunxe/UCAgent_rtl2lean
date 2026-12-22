@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "top": "ByteCheck",
+  "model_module": "ByteCheck",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/PMP/PMP.sv",
+    "checks/top_byte.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_byte.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_byte.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_byte.sv": "a7de22c80393806deb1d17cd856dd5a0f31320e4178a9e0580878aac78c46448",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv": "35177a5266568b7f3a6adf2723fc22b788ba21e078fe8e1abe015552ef3135d5"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": []
+}

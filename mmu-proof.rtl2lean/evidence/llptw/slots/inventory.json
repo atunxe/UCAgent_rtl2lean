@@ -1,0 +1,17 @@
+[
+  {
+    "file": "evidence/proof_goal_full.lean",
+    "property": "goal_full",
+    "purpose": "Universal combinational slice check: goal_full"
+  },
+  {
+    "file": "evidence/proof_goal_presence.lean",
+    "property": "goal_presence",
+    "purpose": "Universal combinational slice check: goal_presence"
+  },
+  {
+    "file": "evidence/proof_goal_notice.lean",
+    "property": "goal_notice",
+    "purpose": "Universal combinational slice check: goal_notice"
+  }
+]

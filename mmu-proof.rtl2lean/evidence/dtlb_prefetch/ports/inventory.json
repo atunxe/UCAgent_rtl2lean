@@ -1,0 +1,7 @@
+[
+ {"file":"support_eval.lean","property":null,"purpose":"Definitional equality for private evaluation function"},
+ {"file":"support_history.lean","property":null,"purpose":"Inductive relation between sampled history and packed registers"},
+ {"file":"proof_latency.lean","property":"goal_latency","purpose":"Three lane response timing"},
+ {"file":"proof_clear.lean","property":"goal_clear","purpose":"Response reset"},
+ {"file":"proof_mirror.lean","property":"goal_mirror","purpose":"PMP address valid and mode"}
+]

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "workflow_version": "1.4.0",
+  "config": "@PROJECTS@/rtl2lean-verify/wrapper/module.json",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/wrapper/outputs/TlbStorageWrapper_design_document_zh.md",
+  "clock_check": {
+    "filelist": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/wrapper/inputs/TlbStorageWrapper/filelist.f",
+    "clock": "clock",
+    "defines": [
+      "SYNTHESIS"
+    ]
+  },
+  "simulations": [],
+  "top": "TlbStorageWrapper",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "valid 与载荷在沿上稳定，无 X",
+      "line": 313,
+      "owner": "review"
+    },
+    "CK-LOOKUP-HIT": {
+      "kind": "assert",
+      "requirement": "填充后同键查询命中，未填充键不命中",
+      "line": 314,
+      "owner": "dut"
+    },
+    "CK-RESP-PAYLOAD": {
+      "kind": "assert",
+      "requirement": "响应 PPN/权限等于参考模型的命中项",
+      "line": 315,
+      "owner": "dut"
+    },
+    "CK-REFILL-WRITE": {
+      "kind": "assert",
+      "requirement": "写后下一拍起同键查询可见",
+      "line": 316,
+      "owner": "dut"
+    },
+    "CK-REPLACE-PLRU": {
+      "kind": "assert",
+      "requirement": "受害路等于树形伪 LRU 模型输出",
+      "line": 317,
+      "owner": "dut"
+    },
+    "CK-SFENCE": {
+      "kind": "assert",
+      "requirement": "冲刷后匹配项必未命中、非匹配项保持",
+      "line": 318,
+      "owner": "dut"
+    },
+    "CK-HFENCE": {
+      "kind": "assert",
+      "requirement": "冲刷后两阶段项按类别失效",
+      "line": 319,
+      "owner": "dut"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位期间有效位为 0，查询不命中",
+      "line": 320,
+      "owner": "dut"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "边界组合可达",
+      "line": 321,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "scenarios": {
+      "lock": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/wrapper/config_evidence_all.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/wrapper/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/wrapper/reviewed",
+      "scope": "full",
+      "links": {
+        "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT": "CK-API-INPUT",
+        "FG-CORE/FC-LOOKUP/CK-LOOKUP-HIT": "CK-LOOKUP-HIT",
+        "FG-CORE/FC-LOOKUP/CK-RESP-PAYLOAD": "CK-RESP-PAYLOAD",
+        "FG-CORE/FC-CORE/CK-REFILL-WRITE": "CK-REFILL-WRITE",
+        "FG-CORE/FC-CORE/CK-REPLACE-PLRU": "CK-REPLACE-PLRU",
+        "FG-CORE/FC-CORE/CK-COVER-BOUNDARY": "CK-COVER-BOUNDARY",
+        "FG-RECOVERY/FC-RECOVERY/CK-SFENCE": "CK-SFENCE",
+        "FG-RECOVERY/FC-RECOVERY/CK-HFENCE": "CK-HFENCE",
+        "FG-RECOVERY/FC-RESET/CK-RESET": "CK-RESET"
+      }
+    },
+    "range": {
+      "lock": "@PROJECTS@/rtl2lean-verify/wrapper/cone/config_model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/wrapper/cone/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/wrapper/cone/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/wrapper/cone/model",
+      "scope": "cone",
+      "links": {
+        "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT": "CK-API-INPUT"
+      }
+    }
+  },
+  "blockers": {
+    "CK-REPLACE-PLRU": "连续写前两次同路，前 48 写只访问 24 路；符合延迟触摸模型，需明确轮转窗口及是否允许连续覆盖。",
+    "CK-RESET": "无读复位时保留旧 hit，首个有效查询未命中；需确认空闲采样约束，未验证四态 X。"
+  },
+  "hashes": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/wrapper/inputs/TlbStorageWrapper/TLBFA.sv": "7dc97554c848fd1e3653eabb3f7215985d99d6e4137e34b02877a5f83c47a311",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/wrapper/inputs/TlbStorageWrapper/TlbStorageWrapper.sv": "02451f8115376df2419bc8031825461bf9227fde7e100e279cacc50a034177b0",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/wrapper/inputs/TlbStorageWrapper/filelist.f": "3f20fc041b2089bbcbf0b0550da4f982dca6803f34bbaa4ed495d3714fc83172",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/wrapper/outputs/TlbStorageWrapper_design_document_zh.md": "337f876d0e969311931368877255a8d17d5e28125921e2a2e850eca9ea41486b",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/config_evidence.json": "8769020987852e20f7fe383c120a62df7fb5e89915c9cbc6c5f9c3f5466892e1",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/config_model.lock.json": "1bafa907dd23c294610997683af66090e7266e593f9c85bf57f4d9938e5071a2",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean": "29bf44f343c2730a8de29feca35c9cbee23cc1d98a4f9fe12e5af7964c4cea92",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/Selector.lean": "ac6785b35d15737fbfb54e6c201326dba9b6d7e5f94a72b73c11de7378fb438e",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/Verification.lean": "3ac32af539229a21af59579e40838de9c109f2d85aed4c8abc2f99fbbbdb079e",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/lakefile.toml": "c2a36b5db5b2c00e35e824d38ef0983f1a9589b6b26e1ae996927676747f5023",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/manifest.json": "41b85bc6b7bfd2688528a31fedfb49734e7d9419487492abd4e4a13e22a59b7d",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/model.ir.json": "24d7b186326d626a2d19dded5d40d75d1fab136931aca6d323b507f9a99a1d28",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/plan_functions.md": "8de7ec0b29f4177b5c4f5e769be249ebfec46e825f27e5a373d1b2efceb47852",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/proof_range.lean": "66844e787eeed9fd04e94828a6aa520c9953d4695339d8fd7b943f4815c7e273",
+    "@PROJECTS@/rtl2lean-verify/wrapper/cone/selector.sv": "3ae9cc60b7c2e8b9409b8b87205e6fadd15a4ce7a4261286f89d4aaa09db4c10",
+    "@PROJECTS@/rtl2lean-verify/wrapper/config_evidence_all.json": "84d7edaf5ffa6242a36d44330a48ffeb8c49d0f8293467336471e699efe0d270",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_collision.lean": "1a49fe78d4dc02aafa3b423c70769630f82e7ff38a1ff82f834902bd95ff2772",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_delay.lean": "dce77b5b8a88bf4cae1464502e88d83594666c1b43f570da7ccec36fbb057a8e",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_duplicate.lean": "e6ea6917d33d23acaed1b786a3937666449298ea8da2563a8621fd37da0e1396",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_hfence.lean": "acec0c12f230f02ded8fb8558095441854a458ec028991a2b504f050d6c3ca21",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_idle.lean": "913d9b8b61438347875f93012474cb209444d3ce22a9bc30fae8d4d3816c86c8",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_lookup.lean": "cb942a2ecd973993a511b5dfe7aa9826c357275875ac091a9f0b2ecc4464076c",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_overlap.lean": "cf6d8ac3f60a79d40633e10a66179bfe9e68fd839fc2f8a98ae9abd0867e51a1",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_payload.lean": "f776700b37f96916a637941a4fc30c4ace7c8332d915e3008252010e25a7c014",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_reset.lean": "7a346c1030eb497e19373c702d6f444d4cb39b76b1a714f32e4aa46f1428485e",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_sfence.lean": "689bea010903c62fc00f007f06e4a39957ec629f05f957c922ad4163a34553b8",
+    "@PROJECTS@/rtl2lean-verify/wrapper/evidence/proof_goal_write.lean": "f04bd3125d2c08a7aadb07f1e7ad7c4b3d9c1e78b1eccd8723bdf6efd98f45f4",
+    "@PROJECTS@/rtl2lean-verify/wrapper/module.json": "dcd51e8fe3b2728a4aa09c39f7ab602a6bf883adbe99014cfff169f79a4a6c88",
+    "@PROJECTS@/rtl2lean-verify/wrapper/plan_functions.md": "33f23b3b3a071545857482d44b09cfeeffef77ec699d427651ab480598874a26",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/LeanGoals.lean": "56b543e4600b27462abaef25b4ab1a9db2c7b96e187314489a893189da7015a4",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_0.lean": "089838e5ca932c980cf536f6d93fe25543d739b4f9f67d538bfd366cfa6deb0b",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_1.lean": "b0c7db9788059f7332bc224edffd91d1c1f51816bee17aab8150ffb9a8e022d4",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_2.lean": "1e9b32b12cde224deeede56ae69e8ddf407b0a4d812043741151cb4d75fa69bb",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_3.lean": "075eba47d10c0f0358b8cbbf621d987ca7698f96a172bfe031009d7819f45cd4",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_4.lean": "9795fe99460f4c22de42a6f8e3bea9089c555cc410bfe260dda621389518d5ed",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_5.lean": "61f5c27ed99a1ec1b885a522b8de7935d253fcbdb0d2463e73503b687089fb06",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_6.lean": "45e61f98a70cc667c9a1f3b72b9aa93af85a8d9df618772a6d98e08a59d11f61",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_7.lean": "85361b5bafd0cb6fd48666e6e753b9f986251c5246339dc5cc9be23e89fff378",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_8.lean": "9786bb735e4e1ea42179a3343196893070ccc39bef17d443770ad9e8013c1ea5",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/RTL2LeanGates_9.lean": "98f3ac646958c03bd2f375a9a87e13f12decceeb227518a779214eb8c9c31089",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/TlbStorageWrapper.lean": "0f11e4fc372f18e535d7835aa70f74981de42c28311706db0c1d4807fb0000e4",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/Verification.lean": "87343f946344f6a03b491e064c6b2deac94ccbc65f22705eeb2083914fb9af40",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/lakefile.toml": "10bc4c1aa695aeb59873535be1121a03284000eafe073d91fc5ef1b914a2dc46",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/manifest.json": "5e4fa53a6a1a08a5c2a8ef48f7854e88a806e7e470959065dca47e83a1b510f1",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed/model.ir.json": "af788b8334434c42365d0fd162f80286d469eadc097fa84adcf878f769b23372",
+    "@PROJECTS@/rtl2lean-verify/wrapper/reviewed.lock.json": "62cf387a98977b7b3835f1bbb1d62a514b5af945cee117b1ac293a13e0388737"
+  }
+}

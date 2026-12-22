@@ -1,0 +1,2058 @@
+{
+  "format": "MMU multi-batch archive v1",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "workflow": "1.5.0",
+  "native_counts": {
+    "assumption": 7,
+    "bounded_proven": 0,
+    "counterexample": 47,
+    "covered": 130,
+    "proven": 182,
+    "unresolved": 56
+  },
+  "checkpoints": {
+    "conflict": 91,
+    "counterexample": 35,
+    "partial": 72,
+    "environment": 13,
+    "missing": 40,
+    "owner_review": 1
+  },
+  "modules": {
+    "bitmap": {
+      "top": "Bitmap",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "8a017f1c5910b4b65ac9c09e99f6bdfada5a8853b8466a1cc129359a724f30b9",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 1,
+        "proven": 18,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "conflict": 15,
+        "counterexample": 1,
+        "partial": 1
+      },
+      "batches": {
+        "original": {
+          "scope": "full",
+          "top": "Bitmap",
+          "model": "model/bitmap/original",
+          "evidence": "evidence/bitmap/original",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 16,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/bitmap/original.f",
+          "model_module": "Bitmap",
+          "goals": "evidence/bitmap/original/LeanGoals.lean",
+          "result": "certificates/bitmap/original/result_proof.json",
+          "original_result_sha256": "4f06b07212ff316de7a8f68ae8f156894c346bfc24cd6b6128b92c2d5b33f9a6"
+        },
+        "selection": {
+          "scope": "slice",
+          "top": "BitmapSelect",
+          "model": "model/bitmap/selection",
+          "evidence": "evidence/bitmap/selection",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/bitmap/selection.f",
+          "model_module": "BitmapSelect",
+          "goals": "evidence/bitmap/selection/LeanGoals.lean",
+          "result": "certificates/bitmap/selection/result_proof.json",
+          "original_result_sha256": "230a2c1fffbaaea00de7e8474f4ffebbe950130de1a2c81732927fd27cd629a4"
+        },
+        "monitor": {
+          "scope": "slice",
+          "top": "BitmapMonitor",
+          "model": "model/bitmap/monitor",
+          "evidence": "evidence/bitmap/monitor",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 2,
+            "covered": 1,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/bitmap/monitor.f",
+          "model_module": "BitmapMonitor",
+          "goals": null,
+          "result": "certificates/bitmap/monitor/result_proof.json",
+          "original_result_sha256": "84bc5387d46240db09140c93df76c916c42f2e63b6e12629fbd9b9d3db05cf5f",
+          "certificate": "certificates/bitmap/monitor/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/bitmap/spec.md",
+      "config": "reports/bitmap/module_config.json",
+      "lock": "reports/bitmap/spec_lock.json",
+      "report": "reports/bitmap/module_result.json"
+    },
+    "bitmapcache": {
+      "top": "BitmapCache",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "4c2b4c39f46dc1b5d7d1a024a5ac7703b7a030a9ca1e17e7d1329876aae8fc60",
+      "outcome": "incomplete",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 8,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "partial": 6,
+        "conflict": 2,
+        "missing": 1
+      },
+      "batches": {
+        "control": {
+          "scope": "slice",
+          "top": "Control",
+          "model": "model/bitmapcache/control",
+          "evidence": "evidence/bitmapcache/control",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 8,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/bitmapcache/control.f",
+          "model_module": "Control",
+          "goals": "evidence/bitmapcache/control/LeanGoals.lean",
+          "result": "certificates/bitmapcache/control/result_proof.json",
+          "original_result_sha256": "9f7b791b297bbcc3f036076e404341a125eb5fa279ce92ac0b33118d30890e6e"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/bitmapcache/spec.md",
+      "config": "reports/bitmapcache/module_config.json",
+      "lock": "reports/bitmapcache/spec_lock.json",
+      "report": "reports/bitmapcache/module_result.json"
+    },
+    "dtlb_load": {
+      "top": "TLB_1",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "8f440d906d3da73054f0e3a404888d73e64523b182240cd0fee3e6f9e938641e",
+      "outcome": "incomplete",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 4,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "conflict": 5,
+        "missing": 5
+      },
+      "batches": {
+        "load": {
+          "scope": "cone",
+          "top": "top_slots",
+          "model": "model/dtlb_load/load",
+          "evidence": "evidence/dtlb_load/load",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_load/load.f",
+          "model_module": "top_slots",
+          "goals": null,
+          "result": "certificates/dtlb_load/load/result_proof.json",
+          "original_result_sha256": "dc4b03dd0d159394e0d12ee5a7df8b79557e2af20eec5384f326d7cc60d1b9d8"
+        },
+        "access": {
+          "scope": "slice",
+          "top": "top_access",
+          "model": "model/dtlb_load/access",
+          "evidence": "evidence/dtlb_load/access",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_load/access.f",
+          "model_module": "top_access",
+          "goals": null,
+          "result": "certificates/dtlb_load/access/result_proof.json",
+          "original_result_sha256": "8c011f72a504f4c84ba82bf419aef8ed13877cf2adb3ad5871202a1a2c0e9a25"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/dtlb_load/spec.md",
+      "config": "reports/dtlb_load/module_config.json",
+      "lock": "reports/dtlb_load/spec_lock.json",
+      "report": "reports/dtlb_load/module_result.json"
+    },
+    "dtlb_prefetch": {
+      "top": "TLB_3",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "2286b290858eeb8ebb8c414f1fa8d0c25baf78a59663d5a07b6e8cae7ce3adcb",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 6,
+        "proven": 4,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "partial": 4,
+        "missing": 6,
+        "conflict": 2,
+        "counterexample": 1
+      },
+      "batches": {
+        "ports": {
+          "scope": "cone",
+          "top": "PortCheck",
+          "model": "model/dtlb_prefetch/ports",
+          "evidence": "evidence/dtlb_prefetch/ports",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 3,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_prefetch/ports.f",
+          "model_module": "PortCheck",
+          "goals": null,
+          "result": "certificates/dtlb_prefetch/ports/result_proof.json",
+          "original_result_sha256": "424fbae0518547c4b39f0d64cf7fc6fd613914a4469c8dde2e3bbac6d538b860"
+        },
+        "access": {
+          "scope": "slice",
+          "top": "AccessCheck",
+          "model": "model/dtlb_prefetch/access",
+          "evidence": "evidence/dtlb_prefetch/access",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_prefetch/access.f",
+          "model_module": "AccessCheck",
+          "goals": null,
+          "result": "certificates/dtlb_prefetch/access/result_proof.json",
+          "original_result_sha256": "ad87294efaf8c944985d5056a6ba210925921cbd68dc32b8c4805c7324a1cfcb",
+          "certificate": "certificates/dtlb_prefetch/access/Certificates.lean"
+        },
+        "reach": {
+          "scope": "slice",
+          "top": "Reach",
+          "model": "model/dtlb_prefetch/reach",
+          "evidence": "evidence/dtlb_prefetch/reach",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 6,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_prefetch/reach.f",
+          "model_module": "Reach",
+          "goals": null,
+          "result": "certificates/dtlb_prefetch/reach/result_proof.json",
+          "original_result_sha256": "555670793bd0a6eb00c8f4dc502477930cb42b24578b32c6782bc49c6ec156be",
+          "certificate": "certificates/dtlb_prefetch/reach/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/dtlb_prefetch/spec.md",
+      "config": "reports/dtlb_prefetch/module_config.json",
+      "lock": "reports/dtlb_prefetch/spec_lock.json",
+      "report": "reports/dtlb_prefetch/module_result.json"
+    },
+    "dtlb_store": {
+      "top": "TLB_2",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "327e3920dea8d0b05c0763bf986e5854c9c3bf76412ed0b26293227f4771bff8",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 0,
+        "proven": 5,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "conflict": 3,
+        "counterexample": 2,
+        "missing": 5
+      },
+      "batches": {
+        "outputs": {
+          "scope": "cone",
+          "top": "top_store",
+          "model": "model/dtlb_store/outputs",
+          "evidence": "evidence/dtlb_store/outputs",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 5,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_store/outputs.f",
+          "model_module": "top_store",
+          "goals": null,
+          "result": "certificates/dtlb_store/outputs/result_proof.json",
+          "original_result_sha256": "ff4a79179cc999a90e98c3a05546ce698c0831207ce89d471ad0c6e798c99b5a"
+        },
+        "strict": {
+          "scope": "slice",
+          "top": "top_repro",
+          "model": "model/dtlb_store/strict",
+          "evidence": "evidence/dtlb_store/strict",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 2,
+            "covered": 0,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/dtlb_store/strict.f",
+          "model_module": "top_repro",
+          "goals": null,
+          "result": "certificates/dtlb_store/strict/result_proof.json",
+          "original_result_sha256": "edbd2623f99d91441e87b0624b809212fe5892161cc4e1746474767734084317",
+          "certificate": "certificates/dtlb_store/strict/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/dtlb_store/spec.md",
+      "config": "reports/dtlb_store/module_config.json",
+      "lock": "reports/dtlb_store/spec_lock.json",
+      "report": "reports/dtlb_store/module_result.json"
+    },
+    "hptw": {
+      "top": "HPTW",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "4eb9c38e7e71120ee5b6b637f82faa21d9c008a2ad50432d727daae0e56646b1",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 3,
+        "proven": 15,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "conflict": 11,
+        "counterexample": 2
+      },
+      "batches": {
+        "original": {
+          "scope": "full",
+          "top": "HPTW",
+          "model": "model/hptw/original",
+          "evidence": "evidence/hptw/original",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 15,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/hptw/original.f",
+          "model_module": "HPTW",
+          "goals": "evidence/hptw/original/LeanGoals.lean",
+          "result": "certificates/hptw/original/result_proof.json",
+          "original_result_sha256": "271047e0f72b134a9da1aaecc1ed3b8eae7a9294d5533d837fdf5d1e3195a119"
+        },
+        "stall": {
+          "scope": "slice",
+          "top": "Stall",
+          "model": "model/hptw/stall",
+          "evidence": "evidence/hptw/stall",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 1,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/hptw/stall.f",
+          "model_module": "Stall",
+          "goals": null,
+          "result": "certificates/hptw/stall/result_proof.json",
+          "original_result_sha256": "191010ce4777ed83c2d0e51d7c82f529ec445bac960d1254e7bab6eb20e64b50",
+          "certificate": "certificates/hptw/stall/Certificates.lean"
+        },
+        "timing": {
+          "scope": "slice",
+          "top": "Observe",
+          "model": "model/hptw/timing",
+          "evidence": "evidence/hptw/timing",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 2,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/hptw/timing.f",
+          "model_module": "Observe",
+          "goals": null,
+          "result": "certificates/hptw/timing/result_proof.json",
+          "original_result_sha256": "0892c96baee8cdd9389ec2b61ba6369b289dc60cd4f65239177da95d3830e3b2",
+          "certificate": "certificates/hptw/timing/Certificates.lean"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/hptw/spec.md",
+      "config": "reports/hptw/module_config.json",
+      "lock": "reports/hptw/spec_lock.json",
+      "report": "reports/hptw/module_result.json"
+    },
+    "l2mq": {
+      "top": "L2TlbMissQueue",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "286cc090a6f8134bd43766db87a7279773ee61bbce66db3310b40edf1827efad",
+      "outcome": "incomplete",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 1,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 1,
+        "proven": 9,
+        "unresolved": 1
+      },
+      "ck_counts": {
+        "environment": 1,
+        "conflict": 5,
+        "partial": 1
+      },
+      "batches": {
+        "boundary": {
+          "scope": "cone",
+          "top": "control",
+          "model": "model/l2mq/boundary",
+          "evidence": "evidence/l2mq/boundary",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 1,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 1,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2mq/boundary.f",
+          "model_module": "control",
+          "goals": null,
+          "result": "certificates/l2mq/boundary/result_proof.json",
+          "original_result_sha256": "51ffc5fea003be52e2dd85cbd4e38ed13f92aff4f0128eb26a7ed4e4aab1159c",
+          "certificate": "certificates/l2mq/boundary/Certificates.lean"
+        },
+        "positions": {
+          "scope": "cone",
+          "top": "positions",
+          "model": "model/l2mq/positions",
+          "evidence": "evidence/l2mq/positions",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 4,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2mq/positions.f",
+          "model_module": "positions",
+          "goals": "evidence/l2mq/positions/LeanGoals.lean",
+          "result": "certificates/l2mq/positions/result_proof.json",
+          "original_result_sha256": "de3767426c017c300b40ca9016725d1411f62ff39f8e7c2a5612c32e8b69ca4c"
+        },
+        "data": {
+          "scope": "slice",
+          "top": "L2TlbMissQueue",
+          "model": "model/l2mq/data",
+          "evidence": "evidence/l2mq/data",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 5,
+            "unresolved": 1
+          },
+          "filelist": "sources/filelists/l2mq/data.f",
+          "model_module": "L2TlbMissQueue",
+          "goals": "evidence/l2mq/data/LeanGoals.lean",
+          "result": "certificates/l2mq/data/result_proof.json",
+          "original_result_sha256": "c337efec9f5327531ea443e6c24a75216f79f3d6c43e744fc9e897109acf6b78"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/l2mq/spec.md",
+      "config": "reports/l2mq/module_config.json",
+      "lock": "reports/l2mq/spec_lock.json",
+      "report": "reports/l2mq/module_result.json"
+    },
+    "l2pf": {
+      "top": "L2TlbPrefetch",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "394bfc24f42b28d7697a2bfac49e67b2f2fec03ddc5d4f3ca1383f5588b651bb",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 4,
+        "proven": 10,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "conflict": 1,
+        "partial": 6,
+        "counterexample": 1
+      },
+      "batches": {
+        "full": {
+          "scope": "full",
+          "top": "L2TlbPrefetch",
+          "model": "model/l2pf/full",
+          "evidence": "evidence/l2pf/full",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 10,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2pf/full.f",
+          "model_module": "L2TlbPrefetch",
+          "goals": "evidence/l2pf/full/LeanGoals.lean",
+          "result": "certificates/l2pf/full/result_proof.json",
+          "original_result_sha256": "cb0399387ce8f16193f5bfc2e843844e3bcc25f4b7d746bc5c08374651ec8231"
+        },
+        "monitor": {
+          "scope": "slice",
+          "top": "L2TlbPrefetch",
+          "model": "model/l2pf/monitor",
+          "evidence": "evidence/l2pf/monitor",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 2,
+            "covered": 4,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2pf/monitor.f",
+          "model_module": "L2TlbPrefetch",
+          "goals": null,
+          "result": "certificates/l2pf/monitor/result_proof.json",
+          "original_result_sha256": "b4fb15df129c6307f3b46277ce489ab6bfc9cfcf97ee839bd15f3952adf59690",
+          "certificate": "certificates/l2pf/monitor/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/l2pf/spec.md",
+      "config": "reports/l2pf/module_config.json",
+      "lock": "reports/l2pf/spec_lock.json",
+      "report": "reports/l2pf/module_result.json"
+    },
+    "l2tlb": {
+      "top": "L2TLB",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "e53344e3ff584e482b97be38d719d94817a1a59a4f5b574459e9cae2d0b771ae",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 4,
+        "proven": 3,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "conflict": 2,
+        "missing": 11,
+        "counterexample": 1,
+        "partial": 1
+      },
+      "batches": {
+        "gate": {
+          "scope": "slice",
+          "top": "Gate",
+          "model": "model/l2tlb/gate",
+          "evidence": "evidence/l2tlb/gate",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 2,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2tlb/gate.f",
+          "model_module": "Gate",
+          "goals": null,
+          "result": "certificates/l2tlb/gate/result_proof.json",
+          "original_result_sha256": "1f7b9c393d816a72fc059f97128b12edb43cb0ff60219b21cfa1a75f3e9daae3",
+          "certificate": "certificates/l2tlb/gate/Certificates.lean"
+        },
+        "drain": {
+          "scope": "slice",
+          "top": "Drain",
+          "model": "model/l2tlb/drain",
+          "evidence": "evidence/l2tlb/drain",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 2,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2tlb/drain.f",
+          "model_module": "Drain",
+          "goals": null,
+          "result": "certificates/l2tlb/drain/result_proof.json",
+          "original_result_sha256": "35dcafd5aec50e46101af799b9722ede095654b2d5e4b1295ba077c4a5c1f949",
+          "certificate": "certificates/l2tlb/drain/Certificates.lean"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/l2tlb/spec.md",
+      "config": "reports/l2tlb/module_config.json",
+      "lock": "reports/l2tlb/spec_lock.json",
+      "report": "reports/l2tlb/module_result.json"
+    },
+    "l2tlbwrapper": {
+      "top": "L2TLBWrapper",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "d4f2e8cc7ec3755958bcc16f0c700789b6b056eefdd6dec20c3242bddc8d69bc",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 3,
+        "proven": 5,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 3,
+        "conflict": 3,
+        "missing": 8,
+        "counterexample": 2,
+        "partial": 2
+      },
+      "batches": {
+        "control": {
+          "scope": "slice",
+          "top": "Control",
+          "model": "model/l2tlbwrapper/control",
+          "evidence": "evidence/l2tlbwrapper/control",
+          "defines": [],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 2,
+            "proven": 3,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2tlbwrapper/control.f",
+          "model_module": "Control",
+          "goals": null,
+          "result": "certificates/l2tlbwrapper/control/result_proof.json",
+          "original_result_sha256": "7f2fa40f907a68b8571ed6e1a9f7f5cb67326f563b819f05fb3f4f2e822c38f2",
+          "certificate": "certificates/l2tlbwrapper/control/Certificates.lean"
+        },
+        "pipeline": {
+          "scope": "slice",
+          "top": "Pipeline",
+          "model": "model/l2tlbwrapper/pipeline",
+          "evidence": "evidence/l2tlbwrapper/pipeline",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2tlbwrapper/pipeline.f",
+          "model_module": "Pipeline",
+          "goals": "evidence/l2tlbwrapper/pipeline/LeanGoals.lean",
+          "result": "certificates/l2tlbwrapper/pipeline/result_proof.json",
+          "original_result_sha256": "ca633d9136601a137ed084f3b91beac2cbb5f03e1c0ad571d88cbe7213493c24"
+        },
+        "prefetch": {
+          "scope": "slice",
+          "top": "Prefetch",
+          "model": "model/l2tlbwrapper/prefetch",
+          "evidence": "evidence/l2tlbwrapper/prefetch",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 1,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/l2tlbwrapper/prefetch.f",
+          "model_module": "Prefetch",
+          "goals": null,
+          "result": "certificates/l2tlbwrapper/prefetch/result_proof.json",
+          "original_result_sha256": "9317410629e61795d303d6354ef09a9c33bbd7568eb09dee92cfa8c4e0ea6fd1",
+          "certificate": "certificates/l2tlbwrapper/prefetch/Certificates.lean"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/l2tlbwrapper/spec.md",
+      "config": "reports/l2tlbwrapper/module_config.json",
+      "lock": "reports/l2tlbwrapper/spec_lock.json",
+      "report": "reports/l2tlbwrapper/module_result.json"
+    },
+    "llptw": {
+      "top": "LLPTW",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "eaf3678f8a349e5cdcdc5e2e92d535ad4785a566964badb182a83860d3e908df",
+      "outcome": "audit_error",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 8,
+        "covered": 6,
+        "proven": 11,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "partial": 7,
+        "counterexample": 4,
+        "conflict": 2
+      },
+      "batches": {
+        "dispatch": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/dispatch",
+          "evidence": "evidence/llptw/dispatch",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/dispatch.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/dispatch/result_proof.json",
+          "original_result_sha256": "9f505652a69c53881e7126fc09e5d776bc818f70fa0d2298b665691f2131212f"
+        },
+        "slots": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/slots",
+          "evidence": "evidence/llptw/slots",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 3,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/slots.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/slots/result_proof.json",
+          "original_result_sha256": "fdb8cebc856e7c0285b63ae2f213e4b9e66e9fecc6c6f80e09f550b7484fa820"
+        },
+        "fault": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/fault",
+          "evidence": "evidence/llptw/fault",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/fault.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/fault/result_proof.json",
+          "original_result_sha256": "aa79eb10aef2a2fc7dd9e6685b248c7caa4e14447221bba8ae3b1858585d1e24"
+        },
+        "config": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/config",
+          "evidence": "evidence/llptw/config",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/config.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/config/result_proof.json",
+          "original_result_sha256": "f94e2425ce9b5bf37f4a8ba4ccfbbe4409da4cbe8f42c7189f581bfdd729cbf8"
+        },
+        "merge": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/merge",
+          "evidence": "evidence/llptw/merge",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/merge.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/merge/result_proof.json",
+          "original_result_sha256": "f6b667f990606ae06bd2c01a71496f0b1796b61b371f1536b0806f5803365c56"
+        },
+        "result": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/result",
+          "evidence": "evidence/llptw/result",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/result.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/result/result_proof.json",
+          "original_result_sha256": "628771e76c4ece4ebaea2754073252840e2cd240ecc783c9d1c0a541fb5fde55"
+        },
+        "events": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/events",
+          "evidence": "evidence/llptw/events",
+          "defines": [],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 6,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/events.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/events/result_proof.json",
+          "original_result_sha256": "898badefeea71353f7209651090062666d8cd3ac334c095f3216325b71cc5732",
+          "certificate": "certificates/llptw/events/Certificates.lean"
+        },
+        "conflict": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/conflict",
+          "evidence": "evidence/llptw/conflict",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 4,
+            "covered": 0,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/conflict.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/conflict/result_proof.json",
+          "original_result_sha256": "ebd5eada76c4496c3e255c71e8d5671bbdd13abc00e53327489021bf15d2b8a0",
+          "certificate": "certificates/llptw/conflict/Certificates.lean"
+        },
+        "observed": {
+          "scope": "slice",
+          "top": "Slice",
+          "model": "model/llptw/observed",
+          "evidence": "evidence/llptw/observed",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 4,
+            "covered": 0,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/llptw/observed.f",
+          "model_module": "Slice",
+          "goals": null,
+          "result": "certificates/llptw/observed/result_proof.json",
+          "original_result_sha256": "dcaa8a93b955f9acf1e699a5dd1880ff4103021f99aa979d6d54277aa8a53180",
+          "certificate": "certificates/llptw/observed/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/llptw/spec.md",
+      "config": "reports/llptw/module_config.json",
+      "lock": "reports/llptw/spec_lock.json",
+      "report": "reports/llptw/module_result.json"
+    },
+    "pmp": {
+      "top": "PMP",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "c645589ddc58f6236d88810eb5f04be7b4f7a4e07857576ea0a971b90d0bf4bc",
+      "outcome": "incomplete",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 1,
+        "proven": 18,
+        "unresolved": 11
+      },
+      "ck_counts": {
+        "environment": 1,
+        "partial": 9,
+        "conflict": 3
+      },
+      "batches": {
+        "packed": {
+          "scope": "slice",
+          "top": "Pack",
+          "model": "model/pmp/packed",
+          "evidence": "evidence/pmp/packed",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 1,
+            "proven": 12,
+            "unresolved": 11
+          },
+          "filelist": "sources/filelists/pmp/packed.f",
+          "model_module": "Pack",
+          "goals": "evidence/pmp/packed/LeanGoals.lean",
+          "result": "certificates/pmp/packed/result_proof.json",
+          "original_result_sha256": "395aab4f6623732b31d1d190dcc0e9e0be15dbcb758ff3335d3a1db1e1332573",
+          "certificate": "certificates/pmp/packed/Certificates.lean"
+        },
+        "byte": {
+          "scope": "cone",
+          "top": "ByteCheck",
+          "model": "model/pmp/byte",
+          "evidence": "evidence/pmp/byte",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 6,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/pmp/byte.f",
+          "model_module": "ByteCheck",
+          "goals": "evidence/pmp/byte/LeanGoals.lean",
+          "result": "certificates/pmp/byte/result_proof.json",
+          "original_result_sha256": "78251157fbff18c30089b98516d0177b588f82779833ba858a40957cc62864ee"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/pmp/spec.md",
+      "config": "reports/pmp/module_config.json",
+      "lock": "reports/pmp/spec_lock.json",
+      "report": "reports/pmp/module_result.json"
+    },
+    "pmp_checker": {
+      "top": "PMPChecker",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "028348193f4ae8aa30f59d77629682735aa612aac1d7ba50f0bcc0cbc95dc686",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 10,
+        "proven": 18,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "environment": 1,
+        "counterexample": 1,
+        "partial": 10,
+        "conflict": 1
+      },
+      "batches": {
+        "vectors": {
+          "scope": "slice",
+          "top": "Monitor",
+          "model": "model/pmp_checker/vectors",
+          "evidence": "evidence/pmp_checker/vectors",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 2,
+            "covered": 10,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/pmp_checker/vectors.f",
+          "model_module": "Monitor",
+          "goals": null,
+          "result": "certificates/pmp_checker/vectors/result_proof.json",
+          "original_result_sha256": "6c67baadb24627785b33bf25e1e5930cbb74f7bb3680b15e7b55f9d7084a5506",
+          "certificate": "certificates/pmp_checker/vectors/Certificates.lean"
+        },
+        "permissions": {
+          "scope": "slice",
+          "top": "Monitor",
+          "model": "model/pmp_checker/permissions",
+          "evidence": "evidence/pmp_checker/permissions",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 15,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/pmp_checker/permissions.f",
+          "model_module": "Monitor",
+          "goals": null,
+          "result": "certificates/pmp_checker/permissions/result_proof.json",
+          "original_result_sha256": "eb7e26fed4197d2aa336c7076bb7c53fd34fa7d7c068878e5c7c30c3f802005d"
+        },
+        "indexed": {
+          "scope": "slice",
+          "top": "Monitor",
+          "model": "model/pmp_checker/indexed",
+          "evidence": "evidence/pmp_checker/indexed",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/pmp_checker/indexed.f",
+          "model_module": "Monitor",
+          "goals": null,
+          "result": "certificates/pmp_checker/indexed/result_proof.json",
+          "original_result_sha256": "5e7306533429b409c62b43ce390ee627a08312759b682eb16cf173be4c5cb44b"
+        },
+        "packed": {
+          "scope": "slice",
+          "top": "Packed",
+          "model": "model/pmp_checker/packed",
+          "evidence": "evidence/pmp_checker/packed",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/pmp_checker/packed.f",
+          "model_module": "Packed",
+          "goals": "evidence/pmp_checker/packed/LeanGoals.lean",
+          "result": "certificates/pmp_checker/packed/result_proof.json",
+          "original_result_sha256": "d38a474a869f17d0c8b517e976137b57650e3facbf993a12ca5dae3e7ba49fbd"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/pmp_checker/spec.md",
+      "config": "reports/pmp_checker/module_config.json",
+      "lock": "reports/pmp_checker/spec_lock.json",
+      "report": "reports/pmp_checker/module_result.json"
+    },
+    "ptw": {
+      "top": "PTW",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "4888582474fbd0e42b7f92e8bdec3102db036691f1613b3fa5fc9d0fab984d36",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 2,
+        "bounded_proven": 0,
+        "counterexample": 6,
+        "covered": 31,
+        "proven": 3,
+        "unresolved": 21
+      },
+      "ck_counts": {
+        "conflict": 6,
+        "partial": 4,
+        "counterexample": 3
+      },
+      "batches": {
+        "interfaces": {
+          "scope": "full",
+          "top": "PTW",
+          "model": "model/ptw/interfaces",
+          "evidence": "evidence/ptw/interfaces",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 3,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptw/interfaces.f",
+          "model_module": "PTW",
+          "goals": "evidence/ptw/interfaces/LeanGoals.lean",
+          "result": "certificates/ptw/interfaces/result_proof.json",
+          "original_result_sha256": "e83bce14352735224f0730f7e4c9449a4ebc5f0b728e4eab2cb3f23ef461dfd6"
+        },
+        "transactions": {
+          "scope": "cone",
+          "top": "PackedWalk",
+          "model": "model/ptw/transactions",
+          "evidence": "evidence/ptw/transactions",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 1,
+            "bounded_proven": 0,
+            "counterexample": 3,
+            "covered": 12,
+            "proven": 0,
+            "unresolved": 7
+          },
+          "filelist": "sources/filelists/ptw/transactions.f",
+          "model_module": "PackedWalk",
+          "goals": null,
+          "result": "certificates/ptw/transactions/result_proof.json",
+          "original_result_sha256": "292ab423a3ee26fd32d7731113ac28c28406170040acf8074e1122c9e4b8199f",
+          "certificate": "certificates/ptw/transactions/Certificates.lean"
+        },
+        "directed": {
+          "scope": "slice",
+          "top": "Directed",
+          "model": "model/ptw/directed",
+          "evidence": "evidence/ptw/directed",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 1,
+            "bounded_proven": 0,
+            "counterexample": 3,
+            "covered": 12,
+            "proven": 0,
+            "unresolved": 7
+          },
+          "filelist": "sources/filelists/ptw/directed.f",
+          "model_module": "Directed",
+          "goals": null,
+          "result": "certificates/ptw/directed/result_proof.json",
+          "original_result_sha256": "c08f0684521e0bada03b679d3b9bbf1b6af9976c2f5ba4fa18c5c4242d01a157",
+          "certificate": "certificates/ptw/directed/Certificates.lean"
+        },
+        "control": {
+          "scope": "cone",
+          "top": "Packed",
+          "model": "model/ptw/control",
+          "evidence": "evidence/ptw/control",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 7,
+            "proven": 0,
+            "unresolved": 7
+          },
+          "filelist": "sources/filelists/ptw/control.f",
+          "model_module": "Packed",
+          "goals": null,
+          "result": "certificates/ptw/control/result_proof.json",
+          "original_result_sha256": "22856c4f19499734f04d5968b95cbb8663dd860b4e0b2681be3e3bf062601584",
+          "certificate": "certificates/ptw/control/Certificates.lean"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/ptw/spec.md",
+      "config": "reports/ptw/module_config.json",
+      "lock": "reports/ptw/spec_lock.json",
+      "report": "reports/ptw/module_result.json"
+    },
+    "ptwcache": {
+      "top": "PtwCache",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "9be8305bdbb0903177899b923553ff922a34bcae2c7a7e2b5548c1fbaa51cee4",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 4,
+        "covered": 3,
+        "proven": 4,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "counterexample": 3,
+        "conflict": 5,
+        "missing": 4
+      },
+      "batches": {
+        "control": {
+          "scope": "slice",
+          "top": "Control",
+          "model": "model/ptwcache/control",
+          "evidence": "evidence/ptwcache/control",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 4,
+            "covered": 3,
+            "proven": 4,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwcache/control.f",
+          "model_module": "Control",
+          "goals": null,
+          "result": "certificates/ptwcache/control/result_proof.json",
+          "original_result_sha256": "2fa1b2e7bd710ff5b80f40ca468769ef24ff523bf8253beb0e6846610a03c8e4",
+          "certificate": "certificates/ptwcache/control/Certificates.lean"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/ptwcache/spec.md",
+      "config": "reports/ptwcache/module_config.json",
+      "lock": "reports/ptwcache/spec_lock.json",
+      "report": "reports/ptwcache/module_result.json"
+    },
+    "ptwfilter": {
+      "top": "PTWFilter",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "00a00e20f18b338882470eac1f70ceca5a2e348ed40051384b0d7a9a7cfc90f2",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 1,
+        "bounded_proven": 0,
+        "counterexample": 5,
+        "covered": 16,
+        "proven": 2,
+        "unresolved": 20
+      },
+      "ck_counts": {
+        "environment": 1,
+        "partial": 8,
+        "counterexample": 4,
+        "conflict": 3
+      },
+      "batches": {
+        "original": {
+          "scope": "full",
+          "top": "PTWFilter",
+          "model": "model/ptwfilter/original",
+          "evidence": "evidence/ptwfilter/original",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwfilter/original.f",
+          "model_module": "PTWFilter",
+          "goals": "evidence/ptwfilter/original/LeanGoals.lean",
+          "result": "certificates/ptwfilter/original/result_proof.json",
+          "original_result_sha256": "a84531fe06ad5f35148cfccb9d06d3a6a520885db43ca5146c8b82b058aa6ebd"
+        },
+        "burst": {
+          "scope": "slice",
+          "top": "PTWFilter",
+          "model": "model/ptwfilter/burst",
+          "evidence": "evidence/ptwfilter/burst",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 1,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwfilter/burst.f",
+          "model_module": "PTWFilter",
+          "goals": null,
+          "result": "certificates/ptwfilter/burst/result_proof.json",
+          "original_result_sha256": "577600074b326b345f563112a1673a52ee582dc6419dbd49aea66314a6e4c54b",
+          "certificate": "certificates/ptwfilter/burst/Certificates.lean"
+        },
+        "monitor": {
+          "scope": "slice",
+          "top": "PTWFilter",
+          "model": "model/ptwfilter/monitor",
+          "evidence": "evidence/ptwfilter/monitor",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 1,
+            "bounded_proven": 0,
+            "counterexample": 4,
+            "covered": 15,
+            "proven": 0,
+            "unresolved": 20
+          },
+          "filelist": "sources/filelists/ptwfilter/monitor.f",
+          "model_module": "PTWFilter",
+          "goals": null,
+          "result": "certificates/ptwfilter/monitor/result_proof.json",
+          "original_result_sha256": "657f5bfa29d112c09a3784e799e31108a0fb2d39be4b9923bdf6d594361e109f",
+          "certificate": "certificates/ptwfilter/monitor/Certificates.lean"
+        },
+        "credit": {
+          "scope": "cone",
+          "top": "Credit",
+          "model": "model/ptwfilter/credit",
+          "evidence": "evidence/ptwfilter/credit",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwfilter/credit.f",
+          "model_module": "Credit",
+          "goals": null,
+          "result": "certificates/ptwfilter/credit/result_proof.json",
+          "original_result_sha256": "b58d35efcd294d42e7699c1afe6baf450d3c3cad97f0fd2bb169f8fbd8a21013"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/ptwfilter/spec.md",
+      "config": "reports/ptwfilter/module_config.json",
+      "lock": "reports/ptwfilter/spec_lock.json",
+      "report": "reports/ptwfilter/module_result.json"
+    },
+    "ptwfilter_entry": {
+      "top": "PTWFilterEntry",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "e77ad2c4eb978f1dfbba53791c89f38864107edba1fc2b67817e571e06ad7df8",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 1,
+        "bounded_proven": 0,
+        "counterexample": 5,
+        "covered": 4,
+        "proven": 9,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "conflict": 3,
+        "counterexample": 5,
+        "partial": 1
+      },
+      "batches": {
+        "original": {
+          "scope": "full",
+          "top": "PTWFilterEntry",
+          "model": "model/ptwfilter_entry/original",
+          "evidence": "evidence/ptwfilter_entry/original",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 7,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwfilter_entry/original.f",
+          "model_module": "PTWFilterEntry",
+          "goals": "evidence/ptwfilter_entry/original/LeanGoals.lean",
+          "result": "certificates/ptwfilter_entry/original/result_proof.json",
+          "original_result_sha256": "b81233bdc877cb44da3e4b0da7a13d20f712c3b0615cff5e1f168b401a3294f3"
+        },
+        "monitor": {
+          "scope": "slice",
+          "top": "EntryCheck",
+          "model": "model/ptwfilter_entry/monitor",
+          "evidence": "evidence/ptwfilter_entry/monitor",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 1,
+            "bounded_proven": 0,
+            "counterexample": 5,
+            "covered": 4,
+            "proven": 2,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwfilter_entry/monitor.f",
+          "model_module": "EntryCheck",
+          "goals": null,
+          "result": "certificates/ptwfilter_entry/monitor/result_proof.json",
+          "original_result_sha256": "4b48fe2cd899291e0c6027d419c10382dd0e6fde7eebfeaf986857b6582fce68",
+          "certificate": "certificates/ptwfilter_entry/monitor/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/ptwfilter_entry/spec.md",
+      "config": "reports/ptwfilter_entry/module_config.json",
+      "lock": "reports/ptwfilter_entry/spec_lock.json",
+      "report": "reports/ptwfilter_entry/module_result.json"
+    },
+    "ptwrepeater": {
+      "top": "PTWRepeaterNB",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "5645b7b5ce08db56a1256bc6a6cfe9483c310ea37e305460330ecb764b8f5fec",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 2,
+        "bounded_proven": 0,
+        "counterexample": 3,
+        "covered": 29,
+        "proven": 7,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "conflict": 2,
+        "counterexample": 3,
+        "partial": 5
+      },
+      "batches": {
+        "core": {
+          "scope": "full",
+          "top": "PTWRepeaterNB",
+          "model": "model/ptwrepeater/core",
+          "evidence": "evidence/ptwrepeater/core",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 7,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwrepeater/core.f",
+          "model_module": "PTWRepeaterNB",
+          "goals": "evidence/ptwrepeater/core/LeanGoals.lean",
+          "result": "certificates/ptwrepeater/core/result_proof.json",
+          "original_result_sha256": "466b6d63d5de9f78182e9802e59bb8118a921da1cde5e1ca7b08c8af4e6dde12"
+        },
+        "api": {
+          "scope": "slice",
+          "top": "Protocol",
+          "model": "model/ptwrepeater/api",
+          "evidence": "evidence/ptwrepeater/api",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 2,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 2,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwrepeater/api.f",
+          "model_module": "Protocol",
+          "goals": null,
+          "result": "certificates/ptwrepeater/api/result_proof.json",
+          "original_result_sha256": "6200b9e104e564bea03073d5a2a8109c16efa6bc080c2339120e4574b18f6ff9",
+          "certificate": "certificates/ptwrepeater/api/Certificates.lean"
+        },
+        "race": {
+          "scope": "slice",
+          "top": "Race",
+          "model": "model/ptwrepeater/race",
+          "evidence": "evidence/ptwrepeater/race",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 3,
+            "covered": 27,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/ptwrepeater/race.f",
+          "model_module": "Race",
+          "goals": null,
+          "result": "certificates/ptwrepeater/race/result_proof.json",
+          "original_result_sha256": "a03dbeba956e64e8a56651e3ae6ab329c677605d36e6c1607d601f380307e83b",
+          "certificate": "certificates/ptwrepeater/race/Certificates.lean"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/ptwrepeater/spec.md",
+      "config": "reports/ptwrepeater/module_config.json",
+      "lock": "reports/ptwrepeater/spec_lock.json",
+      "report": "reports/ptwrepeater/module_result.json"
+    },
+    "tlb": {
+      "top": "TLB",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "49c8e0258c67d7fd5811abf8a8d2128b4de5ed3d0aa86ff9a9a9c445a16549d7",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 1,
+        "proven": 14,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "conflict": 11,
+        "counterexample": 1
+      },
+      "batches": {
+        "full": {
+          "scope": "full",
+          "top": "TLB",
+          "model": "model/tlb/full",
+          "evidence": "evidence/tlb/full",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 12,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/tlb/full.f",
+          "model_module": "TLB",
+          "goals": "evidence/tlb/full/LeanGoals.lean",
+          "result": "certificates/tlb/full/result_proof.json",
+          "original_result_sha256": "f250b4a1ad2c3e840a1da1ecc4b65bbd63654219620c0e31aaaeec2eec770b3a"
+        },
+        "fence": {
+          "scope": "slice",
+          "top": "FenceCase",
+          "model": "model/tlb/fence",
+          "evidence": "evidence/tlb/fence",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 1,
+            "proven": 0,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/tlb/fence.f",
+          "model_module": "FenceCase",
+          "goals": null,
+          "result": "certificates/tlb/fence/result_proof.json",
+          "original_result_sha256": "4751115a018d561d9ea0ad97429c1bc65ce94b8f7f09e1b9fe25e0600697f2d3",
+          "certificate": "certificates/tlb/fence/Certificates.lean"
+        },
+        "access": {
+          "scope": "slice",
+          "top": "TlbAccessCheck",
+          "model": "model/tlb/access",
+          "evidence": "evidence/tlb/access",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/tlb/access.f",
+          "model_module": "TlbAccessCheck",
+          "goals": "evidence/tlb/access/LeanGoals.lean",
+          "result": "certificates/tlb/access/result_proof.json",
+          "original_result_sha256": "1650483bd2595d2c03f3c7e8e6902bc46a325915bcf54944f82e3adad0aa137d"
+        },
+        "prepare": {
+          "scope": "slice",
+          "top": "TlbRequestPrepare",
+          "model": "model/tlb/prepare",
+          "evidence": "evidence/tlb/prepare",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/tlb/prepare.f",
+          "model_module": "TlbRequestPrepare",
+          "goals": "evidence/tlb/prepare/LeanGoals.lean",
+          "result": "certificates/tlb/prepare/result_proof.json",
+          "original_result_sha256": "1b3a45d56d2acb23e13c89dbd414ec53785354a1999d61a2742b2c3df9c3448b"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/tlb/spec.md",
+      "config": "reports/tlb/module_config.json",
+      "lock": "reports/tlb/spec_lock.json",
+      "report": "reports/tlb/module_result.json"
+    },
+    "tlbfa": {
+      "top": "TLBFA",
+      "spec_lock_version": "1.5.0",
+      "spec_lock_sha256": "67437beb4f3905c63d9b432fde66ea79897b8a11f8a121e615dc50ec59214584",
+      "outcome": "counterexample",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 7,
+        "proven": 3,
+        "unresolved": 3
+      },
+      "ck_counts": {
+        "conflict": 4,
+        "counterexample": 1,
+        "partial": 1
+      },
+      "batches": {
+        "transactions": {
+          "scope": "slice",
+          "top": "Check",
+          "model": "model/tlbfa/transactions",
+          "evidence": "evidence/tlbfa/transactions",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "counterexample",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 1,
+            "covered": 7,
+            "proven": 0,
+            "unresolved": 3
+          },
+          "filelist": "sources/filelists/tlbfa/transactions.f",
+          "model_module": "Check",
+          "goals": null,
+          "result": "certificates/tlbfa/transactions/result_proof.json",
+          "original_result_sha256": "fb992bd3d19dd9019b63d5f0ec74cf19656bd6f695d855fe846567b9d51fdc6a",
+          "certificate": "certificates/tlbfa/transactions/Certificates.lean"
+        },
+        "vectors": {
+          "scope": "full",
+          "top": "TLBFA",
+          "model": "model/tlbfa/vectors",
+          "evidence": "evidence/tlbfa/vectors",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "open_or_bounded",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 3,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/tlbfa/vectors.f",
+          "model_module": "TLBFA",
+          "goals": "evidence/tlbfa/vectors/LeanGoals.lean",
+          "result": "certificates/tlbfa/vectors/result_proof.json",
+          "original_result_sha256": "236a3fe7001f273da35ed49a03def8aeea45f02bdae445e28fb82b806420245b"
+        }
+      },
+      "modeling_run": "openai/gpt-6.3-astra",
+      "spec": "reports/tlbfa/spec.md",
+      "config": "reports/tlbfa/module_config.json",
+      "lock": "reports/tlbfa/spec_lock.json",
+      "report": "reports/tlbfa/module_result.json"
+    },
+    "wrapper": {
+      "top": "TlbStorageWrapper",
+      "spec_lock_version": "1.4.0",
+      "spec_lock_sha256": "813c854b098a3d9ed2344082726f1a46c2c46d86afc20450101ea9af61644dad",
+      "outcome": "incomplete",
+      "signoff": "blocked",
+      "native_counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 12,
+        "unresolved": 0
+      },
+      "ck_counts": {
+        "owner_review": 1,
+        "partial": 6,
+        "conflict": 2
+      },
+      "batches": {
+        "scenarios": {
+          "scope": "full",
+          "top": "TlbStorageWrapper",
+          "model": "model/wrapper/scenarios",
+          "evidence": "evidence/wrapper/scenarios",
+          "defines": [
+            "SYNTHESIS"
+          ],
+          "clock": "clock",
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 11,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/wrapper/scenarios.f",
+          "model_module": "TlbStorageWrapper",
+          "goals": "evidence/wrapper/scenarios/LeanGoals.lean",
+          "result": "certificates/wrapper/scenarios/result_proof.json",
+          "original_result_sha256": "91e44741b16413a77ed5166931c4a3fc8ccf7eb8998ebd720c85df8a3950c695"
+        },
+        "range": {
+          "scope": "cone",
+          "top": "Selector",
+          "model": "model/wrapper/range",
+          "evidence": "evidence/wrapper/range",
+          "defines": [],
+          "clock": null,
+          "workflow_outcome": "verified",
+          "counts": {
+            "assumption": 0,
+            "bounded_proven": 0,
+            "counterexample": 0,
+            "covered": 0,
+            "proven": 1,
+            "unresolved": 0
+          },
+          "filelist": "sources/filelists/wrapper/range.f",
+          "model_module": "Selector",
+          "goals": "evidence/wrapper/range/LeanGoals.lean",
+          "result": "certificates/wrapper/range/result_proof.json",
+          "original_result_sha256": "463507ddb7d98b2cf1828f6e20b8a106cba34f8656aa98e8ef3b42a1f469a3dc"
+        }
+      },
+      "modeling_run": "existing locked project",
+      "spec": "reports/wrapper/spec.md",
+      "config": "reports/wrapper/module_config.json",
+      "lock": "reports/wrapper/spec_lock.json",
+      "report": "reports/wrapper/module_result.json"
+    }
+  }
+}

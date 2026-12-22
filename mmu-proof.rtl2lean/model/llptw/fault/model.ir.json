@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "top": "Slice",
+  "clock": null,
+  "timebase": "global_timestep",
+  "inputs": [
+    {
+      "name": "io_hptw_resp_bits_h_resp_entry_perm_r",
+      "bits": [
+        8
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_hptw_resp_bits_h_resp_gaf",
+      "bits": [
+        6
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_hptw_resp_bits_h_resp_gpf",
+      "bits": [
+        7
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_pmp_0_resp_ld",
+      "bits": [
+        2
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_pmp_0_resp_mmio",
+      "bits": [
+        3
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_pmp_1_resp_ld",
+      "bits": [
+        4
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_pmp_1_resp_mmio",
+      "bits": [
+        5
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "outputs": [],
+  "registers": [],
+  "gates": [
+    {
+      "bit": 9,
+      "op": "not",
+      "args": [
+        "1"
+      ]
+    },
+    {
+      "bit": 13,
+      "op": "or",
+      "args": [
+        4,
+        5
+      ]
+    },
+    {
+      "bit": 15,
+      "op": "or",
+      "args": [
+        2,
+        3
+      ]
+    },
+    {
+      "bit": 17,
+      "op": "not",
+      "args": [
+        6
+      ]
+    },
+    {
+      "bit": 18,
+      "op": "not",
+      "args": [
+        8
+      ]
+    },
+    {
+      "bit": 24,
+      "op": "not",
+      "args": [
+        7
+      ]
+    },
+    {
+      "bit": 14,
+      "op": "xor",
+      "args": [
+        13,
+        13
+      ]
+    },
+    {
+      "bit": 16,
+      "op": "xor",
+      "args": [
+        15,
+        15
+      ]
+    },
+    {
+      "bit": 19,
+      "op": "and",
+      "args": [
+        17,
+        18
+      ]
+    },
+    {
+      "bit": 28,
+      "op": "and",
+      "args": [
+        8,
+        24
+      ]
+    },
+    {
+      "bit": 21,
+      "op": "or",
+      "args": [
+        14,
+        9
+      ]
+    },
+    {
+      "bit": 22,
+      "op": "or",
+      "args": [
+        16,
+        9
+      ]
+    },
+    {
+      "bit": 20,
+      "op": "or",
+      "args": [
+        19,
+        6
+      ]
+    },
+    {
+      "bit": 23,
+      "op": "and",
+      "args": [
+        28,
+        17
+      ]
+    },
+    {
+      "bit": 26,
+      "op": "not",
+      "args": [
+        21
+      ]
+    },
+    {
+      "bit": 27,
+      "op": "not",
+      "args": [
+        22
+      ]
+    },
+    {
+      "bit": 10,
+      "op": "or",
+      "args": [
+        20,
+        7
+      ]
+    },
+    {
+      "bit": 11,
+      "op": "not",
+      "args": [
+        23
+      ]
+    },
+    {
+      "bit": 29,
+      "op": "and",
+      "args": [
+        27,
+        26
+      ]
+    },
+    {
+      "bit": 12,
+      "op": "xor",
+      "args": [
+        10,
+        11
+      ]
+    },
+    {
+      "bit": 25,
+      "op": "not",
+      "args": [
+        12
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_pmp",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:12:2",
+      "end_line": 12,
+      "instance": "Slice",
+      "label": "goal_pmp",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-PMP-FAULT] Both PMP branch targets: result on fault and read on success.",
+      "statement": "goal_pmp: assert ((_state_T == ((io_pmp_0_resp_ld || io_pmp_0_resp_mmio) ? 4'd6 : 4'd4)) && (_state_T_1 == ((io_pmp_1_resp_ld || io_pmp_1_resp_mmio) ? 4'd6 : 4'd4)))",
+      "enable": "1",
+      "condition": 29
+    },
+    {
+      "id": "p1_goal_permission",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/fault/checks/check_slice.sv:14:2",
+      "end_line": 14,
+      "instance": "Slice",
+      "label": "goal_permission",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-HPTW-RESP] First response permission and fault classification.",
+      "statement": "goal_permission: assert (_GEN_221 == !(io_hptw_resp_bits_h_resp_entry_perm_r && !io_hptw_resp_bits_h_resp_gpf && !io_hptw_resp_bits_h_resp_gaf))",
+      "enable": "1",
+      "condition": 25
+    }
+  ]
+}

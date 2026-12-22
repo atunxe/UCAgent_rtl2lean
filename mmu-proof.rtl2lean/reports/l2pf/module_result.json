@@ -1,0 +1,261 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "L2TlbPrefetch",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/l2pf/outputs/L2TlbPrefetch_design_document_zh.md",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "输入有效时页号稳定且无 X",
+      "line": 280,
+      "owner": "environment",
+      "evidence": [],
+      "blocker": "二态输入无法检查采样沿稳定时间和 X/Z；原始无宏 initial 无法转换，采用 SYNTHESIS，环境需集成确认。",
+      "status": "conflict"
+    },
+    "CK-CANDIDATE": {
+      "kind": "assert",
+      "requirement": "下一拍输出载荷等于候选公式",
+      "line": 281,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-L2PF/FC-BEHAVIOR/CK-CANDIDATE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_payload",
+              "status": "proven",
+              "kind": "custom"
+            },
+            {
+              "id": "lean_goal_candidate",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-DEDUP": {
+      "kind": "assert",
+      "requirement": "历史命中不产生新有效请求",
+      "line": 282,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-L2PF/FC-BEHAVIOR/CK-DEDUP",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_dedup",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-OUTPUT-HANDSHAKE": {
+      "kind": "assert",
+      "requirement": "消费后历史写入与指针轮转正确",
+      "line": 283,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-L2PF/FC-BEHAVIOR/CK-OUTPUT-HANDSHAKE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_valid",
+              "status": "proven",
+              "kind": "custom"
+            },
+            {
+              "id": "lean_goal_pointer",
+              "status": "proven",
+              "kind": "custom"
+            },
+            {
+              "id": "lean_goal_slots",
+              "status": "proven",
+              "kind": "custom"
+            },
+            {
+              "id": "lean_goal_history",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-S2XLATE": {
+      "kind": "assert",
+      "requirement": "输出模式等于实时配置编码",
+      "line": 284,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-L2PF/FC-BEHAVIOR/CK-S2XLATE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_mode",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-FLUSH": {
+      "kind": "assert",
+      "requirement": "flush 后输出有效与历史有效位为 0",
+      "line": 285,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-L2PF/FC-RECOVERY/CK-FLUSH",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_flush",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-L2PF/FC-RECOVERY/CK-FLUSH",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p4_goal_flush_pointer",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p5_goal_flush_storage",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "P-FLUSH 第196行要求指针保持且不写入。握手与 flush 同拍时，指针和历史数据确实更新，尽管有效位清零。两条反例均已回放。",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位期间输出有效与历史有效位为 0",
+      "line": 286,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "full",
+          "path": "FG-L2PF/FC-RECOVERY/CK-RESET",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_reset",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "背压、写满与回绕可达",
+      "line": 287,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-L2PF/FC-BEHAVIOR/CK-COVER-BOUNDARY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_stall",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p1_goal_full",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p2_goal_wrap",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p3_goal_duplicate",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "no_clock_obstacle_detected",
+    "exit_code": 0,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 0，锁存器 0"
+  },
+  "batches": {
+    "full": {
+      "scope": "full",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    },
+    "monitor": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 4,
+    "proven": 10,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "monitor"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

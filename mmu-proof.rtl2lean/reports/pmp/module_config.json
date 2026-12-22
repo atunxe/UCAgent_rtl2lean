@@ -1,0 +1,14 @@
+{
+  "top":"PMP", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"PMP_compat.md", "filelist":"inputs/PMP/filelist.f",
+  "owners":{"CK-CSR-ACCEPT":"environment"},
+  "blockers":{
+    "CK-RESET":"首次回放从高复位起步，周期0 entry32 为 0 而非 0xFFF；显式 0→1 复位后回放匹配，仍需确认平台上电复位协议。",
+    "CK-PMP-MASK":"第165行的未解锁和 TOR 与第169、173、934行不一致；按未锁且新 A[1]=1 解释，待规格确认。",
+    "CK-PMA-MASK":"第219行未解锁与锁定保持冲突，按未锁且新 A[1]=1 检查。"
+  },
+  "batches":[
+    {"name":"packed","scope":"slice","lock":"packed/config_model.lock.json","inventory":"packed/config_evidence_final.json"},
+    {"name":"byte","scope":"cone","lock":"byte/config_model.lock.json","inventory":"byte/config_evidence.json"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "advisory_only": true,
+  "exit_code": 3,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/hptw/attempt-w2rs7ahi/config_evidence.json",
+  "model_ir_sha256": "0317eb69cc73a89a91feec6f98b6b99e2a784a46f8294a068015c4e1d3dc7f40",
+  "action": "检查遗漏的检查点和证据。覆盖项需要见证，未决安全断言需要原始 Lean 安全定理。",
+  "missing": [
+    "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT"
+  ],
+  "issues": [],
+  "targets": [],
+  "candidate_inventories": []
+}

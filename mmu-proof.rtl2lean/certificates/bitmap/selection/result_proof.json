@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/bitmap/build/select",
+  "top": "BitmapSelect",
+  "model_module": "BitmapSelect",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_ready.lean",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_order.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean",
+      "sha256": "9118a43b2fdcb62b4feeeb12a2f6102502f8f20854b2b4f1b11f19570e5f6293"
+    },
+    {
+      "module": "proof_select_ready",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_ready.lean",
+      "sha256": "cfd330e1e3961c80e6dc8ee6e498260d2affee81a0c2910397ca6e6e3ddd7264"
+    },
+    {
+      "module": "proof_select_order",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_order.lean",
+      "sha256": "a5a6adb8c642f029014ad18c28a7eb0e77cf0b98d0d223af40f927af48de039d"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_select_ready",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_ready.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_select_order",
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_order.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 2,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_ready",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean:5:5",
+      "end_line": 6,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_ready",
+      "description": "[FG-API/FC-REQ-CONTRACT/CK-REQ-READY] All states: ready iff an empty slot exists.",
+      "statement": "∀ (s : Model.State) (u : Model.Inputs),\n  (Model.step s u).snd.outputs.io_req_ready = 1 ↔\n    u.state_0 = 0 ∨\n      u.state_1 = 0 ∨ u.state_2 = 0 ∨ u.state_3 = 0 ∨ u.state_4 = 0 ∨ u.state_5 = 0 ∨ u.state_6 = 0 ∨ u.state_7 = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean",
+        "line": 5,
+        "column": 5,
+        "end_line": 6
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_ready",
+        "theorem": "RTL2LeanProofs.lean_goal_ready"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_ready",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 11,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_ready.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_order",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean:8:5",
+      "end_line": 18,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_order",
+      "description": "[FG-CORE/FC-RESP/CK-RESP-ORDER] All states: an unstalled completed slot wins in ascending order.",
+      "statement": "∀ (s : Model.State) (u : Model.Inputs),\n  let o := (Model.step s u).snd.outputs;\n  if u.state_0 = 6 then o.selected = 0 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n  else\n    if u.state_1 = 6 then o.selected = 1 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n    else\n      if u.state_2 = 6 then o.selected = 2 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n      else\n        if u.state_3 = 6 then o.selected = 3 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n        else\n          if u.state_4 = 6 then o.selected = 4 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n          else\n            if u.state_5 = 6 then o.selected = 5 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n            else\n              if u.state_6 = 6 then o.selected = 6 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n              else\n                if u.state_7 = 6 then o.selected = 7 ∧ (o.io_resp_valid = 1 ↔ u.wakeup_stall = 0)\n                else o.io_resp_valid = 0",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean",
+        "line": 8,
+        "column": 5,
+        "end_line": 18
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_order",
+        "theorem": "RTL2LeanProofs.lean_goal_order"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_order",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 11,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_order.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "d0c31ae384408297218085bef228402e5da0798dffc67d5b30fd8e84c450d593",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/lakefile.toml",
+      "sha256": "318f693d53333aeafb55c824c92f26e2ea7e1af06bc2b7866ecc549d5c48479c"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/manifest.json",
+      "sha256": "1b3a491fc62ef1942fd90cf0dd1c833b41f3949b40235ecacb571810dee3ce36"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/model.ir.json",
+      "sha256": "bcce06b2d2bcbb7f686563ee30e5dc6b4ebb7cb331be4fd16f62f055556029a7"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/Verification.lean",
+      "sha256": "4bd7c4fe59fc33f54488e54113ade3a842df87ca675bcf622385007eabe8e54f"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/BitmapSelect.lean",
+      "sha256": "4177f9f4b42e5e9fef57aad7f5018a7773dd4d80a2987dd382be4da1dec57cb9"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_ready": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean:5-6",
+      "description": "[FG-API/FC-REQ-CONTRACT/CK-REQ-READY] All states: ready iff an empty slot exists.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_order": {
+      "location": "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean:8-18",
+      "description": "[FG-CORE/FC-RESP/CK-RESP-ORDER] All states: an unstalled completed slot wins in ascending order.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

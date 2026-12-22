@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "workflow_version": "1.4.0",
+  "project": "@PROJECTS@/rtl2lean-verify/dtlb_load/load/compact",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-verify/dtlb_load/load/plan_functions.md",
+    "sha256": "07d4685b99c6fcc3b93d51541f5a83f3737a22e8ec6113cd4de275a3ae68bf03"
+  },
+  "top": "top_slots",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-verify/dtlb_load",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/DelayN_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/DelayN_5.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TLBFA_1.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TLB_1.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TlbAccessCheck.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TlbRequestPrepare_1.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TlbStorageWrapper_1.sv",
+    "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/slots.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/DelayN_3.sv": "8bb75aa83aa3186f514cbefec0b11aef757ae1770789d01661d6b80085e5395d",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/DelayN_5.sv": "6cc4a2285e03cb125e7ea0a50b9cdea707da4a74d20429225311edaf0d393590",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TLBFA_1.sv": "b8009f6b29e20badd4c9b7c4c937e2c3113420c2a264e593e07b171e03525fd6",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TLB_1.sv": "cd7b406fccb22919f465f17abee87cef6aa118cf59facb6507aa3152879b58e9",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TlbAccessCheck.sv": "5e6ab93e45b58508d49be1df43235012f1b9e2dbb352fc1797c6589fcf741dc8",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TlbRequestPrepare_1.sv": "e97da2c345c7f7461eb46b9809dbb035b926cea5db68abcf69494de9b80e210a",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_load/workspace/inputs/TLB_1/TlbStorageWrapper_1.sv": "2dc5a3dc7e9e160ef5ed7166ae15c4b0e1fedb8fc96ebfe073c9d1ab1ed4dcba",
+    "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/slots.sv": "3a91e145790e9496bfa8c2c797271832aa6848e6881dd630717337d8a7fdb176"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_slots",
+      "kind": "assert",
+      "label": "goal_slots",
+      "statement": "goal_slots: assert (!sampled || reset || resp == accepted)",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/slots.sv:173:3"
+    },
+    {
+      "id": "p1_goal_reset",
+      "kind": "assert",
+      "label": "goal_reset",
+      "statement": "goal_reset: assert (!reset || !resp)",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/slots.sv:175:3"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "8f0254c647f220f3355cb5367520d9d4a13d6b70c979026110780f0d7b01b23b",
+    "model.ir.json": "bb8ef6c6ac2ed4f89c7dc9185c55a28576f893878e46d08a04ff2c6ddf9c4460",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "0852d18e24d891249774ed7ed6876b2f1feda942d5ded132e070dccdb3ccc708",
+    "Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "Verification.lean": "f2bd35ff4e5c6c391ba70e0612c4f9e29d844257c73e7de4675224f7b2135da2",
+    "top_slots.lean": "dbae0b393bd90b4a1e36d92fb35f278b9b98a8a79d96728d4dc68f7af1d3a6e5"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

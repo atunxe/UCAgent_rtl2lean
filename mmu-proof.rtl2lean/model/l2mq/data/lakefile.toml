@@ -1,0 +1,6 @@
+name = "rtlmodel"
+defaultTargets = ["Model"]
+
+[[lean_lib]]
+name = "Model"
+globs = ["L2TlbMissQueue", "Runtime", "Verification", "RTL2LeanGates_0", "RTL2LeanGates_1"]

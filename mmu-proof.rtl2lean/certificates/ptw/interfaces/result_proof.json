@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full",
+  "top": "PTW",
+  "model_module": "PTW",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_address.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_identity.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_handoff.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean",
+      "sha256": "48c15591c2154bf5d3ec9d05bcfae88bf71aca074b3728df8d7f1a2e2a431d0b"
+    },
+    {
+      "module": "proof_address",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_address.lean",
+      "sha256": "1dbc51427cb74788fb1b27c92b536432af172ffb544476c2a7fcd719dbcecd87"
+    },
+    {
+      "module": "proof_identity",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_identity.lean",
+      "sha256": "757902f1d052ae103b03ea7a22a52f0f2c82b23a3021766e858c3692d7615e03"
+    },
+    {
+      "module": "proof_handoff",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_handoff.lean",
+      "sha256": "002a241042b764352217b02836d42d896aa3d410f9c0de9cd00dc37a9a81ac3b"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_address",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_address.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_identity",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_identity.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_handoff",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_handoff.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 3,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_address",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean:4:5",
+      "end_line": 4,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_address",
+      "description": "[FG-CORE/FC-PMP/CK-PMP] PMP observes the complete memory address in every state.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  (Model.settle s i).snd.io_pmp_req_bits_addr = (Model.settle s i).snd.io_mem_req_bits_addr",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean",
+        "line": 4,
+        "column": 5,
+        "end_line": 4
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_address",
+        "theorem": "RTL2LeanProofs.lean_goal_address"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_address",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_address.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_identity",
+      "index": 1,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean:6:5",
+      "end_line": 6,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_identity",
+      "description": "[FG-CORE/FC-REFILL/CK-REFILL] The response and refill agree on the transaction source and translation mode.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  let o := (Model.settle s i).snd;\n  o.io_resp_bits_source = o.io_refill_req_info_source ∧ o.io_resp_bits_s2xlate = o.io_refill_req_info_s2xlate",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean",
+        "line": 6,
+        "column": 5,
+        "end_line": 6
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_identity",
+        "theorem": "RTL2LeanProofs.lean_goal_identity"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_identity",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_identity.lean"
+        }
+      ]
+    },
+    {
+      "id": "lean_goal_handoff",
+      "index": 2,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean:8:5",
+      "end_line": 8,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_handoff",
+      "description": "[FG-CORE/FC-LLPTW/CK-LLPTW] LLPTW and refill expose the same complete request identity.",
+      "statement": "∀ (s : Model.State) (i : Model.Inputs),\n  let o := (Model.settle s i).snd;\n  o.io_llptw_bits_req_info_vpn = o.io_refill_req_info_vpn ∧\n    o.io_llptw_bits_req_info_source = o.io_refill_req_info_source ∧\n      o.io_llptw_bits_req_info_s2xlate = o.io_refill_req_info_s2xlate",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean",
+        "line": 8,
+        "column": 5,
+        "end_line": 8
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_handoff",
+        "theorem": "RTL2LeanProofs.lean_goal_handoff"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_handoff",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/evidence/proof_handoff.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "e6b89b0225d7af4b3b5572169e53ef5d76b9ca3ecd8b32ae0654edb089cf26cf",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/lakefile.toml",
+      "sha256": "9ff84c14605be81eed84a464df851bccda505caa79781535bac21678380801ba"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/manifest.json",
+      "sha256": "c7680c0c961ff05c1e8bb46d4ab85772dba1359f30223bb639a6ee6775cc18b6"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/model.ir.json",
+      "sha256": "f3c3625f5c0f589c1a0de7308ecf14758a3b31a6a0a7581ea57c2022a17a66ec"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/Runtime.lean",
+      "sha256": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/Verification.lean",
+      "sha256": "e4f21b7f2d48f9815a989b56f5f325313e2cdce49545c2ac27c01f49a5decc83"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/PTW.lean",
+      "sha256": "604b5eab164f298bcda181c47a1e06eb17390f34ba25d2be8b44b2e5fd61a97e"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/RTL2LeanGates_0.lean",
+      "sha256": "25d5135c3da6d8fd68390c5072dfd145893f2bc8da5aaaaa37bbdde060188e3f"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/RTL2LeanGates_1.lean",
+      "sha256": "de93bf136291adc6596671dac4d6e54496dc54556981225878b1255ca8e55b42"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/RTL2LeanGates_2.lean",
+      "sha256": "c40f1aba0e71dd883eaec2d863d4fcfe49072aa20e8e80762cb44d3feec363e5"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/RTL2LeanGates_3.lean",
+      "sha256": "76ccb45b1ba3926bad2375b2c50263c44e0ddeae4680391478ad8cf80b9220f5"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_address": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean:4-4",
+      "description": "[FG-CORE/FC-PMP/CK-PMP] PMP observes the complete memory address in every state.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_identity": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean:6-6",
+      "description": "[FG-CORE/FC-REFILL/CK-REFILL] The response and refill agree on the transaction source and translation mode.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    },
+    "lean_goal_handoff": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptw/attempt-nv51gkaw/build/full/LeanGoals.lean:8-8",
+      "description": "[FG-CORE/FC-LLPTW/CK-LLPTW] LLPTW and refill expose the same complete request identity.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}
