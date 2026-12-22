@@ -9,7 +9,7 @@ import tempfile
 home = Path.home()
 wf = home / ".local/bin/rtl2lean-workflow"
 version = subprocess.check_output([wf, "--version"], text=True)
-if not version.startswith("rtl2lean-workflow 1.5.1 "):
+if not version.startswith("rtl2lean-workflow 1.5.0 "):
     raise SystemExit("Install the matching workflow first")
 guide = wf.resolve().parent / "WORKFLOW_ZH.md"
 if not guide.is_file():
@@ -58,8 +58,8 @@ path in the final response. Use wf report-html <out> to regenerate a saved audit
 Report the proven count and denominator separately from original CK coverage and module signoff.
 If the audit is missing or inconsistent, describe the error and do not reuse an earlier report."""
 command_15 = new_command.replace("1.4.0", "1.5.0") + """ 验证后检查本次输出目录的 report/report_final.html，给出绝对路径、Proven 分子与分母、原规格缺口和签核状态。已有审计可以用 report-html 单独导出。"""
-targets = [(d / "SKILL.md", (prompt_15, new_prompt, prompt), prompt_15.replace("1.5.0", "1.5.1")) for d in (primary, ut, src)]
-targets += [(p, (command_15, new_command, command), command_15.replace("1.5.0", "1.5.1"))
+targets = [(d / "SKILL.md", (new_prompt, prompt), prompt_15) for d in (primary, ut, src)]
+targets += [(p, (new_command, command), command_15)
             for p in (config / "commands/rtl2lean-open.md", src / "rtl2lean-open.md")]
 updates = {}
 for path, previous, body in targets:
@@ -75,7 +75,7 @@ for path, previous, body in targets:
     end = text.index("\n---\n", 4) + 5
     updates[path] = text[:end] + "\n" + body + "\n\n" + text[end:].lstrip()
 if updates:
-    backup = Path(tempfile.mkdtemp(prefix="workflow-1.5.1-", dir=home/".local/share/rtl2lean-workflow"))
+    backup = Path(tempfile.mkdtemp(prefix="workflow-1.5.0-", dir=home/".local/share/rtl2lean-workflow"))
     print("Backup:", backup)
     for path in updates:
         saved = backup / path.relative_to(home)

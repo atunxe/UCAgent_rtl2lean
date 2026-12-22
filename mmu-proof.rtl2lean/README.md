@@ -26,5 +26,5 @@
 在仓库根目录安装好 README 指定的原生工具后运行以下命令。脚本在临时目录恢复模型依赖，按清单调用 native prove，禁用缓存和搜索，核对退出码、性质 ID、种类、逐项状态和统计。该命令只复查选定的原生批次，完整规格审计另见 reports。
 
 ```bash
-RTL2LEAN_BUILD=4b138ea python3 recheck_mmu.py bitmap monitor
+python3 recheck_mmu.py bitmap monitor
 ```

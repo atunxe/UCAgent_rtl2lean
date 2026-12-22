@@ -310,7 +310,7 @@ def render(result):
 
 def check_spec_lock(data, current):
     # 1.5 adds presentation only. Keep the original lock and compare every other field.
-    if data.get("schema") == 1 and data.get("workflow_version") in ("1.4.0", "1.5.0"):
+    if data.get("schema") == 1 and data.get("workflow_version") == "1.4.0":
         data = dict(data, workflow_version=lv.VERSION)
     lv.require_fixed(data, current)
 
