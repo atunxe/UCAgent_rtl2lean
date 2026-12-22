@@ -18,7 +18,7 @@ sys.path.insert(0, str(SCRIPTS))
 import checkpoints as ck
 import ut
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 INCLUDE = re.compile(r"\x60include\b\s*(?:\"([^\"\r\n]+)\")?")
 
 
@@ -169,7 +169,7 @@ def checked_paths(args):
 
 def check_snapshot(expected, actual):
     # Previous schema-1 locks differ only in the workflow version.
-    if expected.get("workflow_version") in ("1.2.0", "1.3.0") and expected.get("schema") == 1:
+    if expected.get("workflow_version") in ("1.2.0", "1.3.0", "1.4.0") and expected.get("schema") == 1:
         expected = dict(expected, workflow_version=VERSION)
     require_fixed(expected, actual)
 
@@ -280,6 +280,10 @@ def main(native, argv=None):
     p.add_argument("--timeout", type=int, default=300)
     from spec_audit import add_commands
     add_commands(sub)
+    from report_html import add_arguments, run_report
+    p = sub.add_parser("report-html", help="export an offline HTML report from a saved module audit")
+    add_arguments(p)
+    p.set_defaults(handler=run_report)
     args = parser.parse_args(argv)
     if getattr(args, "probe_seconds", 0) < 0:
         parser.error("--probe-seconds must be nonnegative")

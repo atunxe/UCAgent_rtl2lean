@@ -1,4 +1,4 @@
-# rtl2lean-workflow 1.4.0 使用说明
+# rtl2lean-workflow 1.5.0 使用说明
 
 在 WSL 的项目目录运行 `~/rtl2lean-20261217-4b138ea/start-opencode.sh`。已打开的 OpenCode 会话请重新启动，输入以下请求即可。
 
@@ -50,6 +50,21 @@ map 以本批完整 FG/FC/CK 路径为键，同名 CK 默认直接对应。slice
 
 lock-spec 冻结规格、RTL、映射、模型锁、计划、Lean 文件及可选波形。变更后审查差异并另建新锁。verify-spec 在新目录重跑时钟检查（配置了 clock 时）、每批无缓存 Lean 验收和已登记仿真记录的复核。最终读 module_result.json 和 module_report_zh.md，缺少结果文件按未完成处理。2 表示审计或工具错误，1 表示至少一个已核验的批次反例，3 表示证据不全、模拟冲突、时钟障碍或仍需核对。0 只代表同一个完整模型已满足机械检查，可进入人工复核。任何退出码都不自动签核。局部 workflow_result.json 的 verified 仅适用于 local_plan。
 
+## HTML 报告
+
+每次 verify-spec 保存 module_result.json 后，会在同一输出目录内生成 `report/report_final.html`。包括反例、未完成和有汇总文件的审计错误。优先给出本次报告的绝对路径。若验证在写出汇总前停止，请说明错误，不要引用旧报告。单批 verify-locked 仍使用 result_map.md 和 diagnosis_zh.md。1.4.0 的 schema 1 锁可以直接使用，其他字段仍须一致。
+
+用以下命令重新导出保存的模块审计，无须重跑 Lean。导出状态只表示报告数据是否可读取，验证结论以 module_result.json 为准。
+
+```bash
+"$wf" report-html "$run/module"
+"$wf" report-html "$run/module" --out "$run/review.html"
+```
+
+报告按批次累加证明目标，分母为 assert、live、custom，分子为其中的 proven。反例、有界和未决保留在分母，覆盖见证与假设独立计数。没有证明目标时显示横线。核对原始 CK 缺口、未处置反例、时钟和仿真结果。禁止用局部 Proven 率推断整模通过。
+
+反例表来自已记录的 Lean 见证，最多显示截至失败拍的 16 拍、24 个信号。未导出的内部信号需单独回放 RTL 核对。页面可内嵌已核对摘要的短 Lean 文件，外部原件链接需保留原目录结构。
+
 ## MMU 事务对照
 
 check-trace 支持本项目 L2TLB monitor 的 ports.json 和逐拍 [t, inputs, outputs] JSONL 或 gzip，未列出的值为零。从第 0 拍连续采样，D 无 ready，限定不交织的 64 字节读、每笔两拍 256 位。按 A 握手、source、地址、flush 和数据记录事务，检查拼接、过期回填以及 A 和端口 0 响应的严格保持。source 7 及以上的特殊路径不计入正反对照。--require-pair 需要相同 source、地址和两拍数据的正常写入与过期丢弃。WFI 可阻止新请求，已发响应仍可排空。不要把此检查当作页表参考模型、全系统活性证明或通用总线检查器。
@@ -58,7 +73,7 @@ check-trace 支持本项目 L2TLB monitor 的 ports.json 和逐拍 [t, inputs, o
 "$wf" check-trace --ports system/ports.json --require-pair --trace system/run03/normal0.jsonl.gz --trace system/run03/io_sfence_valid8.jsonl.gz --out "$run/trace"
 ```
 
-在 module.json 可选添加 `"simulations": [{"profile":"l2tlb","ports":"system/ports.json","traces":["system/run03/normal0.jsonl.gz","system/run03/io_sfence_valid8.jsonl.gz"]}]`。Wrapper 可选 `{"profile":"wrapper_a","traces":["output/extended/v5/withdraw.log"]}`，只检查连续打印窗口的 A.valid 与地址，不推断完整事务身份。仿真退出 1 表示观测到冲突，3 表示未完成或缺少对照，均阻止进入复核。将 `spec_batch` 设置为包含 l2tlb 和 l2tlbwrapper 的 RTL2Spec 批次目录。两项目回归脚本 `python3 ~/.local/share/rtl2lean-workflow/1.4.0/regress-l2.py "$run/regression" --specs "$spec_batch"` 会创建新结果，只有两个预期反例与相应仿真失败仍被识别才通过。
+在 module.json 可选添加 `"simulations": [{"profile":"l2tlb","ports":"system/ports.json","traces":["system/run03/normal0.jsonl.gz","system/run03/io_sfence_valid8.jsonl.gz"]}]`。Wrapper 可选 `{"profile":"wrapper_a","traces":["output/extended/v5/withdraw.log"]}`，只检查连续打印窗口的 A.valid 与地址，不推断完整事务身份。仿真退出 1 表示观测到冲突，3 表示未完成或缺少对照，均阻止进入复核。将 `spec_batch` 设置为包含 l2tlb 和 l2tlbwrapper 的 RTL2Spec 批次目录。两项目回归脚本 `python3 ~/.local/share/rtl2lean-workflow/1.5.0/regress-l2.py "$run/regression" --specs "$spec_batch"` 会创建新结果，只有两个预期反例与相应仿真失败仍被识别才通过。
 
 ## 单批锁定与复验
 

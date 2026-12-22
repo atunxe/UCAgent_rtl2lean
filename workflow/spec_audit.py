@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 import locked_verify as lv
 
@@ -307,10 +308,30 @@ def render(result):
     return "\n".join(lines) + "\n"
 
 
+def check_spec_lock(data, current):
+    # 1.5 adds presentation only. Keep the original lock and compare every other field.
+    if data.get("schema") == 1 and data.get("workflow_version") == "1.4.0":
+        data = dict(data, workflow_version=lv.VERSION)
+    lv.require_fixed(data, current)
+
+
+def write_results(out, result):
+    (out / "module_report_zh.md").write_text(render(result), encoding="utf-8")
+    lv.ut.write_json(out / "module_result.json", result)
+    print(result["top"], result["outcome"], result["module_signoff"], out)
+    try:
+        from report_html import export
+        export(out)
+    except Exception as err:
+        # Optional presentation must never mask a checked counterexample or an audit error.
+        print(f"HTML export failed: {err}. Retry with rtl2lean-workflow report-html {out!s}", file=sys.stderr)
+    return result["exit_code"]
+
+
 def verify(args, native):
     data = lv.read(args.lock)
     config = Path(data["config"])
-    lv.require_fixed(data, snapshot(config))
+    check_spec_lock(data, snapshot(config))
     out = args.out.resolve()
     if any(out.is_relative_to(Path(b["model"]).resolve()) for b in data["batches"].values()):
         raise ValueError("spec output must be outside all model directories")
@@ -360,9 +381,5 @@ def verify(args, native):
                          paired_refill=report.get("pair"),
                          cycles=[i["cycle"] for i in issues], detail=detail,
                          report=f"{folder.name}/trace_result.json"))
-    lv.require_fixed(data, snapshot(config))
-    result = evaluate(data, results, sims, clock_check)
-    (out / "module_report_zh.md").write_text(render(result), encoding="utf-8")
-    lv.ut.write_json(out / "module_result.json", result)
-    print(result["top"], result["outcome"], result["module_signoff"], out)
-    return result["exit_code"]
+    check_spec_lock(data, snapshot(config))
+    return write_results(out, evaluate(data, results, sims, clock_check))

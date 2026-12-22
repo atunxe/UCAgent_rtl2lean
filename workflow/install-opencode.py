@@ -9,7 +9,7 @@ import tempfile
 home = Path.home()
 wf = home / ".local/bin/rtl2lean-workflow"
 version = subprocess.check_output([wf, "--version"], text=True)
-if not version.startswith("rtl2lean-workflow 1.4.0 "):
+if not version.startswith("rtl2lean-workflow 1.5.0 "):
     raise SystemExit("Install the matching workflow first")
 guide = wf.resolve().parent / "WORKFLOW_ZH.md"
 if not guide.is_file():
@@ -51,14 +51,23 @@ module_result.json and module_report_zh.md as final status. Local verified, simu
 never establish module signoff. If the original spec or mapping is unavailable, report incomplete
 scope and list the missing inputs. Do not synthesize a smaller spec from the local proof plan."""
 new_command = """先确认 `~/.local/bin/rtl2lean-workflow --version`，按 `~/.local/share/rtl2lean-workflow/1.4.0/WORKFLOW_ZH.md` 操作。模块验证从原规格和完整 RTL 开始，执行 clock-preflight，按批 lock-model、verify-locked，再用 lock-spec 和 verify-spec 汇总。以 module_result.json 为准，单批通过不可签核整模块。保留反例、环境责任、仿真冲突和缺口。快捷回归保持原用法。"""
-targets = [(d / "SKILL.md", prompt, new_prompt) for d in (primary, ut, src)]
-targets += [(p, command, new_command) for p in (config / "commands/rtl2lean-open.md", src / "rtl2lean-open.md")]
+prompt_15 = new_prompt.replace("1.4.0", "1.5.0") + """
+
+After verify-spec, inspect <out>/report/report_final.html even on nonzero exit. Include its absolute
+path in the final response. Use wf report-html <out> to regenerate a saved audit without rerunning Lean.
+Report the proven count and denominator separately from original CK coverage and module signoff.
+If the audit is missing or inconsistent, describe the error and do not reuse an earlier report."""
+command_15 = new_command.replace("1.4.0", "1.5.0") + """ 验证后检查本次输出目录的 report/report_final.html，给出绝对路径、Proven 分子与分母、原规格缺口和签核状态。已有审计可以用 report-html 单独导出。"""
+targets = [(d / "SKILL.md", (new_prompt, prompt), prompt_15) for d in (primary, ut, src)]
+targets += [(p, (new_command, command), command_15)
+            for p in (config / "commands/rtl2lean-open.md", src / "rtl2lean-open.md")]
 updates = {}
-for path, old, body in targets:
+for path, previous, body in targets:
     text = path.read_text(encoding="utf-8")
     if body in text:
         continue
-    if not path.is_symlink() and text.count(old) == 1:
+    old = next((s for s in previous if text.count(s) == 1), None)
+    if old and not path.is_symlink():
         updates[path] = text.replace(old, body)
         continue
     if path.is_symlink() or "WORKFLOW_ZH.md" in text or not text.startswith("---\n"):
@@ -66,7 +75,7 @@ for path, old, body in targets:
     end = text.index("\n---\n", 4) + 5
     updates[path] = text[:end] + "\n" + body + "\n\n" + text[end:].lstrip()
 if updates:
-    backup = Path(tempfile.mkdtemp(prefix="workflow-1.4.0-", dir=home/".local/share/rtl2lean-workflow"))
+    backup = Path(tempfile.mkdtemp(prefix="workflow-1.5.0-", dir=home/".local/share/rtl2lean-workflow"))
     print("Backup:", backup)
     for path in updates:
         saved = backup / path.relative_to(home)
