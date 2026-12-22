@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access",
+  "top": "TlbAccessCheck",
+  "model_module": "TlbAccessCheck",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/LeanGoals.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/checks/access/proof_goal_fetch.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/LeanGoals.lean",
+      "sha256": "c028e4772f563a0079f0f93486511bede0a55036510c9efb808188dca0d86e57"
+    },
+    {
+      "module": "proof_goal_fetch",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/checks/access/proof_goal_fetch.lean",
+      "sha256": "837d756f170a706d4b60d9a902dc2656bf501bde9d077e68124d98602868fe8e"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "LeanGoals",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/LeanGoals.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_goal_fetch",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/checks/access/proof_goal_fetch.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 1,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "lean_goal_fetch",
+      "index": 0,
+      "kind": "custom",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/LeanGoals.lean:5:5",
+      "end_line": 17,
+      "instance": "RTL2LeanGoals",
+      "label": "goal_fetch",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Arbitrary instruction fetch: stage eligibility, AF priority, U/S, execute and accessed permissions, fake and nonleaf PTEs.",
+      "statement": "∀ (i : Model.Inputs),\n  i.io_in_info_cmd = 2 →\n    i.io_in_info_ifetch = 1 →\n      let o := (Model.step Model.initialState i).snd.outputs;\n      let s1 := i.io_in_info_s2xlate != 2;\n      let s2 := i.io_in_info_s2xlate.getLsbD 1;\n      let en := i.io_in_info_translateEnable == 1;\n      let af := en && (s1 && i.io_in_perm_af == 1 || s2 && i.io_in_gPerm_af == 1);\n      let special :=\n        i.io_in_perm_af == 0 && i.io_in_perm_pf == 0 &&\n          if (i.io_in_perm_v == 0) = true then s1\n          else i.io_in_perm_r == 0 && i.io_in_perm_w == 0 && i.io_in_perm_x == 0;\n      let priv := i.io_in_info_mode == 0 && i.io_in_perm_u == 0 || i.io_in_info_mode == 1 && i.io_in_perm_u == 1;\n      let pf :=\n        en && s1 && !af && !special && (priv || i.io_in_perm_pf == 1 || i.io_in_perm_a == 0 || i.io_in_perm_x == 0);\n      let gp := en && s2 && !af && !pf && (i.io_in_gPerm_pf == 1 || i.io_in_gPerm_a == 0 || i.io_in_gPerm_x == 0);\n      o.io_out_excp_pf_instr = BitVec.ofBool pf ∧\n        o.io_out_excp_gpf_instr = BitVec.ofBool gp ∧\n          o.io_out_excp_af_instr = BitVec.ofBool af ∧ o.io_out_isForVSnonLeafPTE = BitVec.ofBool special",
+      "origin": "lean",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/LeanGoals.lean",
+        "line": 5,
+        "column": 5,
+        "end_line": 17
+      },
+      "lean": {
+        "import": "LeanGoals",
+        "statement": "RTL2LeanGoals.goal_fetch",
+        "theorem": "RTL2LeanProofs.lean_goal_fetch"
+      },
+      "scope": "lean_proposition",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.lean_goal_fetch",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 7,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/checks/access/proof_goal_fetch.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "cbc60a29da62c571b0bf2a9b32025c8aae9dab3d1803de860325c9abcdd9282c",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/lakefile.toml",
+      "sha256": "47733d75fa2231257d72972b80fba6e8792df07a0068044ea1c8df5302030135"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/manifest.json",
+      "sha256": "582c337c4062ea5beb3e58214027fa72d18999e521a3c273cc6c05eecbee2878"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/model.ir.json",
+      "sha256": "23ab593393aa35eddd6cc7f9e9ff33b309f7048915684195f1177c2eaebf762a"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/Verification.lean",
+      "sha256": "7ddd12148b300b67428b232adb40e73fa5e4d80b4e3d28fb0f187db5c3f95cca"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/TlbAccessCheck.lean",
+      "sha256": "7b23174b2caa38f347d68aa371b6a798145c63a81fee54174db0e03ba27eda27"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 0,
+    "required": 0
+  },
+  "property_links": {
+    "lean_goal_fetch": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/build/access/LeanGoals.lean:5-17",
+      "description": "[FG-CORE/FC-FAULT/CK-FAULT] Arbitrary instruction fetch: stage eligibility, AF priority, U/S, execute and accessed permissions, fake and nonleaf PTEs.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "not_required",
+      "evidence": {
+        "kind": "lean_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "lean_only_goal",
+      "pytest_detail": "This proposition is checked by Lean."
+    }
+  }
+}

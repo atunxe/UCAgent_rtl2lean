@@ -1,0 +1,3 @@
+  error [rtl_lowering_failed] 
+    cannot lower RTL: cannot establish independence from undefined netlist bits (Z3: sat)
+    Next step: Check the source location and error. For formal syntax, use the forms accepted by the built-in Yosys frontend.

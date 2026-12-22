@@ -1,0 +1,91 @@
+{
+  "top": "TLB_2",
+  "spec_lock_version": "1.4.0",
+  "spec_lock_sha256": "327e3920dea8d0b05c0763bf986e5854c9c3bf76412ed0b26293227f4771bff8",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 0,
+    "proven": 5,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "environment": 1,
+    "conflict": 3,
+    "counterexample": 2,
+    "missing": 5
+  },
+  "modeling_run": "existing locked project",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.4.0",
+  "original_spec_lock_sha256": "327e3920dea8d0b05c0763bf986e5854c9c3bf76412ed0b26293227f4771bff8",
+  "format": "MMU source review v1",
+  "component": "dtlb_store",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "outputs",
+  "groups": {
+    "outputs": {
+      "scope": "cone",
+      "top": "top_store",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 5,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/outputs.f",
+      "model_module": "top_store",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/outputs/result_proof.json",
+      "original_result_sha256": "ff4a79179cc999a90e98c3a05546ce698c0831207ce89d471ad0c6e798c99b5a",
+      "goal_origin": "derived_rtl_index"
+    },
+    "strict": {
+      "scope": "slice",
+      "top": "top_repro",
+      "model": "model/strict",
+      "evidence": "evidence/strict",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 0,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/strict.f",
+      "model_module": "top_repro",
+      "goals": "evidence/strict/LeanGoals.lean",
+      "result": "certificates/strict/result_proof.json",
+      "original_result_sha256": "edbd2623f99d91441e87b0624b809212fe5892161cc4e1746474767734084317",
+      "certificate": "certificates/strict/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "existing_locked_project",
+  "original_model_provider": null
+}

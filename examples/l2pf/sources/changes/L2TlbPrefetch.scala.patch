@@ -1,0 +1,24 @@
+--- a/src/main/scala/xiangshan/cache/mmu/L2TlbPrefetch.scala
++++ b/src/main/scala/xiangshan/cache/mmu/L2TlbPrefetch.scala
+@@ -43,8 +43,10 @@
+ 
+   val flush = io.sfence.valid || io.csr.satp.changed || io.csr.vsatp.changed || io.csr.hgatp.changed || io.csr.priv.virt_changed
+   val next_line = get_next_line(io.in.bits.vpn)
+-  val next_req = RegEnable(next_line, io.in.valid)
+-  val input_valid = io.in.valid && !flush && !already_have(next_line)
++  val next_req = Reg(UInt(vpnLen.W))
++  val sent_same_line = io.out.fire && dup(next_req, next_line)
++  val input_valid = io.in.valid && !flush && !already_have(next_line) && !sent_same_line
++  when (input_valid) { next_req := next_line }
+   val v = ValidHold(input_valid, io.out.fire, flush)
+   val s2xlate = Wire(UInt(2.W))
+   s2xlate := MuxCase(noS2xlate, Seq(
+@@ -63,7 +65,7 @@
+   io.out.bits.isLLptw := false.B
+   io.out.bits.hptwId := DontCare
+ 
+-  when (io.out.fire) {
++  when (io.out.fire && !flush) {
+     old_v(old_index) := true.B
+     old_reqs(old_index) := next_req
+     old_index := Mux((old_index === (OldRecordSize-1).U), 0.U, old_index + 1.U)

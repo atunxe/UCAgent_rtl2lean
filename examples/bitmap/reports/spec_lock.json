@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "config": "@PROJECTS@/rtl2lean-verify/bitmap/module.json",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/outputs_v2/Bitmap_design_document_zh.md",
+  "clock_check": {
+    "filelist": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/filelist.f",
+    "clock": "clock",
+    "defines": [
+      "SYNTHESIS"
+    ]
+  },
+  "simulations": [],
+  "top": "Bitmap",
+  "rows": {
+    "CK-REQ-READY": {
+      "kind": "assume",
+      "requirement": "`req.ready` 与空闲槽存在性一致",
+      "line": 397,
+      "owner": "dut"
+    },
+    "CK-REQ-ACCEPT": {
+      "kind": "assert",
+      "requirement": "接受记录字段等于输入组合",
+      "line": 398,
+      "owner": "dut"
+    },
+    "CK-PMP-FAULT": {
+      "kind": "assert",
+      "requirement": "访问错误写回对应记录",
+      "line": 399,
+      "owner": "dut"
+    },
+    "CK-CACHE-HIT": {
+      "kind": "assert",
+      "requirement": "命中响应形成对应结果",
+      "line": 400,
+      "owner": "dut"
+    },
+    "CK-CACHE-MISS": {
+      "kind": "assert",
+      "requirement": "未命中转入内存读",
+      "line": 401,
+      "owner": "dut"
+    },
+    "CK-MEM-ADDR-ID": {
+      "kind": "assert",
+      "requirement": "内存地址与编号符合公式",
+      "line": 402,
+      "owner": "dut"
+    },
+    "CK-MEM-RESP-DATA": {
+      "kind": "assert",
+      "requirement": "响应提取符合 PPN 低位",
+      "line": 403,
+      "owner": "dut"
+    },
+    "CK-DUP-MERGE": {
+      "kind": "assert",
+      "requirement": "合并请求共享一次内存读",
+      "line": 404,
+      "owner": "dut"
+    },
+    "CK-RESP-ORDER": {
+      "kind": "assert",
+      "requirement": "结果按记录序号输出",
+      "line": 405,
+      "owner": "dut"
+    },
+    "CK-RESP-PAYLOAD": {
+      "kind": "assert",
+      "requirement": "背压期间负载保持",
+      "line": 406,
+      "owner": "dut"
+    },
+    "CK-REFILL": {
+      "kind": "assert",
+      "requirement": "refill 与未命中结果同拍一致",
+      "line": 407,
+      "owner": "dut"
+    },
+    "CK-WAKEUP-QUALIFY": {
+      "kind": "assert",
+      "requirement": "仅合格请求产生唤醒",
+      "line": 408,
+      "owner": "dut"
+    },
+    "CK-WAKEUP-HOLD": {
+      "kind": "assert",
+      "requirement": "未接受唤醒保持并抑制结果",
+      "line": 409,
+      "owner": "dut"
+    },
+    "CK-FLUSH-CLEAR": {
+      "kind": "assert",
+      "requirement": "flush 后请求输出无效且记录清空",
+      "line": 410,
+      "owner": "dut"
+    },
+    "CK-RESET-CLEAR": {
+      "kind": "assert",
+      "requirement": "复位后全空闲且输出无效",
+      "line": 411,
+      "owner": "dut"
+    },
+    "CK-CFG-BMA": {
+      "kind": "assert",
+      "requirement": "地址与 mask 随配置实时变化",
+      "line": 412,
+      "owner": "dut"
+    },
+    "CK-COVER-FULL": {
+      "kind": "cover",
+      "requirement": "8 槽全占用可达",
+      "line": 413,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "original": {
+      "lock": "@PROJECTS@/rtl2lean-verify/bitmap/original.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/bitmap/original_inventory.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/bitmap/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/bitmap/build/original",
+      "scope": "full",
+      "links": {
+        "FG-API/FC-CONFIG/CK-CFG-BMA": "CK-CFG-BMA",
+        "FG-API/FC-PMP/CK-PMP-FAULT": "CK-PMP-FAULT",
+        "FG-API/FC-REQ-CONTRACT/CK-REQ-READY": "CK-REQ-READY",
+        "FG-API/FC-REQ-CONTRACT/CK-REQ-ACCEPT": "CK-REQ-ACCEPT",
+        "FG-CORE/FC-CACHE/CK-CACHE-HIT": "CK-CACHE-HIT",
+        "FG-CORE/FC-CACHE/CK-CACHE-MISS": "CK-CACHE-MISS",
+        "FG-CORE/FC-DUP/CK-DUP-MERGE": "CK-DUP-MERGE",
+        "FG-CORE/FC-MEM/CK-MEM-ADDR-ID": "CK-MEM-ADDR-ID",
+        "FG-CORE/FC-MEM/CK-MEM-RESP-DATA": "CK-MEM-RESP-DATA",
+        "FG-CORE/FC-RESP/CK-RESP-ORDER": "CK-RESP-ORDER",
+        "FG-CORE/FC-RESP/CK-RESP-PAYLOAD": "CK-RESP-PAYLOAD",
+        "FG-CORE/FC-RESP/CK-REFILL": "CK-REFILL",
+        "FG-CORE/FC-WAKEUP/CK-WAKEUP-QUALIFY": "CK-WAKEUP-QUALIFY",
+        "FG-CORE/FC-WAKEUP/CK-WAKEUP-HOLD": "CK-WAKEUP-HOLD",
+        "FG-RECOVERY/FC-RECOVERY/CK-FLUSH-CLEAR": "CK-FLUSH-CLEAR",
+        "FG-RECOVERY/FC-RECOVERY/CK-RESET-CLEAR": "CK-RESET-CLEAR"
+      }
+    },
+    "selection": {
+      "lock": "@PROJECTS@/rtl2lean-verify/bitmap/select.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/bitmap/select_inventory.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/bitmap/select_plan.md",
+      "model": "@PROJECTS@/rtl2lean-verify/bitmap/build/select",
+      "scope": "slice",
+      "links": {
+        "FG-API/FC-REQ-CONTRACT/CK-REQ-READY": "CK-REQ-READY",
+        "FG-CORE/FC-RESP/CK-RESP-ORDER": "CK-RESP-ORDER"
+      }
+    },
+    "monitor": {
+      "lock": "@PROJECTS@/rtl2lean-verify/bitmap/monitor.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/bitmap/monitor_inventory.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/bitmap/monitor_plan.md",
+      "model": "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor",
+      "scope": "slice",
+      "links": {
+        "FG-CORE/FC-RESP/CK-RESP-PAYLOAD": "CK-RESP-PAYLOAD",
+        "FG-API/FC-REQ-CONTRACT/CK-COVER-FULL": "CK-COVER-FULL"
+      }
+    }
+  },
+  "blockers": {
+    "CK-REQ-READY": "任意槽状态的组合等价已在切片证明，整模仅检查从空到满。",
+    "CK-REQ-ACCEPT": "按可观察地址、标签和结果检查，未逐字段证明任意分配槽。",
+    "CK-PMP-FAULT": "三类访问错误及跨槽同时命中为定向场景；尚未证明所有竞争。",
+    "CK-CACHE-HIT": "八槽逆序返回为定向场景，未覆盖任意乱序和数据组合。",
+    "CK-CACHE-MISS": "单笔定向，未证明任意并发未命中。",
+    "CK-MEM-ADDR-ID": "八个 ID 与两种基址为样本，未证明任意地址。",
+    "CK-MEM-RESP-DATA": "八个字及字节索引为定向样本，非任意 512 位数据。",
+    "CK-DUP-MERGE": "发出、等待、返回三种合并时机，未证明任意多路合并。",
+    "CK-RESP-ORDER": "组合选择器切片已证；整模按拍重选与背压保持冲突。",
+    "CK-RESP-PAYLOAD": "已核验反例：第5拍唤醒阻塞导致 valid 撤销；第8拍低序号抢占导致 ID 6 变 3。均无 flush。",
+    "CK-REFILL": "仅检查定向命中、未命中；PMP 错误也会伴随 refill，需明确预期。",
+    "CK-WAKEUP-QUALIFY": "只检查代表性属性组合及负载。",
+    "CK-WAKEUP-HOLD": "保持与恢复为定向检查，需裁定与响应严格保持的冲突。",
+    "CK-FLUSH-CLEAR": "五类 flush 定向检查；挂起唤醒跨 flush 保留，同编号复用待核对。",
+    "CK-RESET-CLEAR": "只检查采样沿复位后恢复，没有任意异步相位证明。",
+    "CK-CFG-BMA": "有稳定基址样本和超出稳定约束的变化测试，未证明任意 mask 仲裁。"
+  },
+  "hashes": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Arbiter8_bitmapCacheReqBundle.sv": "85730ddfa5ec8d42f11cb9f0f1c264c6a6559e14935f1ca9357092f3f0b9a573",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/Bitmap.sv": "18fe08dc7d700880d03901aa4a56abca0f4d03238e631266671e08a09cd0570e",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/RRArbiterInit.sv": "add4fe95dc0e2c82f63d529d27aee254ce915448d3e976160fccdbdbc73b6a0b",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/filelist.f": "b0beb00c9844b52cbde47f88fc260784605a8bb4d47727415ef8534d7adb2a87",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/outputs_v2/Bitmap_design_document_zh.md": "e83bc65edcd08ee59d22eb3c993c6a4e430dcf7d6ac30f41c6324c97bac3abb0",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/BitmapMonitor.lean": "6b6d7b89833e17088cdc970549114408ee8df320c96041738755e72dc5181308",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/RTL2LeanGates_0.lean": "4c3e485a0e8b03734e50f9c944e203d84516c43b9cb75ae7555e4527f51d2c96",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/RTL2LeanGates_1.lean": "5c1b8fc1f25980de8e20f324c14616e2eff08456d399569f68a0bf52532bfd57",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/RTL2LeanGates_2.lean": "bc51b0bb8a8d392057c6cc3266f378901b4cd18f09ac5b7a07d1dcb72b5cd245",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/RTL2LeanGates_3.lean": "1bb39fd42443e2b1503775097098b81ff02eda8b2a56f5bfb4be0e11c55b145b",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/RTL2LeanGates_4.lean": "fe37a9031773901ca6a1a4f787053c1d0c312db9f2265a8dd21611bb9c574b9c",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/RTL2LeanGates_5.lean": "6bcd84a0e671738d46fb4da0d0f5d68d0d6d32b3b032269f190a8806148e7135",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/Verification.lean": "7fb5c77413886e5386f06307fd568cfdc36e62d1232adc722bd818bdf585319d",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/lakefile.toml": "31f8165e18fb9a1f9c0769a71ebb627450e3af1a388452c11c5d78f6f90480bb",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/manifest.json": "39707016a182fdfa1a0adf419cb62eb8a8d3a302a346d8630cb80d2399cb26f3",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/monitor/model.ir.json": "0b535e3528ee889d621593d76ad64b737ce90057713a74bda63b1ef17c35d8ad",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/Bitmap.lean": "9c8f99ee95d184638f9ee790eacca0505637afc1435a66e05a19450aeeda6a06",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/LeanGoals.lean": "634db99f5b16ef5a94d52b71f3466033e2ea6a35b544b5bf07cef2ac96af67c3",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_0.lean": "dfc0571ff1605275f3c5665c91f98524148a5bb2b0b780bbc9add71164547a83",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_1.lean": "6d04d1005942367656793fab7ee27d28f5280229df84a32d88dd802ad229321b",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_2.lean": "4e1b6203613f2fa7628f62d7e11f5239ff8edd65017643f0378ef0cf7a8ae87b",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_3.lean": "234f43bf9834777149029f2daaf7980d56d2802a96d5a417bd4a434b18f7c325",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_4.lean": "9334cb473c4561f262ba90c6908e9cf2b01792c3c91602363059a75d8ecd978f",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/RTL2LeanGates_5.lean": "8d31efeac08e315265193d176fa0b28627aee0a72a75c742f3017e9096867f9e",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/Verification.lean": "3ae299a5b3c60828943fd3c8330c294e6fcf2912eede325fc8a50554764ec33b",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/lakefile.toml": "bb0081a453f440622a411ddc7dc030bde4f31bb506aa86ef7fd3e1b4831f587c",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/manifest.json": "ff51d8f38a101307d2d855bcdd27962b03b380ab2396d63e242d67bb35051b01",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/original/model.ir.json": "95bb9d22a83f80f00c14e7c1206cce885ea97e2ef30e996397ae7e03a87912e8",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/BitmapSelect.lean": "4177f9f4b42e5e9fef57aad7f5018a7773dd4d80a2987dd382be4da1dec57cb9",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/LeanGoals.lean": "9118a43b2fdcb62b4feeeb12a2f6102502f8f20854b2b4f1b11f19570e5f6293",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/Verification.lean": "4bd7c4fe59fc33f54488e54113ade3a842df87ca675bcf622385007eabe8e54f",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/lakefile.toml": "318f693d53333aeafb55c824c92f26e2ea7e1af06bc2b7866ecc549d5c48479c",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/manifest.json": "1b3a491fc62ef1942fd90cf0dd1c833b41f3949b40235ecacb571810dee3ce36",
+    "@PROJECTS@/rtl2lean-verify/bitmap/build/select/model.ir.json": "bcce06b2d2bcbb7f686563ee30e5dc6b4ebb7cb331be4fd16f62f055556029a7",
+    "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_monitor.sv": "ea22e5463f5b9940bddfc6959370a66a772b6d06b8f66e1152072c1f9741b75a",
+    "@PROJECTS@/rtl2lean-verify/bitmap/checks/check_select.sv": "bf6027c5027254c47a74f433a0db484a6a7e4ab46b968b964247dc2b872ce624",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_goal_full.lean": "5f5d8df3fd28a6431c80d727ee0e725fe92738d94232ac4285b9c676e8413816",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_goal_keep_bits.lean": "6fb543af8073d2802b664cc936938a08e7dbdd0a299a10f7aec753f2ee7c1f55",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_goal_keep_valid.lean": "aba738f6225754f11385c8a48050e41f653dc7ecc2e2223165e960ee1d3f7722",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_hit.lean": "70dcd40ac6f3ff64fd1e13c4f13359a6e99d941cdb1c1a20cdd7a53c0652bd8e",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cache_miss.lean": "86adaab9133401dba3b7812797d7809c8843143397de60a7e8f02c9d88f00521",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_cfg_bma.lean": "224ac566806b96f52ce769babc46c98a514f86fe0ec093e095661cd9d339e70d",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_dup_merge.lean": "db6e877c90223c3d011eea4e5e0c297ef8d3dab31a5485bae8a0e23cccf0e8a8",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_flush_clear.lean": "a124395b66845bbe72708fef4646124eed1f1b6721b28f3f7ec1bb97bb266d6f",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_addr_id.lean": "1813d6e366c10b4bd63bd2ded1d2306ae99eefa21ef214ff57d63f142d2a318d",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_mem_resp_data.lean": "faaf7d96d458da3e54d38faa0f9c871d67c931227e727bd018a68417328b9406",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_pmp_fault.lean": "fef92faf99686cabf5c1dd567f70ad93909ef308f5e65163469d9dc8cc8c8be7",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_refill.lean": "f25a0a16364fc744505b161061019951d2e0a0ed5bb08b0ccc807765b78550b6",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_accept.lean": "94290a6ce5b4ef5e553eeb9f0c8813b77a0ae541018186a774423b1c798a7ce0",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_req_ready.lean": "c24c5bd9a3087aa56708e518793f8929f4887230e13a077f44e3ba9c178d014e",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_reset_clear.lean": "7198bf61e483a8c09d9c853c0be44f2d4e835b7931170262cd4cca1af1fa17e7",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_order.lean": "63f84ebb8c56fe19e21dee70bc51776087c98f6f9eb926eb5f40d906a2170d95",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_resp_payload.lean": "9de03bcaaf761c71368b04e1c2dd02fbe27c1ae45b7db619dc0d5290d813b5c5",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_hold.lean": "5f782b0a276f6e2abed63ac29090eab3f3dabee57fc08fb41d09c0b7f29cbcd3",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_lean_goal_wakeup_qualify.lean": "5443ebe65d7484ad5df9069b76f7be7119bf79c88de446f1824aad51a0a6f02c",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_order.lean": "a5a6adb8c642f029014ad18c28a7eb0e77cf0b98d0d223af40f927af48de039d",
+    "@PROJECTS@/rtl2lean-verify/bitmap/evidence/proof_select_ready.lean": "cfd330e1e3961c80e6dc8ee6e498260d2affee81a0c2910397ca6e6e3ddd7264",
+    "@PROJECTS@/rtl2lean-verify/bitmap/module.json": "5cd99efcae5684e08af9d2b1baaa38540485aed001ece9dd95051edc252e5df3",
+    "@PROJECTS@/rtl2lean-verify/bitmap/monitor.lock.json": "5e81d08a2bab0c498993a7022fe0dd09fa34ab4ba055667bfb050c25448c4705",
+    "@PROJECTS@/rtl2lean-verify/bitmap/monitor_inventory.json": "f9e9c88c04804de1e82c6896fc193077aad0dc79ac9223e9c6f368bcb2e40af5",
+    "@PROJECTS@/rtl2lean-verify/bitmap/monitor_plan.md": "85e9c5bb4f09a950a779345a9effdaed48a038754b85f1887b9026569835dab6",
+    "@PROJECTS@/rtl2lean-verify/bitmap/original.lock.json": "e7773117afdb4e1020fc8b85b3e0c3c836f6588a18246eab9a7ebe4c9a1a5f60",
+    "@PROJECTS@/rtl2lean-verify/bitmap/original_inventory.json": "038b5282147b5f3351e9bd7d2d50de855ca96a383f6eb3dda7798fef71206527",
+    "@PROJECTS@/rtl2lean-verify/bitmap/plan_functions.md": "d6f9093734c2e9a245421fb51a61838adf1058aec76bae261f9c7a001b91abe6",
+    "@PROJECTS@/rtl2lean-verify/bitmap/select.lock.json": "f75269f5e20a0215f77972cb51701abe48a826dfc325f890b026f6e2a6ce170c",
+    "@PROJECTS@/rtl2lean-verify/bitmap/select_inventory.json": "c5554ab9cbd5a5f5d1dc0ec8f858db032669e5e0e8f2440b561b2207c74fb60b",
+    "@PROJECTS@/rtl2lean-verify/bitmap/select_plan.md": "911c35e4c16f7bcd60db0f7e404d0509160df7fe3063cf503569932a8254f416"
+  }
+}

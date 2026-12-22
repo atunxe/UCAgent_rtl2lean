@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/build/checked",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/plan_functions_v2.md",
+    "sha256": "60cf34402791d40a9de95c638ddf7b77c99a0360f3c37ebd874ef1330634a455"
+  },
+  "top": "PTWFilter",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8",
+  "sources": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv": "e37884910e9100bd741e90e35909f08aad0510adf0efd3b97f004cbaeb64c6ec",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv": "2974e300874a9b0873745582b8d995a81907d274866b97e143ae7787ee21ed25"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_env_hold",
+      "kind": "assume",
+      "label": "env_hold",
+      "statement": "env_hold: assume property (!stalled || reset || (io_tlb_req_0_valid && incoming==saved))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1805:1"
+    },
+    {
+      "id": "p1_goal_credit",
+      "kind": "assert",
+      "label": "goal_credit",
+      "statement": "goal_credit: assert property (io_tlb_req_0_ready == (counter<=7 || (counter==8 && !io_tlb_req_0_valid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1807:1"
+    },
+    {
+      "id": "p2_goal_payload",
+      "kind": "assert",
+      "label": "goal_payload",
+      "statement": "goal_payload: assert property (!run || !wrote || stored==queued)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1809:1"
+    },
+    {
+      "id": "p3_goal_no_duplicate",
+      "kind": "assert",
+      "label": "goal_no_duplicate",
+      "statement": "goal_no_duplicate: assert property (!run || !dup || !do_enq)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1811:1"
+    },
+    {
+      "id": "p4_goal_head",
+      "kind": "assert",
+      "label": "goal_head",
+      "statement": "goal_head: assert property (!run || (io_ptw_req_0_valid == (vv[issPtr] && (issPtr!=enqPtr || mayFullIss) && inflight_counter!=8 && !issue_filtered) && (!io_ptw_req_0_valid || sent==front)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1813:1"
+    },
+    {
+      "id": "p5_goal_strict_wait",
+      "kind": "assert",
+      "label": "goal_strict_wait",
+      "statement": "goal_strict_wait: assert property (!run || !waitReq || (io_ptw_req_0_valid && sent==blocked))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1815:1"
+    },
+    {
+      "id": "p6_goal_balance",
+      "kind": "assert",
+      "label": "goal_balance",
+      "statement": "goal_balance: assert property (!run || {1'b0,inflight_counter}==expected)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1817:1"
+    },
+    {
+      "id": "p7_goal_limit",
+      "kind": "assert",
+      "label": "goal_limit",
+      "statement": "goal_limit: assert property (!run || inflight_counter<=8)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1819:1"
+    },
+    {
+      "id": "p8_goal_forward",
+      "kind": "assert",
+      "label": "goal_forward",
+      "statement": "goal_forward: assert property (!run || io_tlb_resp_valid==(hadHit && !d2))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1821:1"
+    },
+    {
+      "id": "p9_goal_data",
+      "kind": "assert",
+      "label": "goal_data",
+      "statement": "goal_data: assert property (!run || !io_tlb_resp_valid || prior=={io_tlb_resp_bits_data_s2xlate,io_tlb_resp_bits_data_s1_entry_tag,io_tlb_resp_bits_data_s1_entry_asid,io_tlb_resp_bits_data_s1_entry_vmid,io_tlb_resp_bits_data_s1_entry_n,io_tlb_resp_bits_data_s1_entry_pbmt,io_tlb_resp_bits_data_s1_entry_perm_d,io_tlb_resp_bits_data_s1_entry_perm_a,io_tlb_resp_bits_data_s1_entry_perm_g,io_tlb_resp_bits_data_s1_entry_perm_u,io_tlb_resp_bits_data_s1_entry_perm_x,io_tlb_resp_bits_data_s1_entry_perm_w,io_tlb_resp_bits_data_s1_entry_perm_r,io_tlb_resp_bits_data_s1_entry_level,io_tlb_resp_bits_data_s1_entry_v,io_tlb_resp_bits_data_s1_entry_ppn,io_tlb_resp_bits_data_s1_addr_low,io_tlb_resp_bits_data_s1_ppn_low_0,io_tlb_resp_bits_data_s1_ppn_low_1,io_tlb_resp_bits_data_s1_ppn_low_2,io_tlb_resp_bits_data_s1_ppn_low_3,io_tlb_resp_bits_data_s1_ppn_low_4,io_tlb_resp_bits_data_s1_ppn_low_5,io_tlb_resp_bits_data_s1_ppn_low_6,io_tlb_resp_bits_data_s1_ppn_low_7,io_tlb_resp_bits_data_s1_valididx_0,io_tlb_resp_bits_data_s1_valididx_1,io_tlb_resp_bits_data_s1_valididx_2,io_tlb_resp_bits_data_s1_valididx_3,io_tlb_resp_bits_data_s1_valididx_4,io_tlb_resp_bits_data_s1_valididx_5,io_tlb_resp_bits_data_s1_valididx_6,io_tlb_resp_bits_data_s1_valididx_7,io_tlb_resp_bits_data_s1_pteidx_0,io_tlb_resp_bits_data_s1_pteidx_1,io_tlb_resp_bits_data_s1_pteidx_2,io_tlb_resp_bits_data_s1_pteidx_3,io_tlb_resp_bits_data_s1_pteidx_4,io_tlb_resp_bits_data_s1_pteidx_5,io_tlb_resp_bits_data_s1_pteidx_6,io_tlb_resp_bits_data_s1_pteidx_7,io_tlb_resp_bits_data_s1_pf,io_tlb_resp_bits_data_s1_af,io_tlb_resp_bits_data_s2_entry_tag,io_tlb_resp_bits_data_s2_entry_vmid,io_tlb_resp_bits_data_s2_entry_n,io_tlb_resp_bits_data_s2_entry_pbmt,io_tlb_resp_bits_data_s2_entry_ppn,io_tlb_resp_bits_data_s2_entry_perm_d,io_tlb_resp_bits_data_s2_entry_perm_a,io_tlb_resp_bits_data_s2_entry_perm_x,io_tlb_resp_bits_data_s2_entry_perm_w,io_tlb_resp_bits_data_s2_entry_perm_r,io_tlb_resp_bits_data_s2_entry_level,io_tlb_resp_bits_data_s2_gpf,io_tlb_resp_bits_data_s2_gaf})",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1823:1"
+    },
+    {
+      "id": "p10_goal_clear",
+      "kind": "assert",
+      "label": "goal_clear",
+      "statement": "goal_clear: assert property (!run || !(|(vv & cleared)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1825:1"
+    },
+    {
+      "id": "p11_goal_priority",
+      "kind": "assert",
+      "label": "goal_priority",
+      "statement": "goal_priority: assert property (!run || !io_tlb_resp_valid || io_tlb_resp_bits_data_getGpa==gpa)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1827:1"
+    },
+    {
+      "id": "p12_goal_timing",
+      "kind": "assert",
+      "label": "goal_timing",
+      "statement": "goal_timing: assert property (!run || (flushNow==d2 && (!d2 || !io_tlb_resp_valid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1829:1"
+    },
+    {
+      "id": "p13_goal_purge",
+      "kind": "assert",
+      "label": "goal_purge",
+      "statement": "goal_purge: assert property (!cancelled || emptyState)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1831:1"
+    },
+    {
+      "id": "p14_goal_no_stale",
+      "kind": "assert",
+      "label": "goal_no_stale",
+      "statement": "goal_no_stale: assert property (!cancelled || !io_tlb_resp_valid)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1833:1"
+    },
+    {
+      "id": "p15_goal_reset_state",
+      "kind": "assert",
+      "label": "goal_reset_state",
+      "statement": "goal_reset_state: assert property (!wasReset || (emptyState && !io_tlb_resp_valid))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1835:1"
+    },
+    {
+      "id": "p16_goal_context0",
+      "kind": "assert",
+      "label": "goal_context0",
+      "statement": "goal_context0: assert property (!run || !io_ptw_resp_valid || !hits[0] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1837:1"
+    },
+    {
+      "id": "p17_goal_context1",
+      "kind": "assert",
+      "label": "goal_context1",
+      "statement": "goal_context1: assert property (!run || !io_ptw_resp_valid || !hits[1] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1842:1"
+    },
+    {
+      "id": "p18_goal_context2",
+      "kind": "assert",
+      "label": "goal_context2",
+      "statement": "goal_context2: assert property (!run || !io_ptw_resp_valid || !hits[2] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1847:1"
+    },
+    {
+      "id": "p19_goal_context3",
+      "kind": "assert",
+      "label": "goal_context3",
+      "statement": "goal_context3: assert property (!run || !io_ptw_resp_valid || !hits[3] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1852:1"
+    },
+    {
+      "id": "p20_goal_context4",
+      "kind": "assert",
+      "label": "goal_context4",
+      "statement": "goal_context4: assert property (!run || !io_ptw_resp_valid || !hits[4] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1857:1"
+    },
+    {
+      "id": "p21_goal_context5",
+      "kind": "assert",
+      "label": "goal_context5",
+      "statement": "goal_context5: assert property (!run || !io_ptw_resp_valid || !hits[5] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1862:1"
+    },
+    {
+      "id": "p22_goal_context6",
+      "kind": "assert",
+      "label": "goal_context6",
+      "statement": "goal_context6: assert property (!run || !io_ptw_resp_valid || !hits[6] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1867:1"
+    },
+    {
+      "id": "p23_goal_context7",
+      "kind": "assert",
+      "label": "goal_context7",
+      "statement": "goal_context7: assert property (!run || !io_ptw_resp_valid || !hits[7] ||\n (io_ptw_resp_bits_s2xlate==0 ? (io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_satp_asid) :\n io_ptw_resp_bits_s2xlate==2 ? io_ptw_resp_bits_s2_entry_vmid==io_csr_hgatp_vmid :\n ((io_ptw_resp_bits_s1_entry_perm_g || io_ptw_resp_bits_s1_entry_asid==io_csr_vsatp_asid) && io_ptw_resp_bits_s1_entry_vmid==io_csr_hgatp_vmid)))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1872:1"
+    },
+    {
+      "id": "p24_goal_empty",
+      "kind": "cover",
+      "label": "goal_empty",
+      "statement": "goal_empty: cover property (run && accept && counter==0)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1877:1"
+    },
+    {
+      "id": "p25_goal_near",
+      "kind": "cover",
+      "label": "goal_near",
+      "statement": "goal_near: cover property (run && accept && counter==7)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1879:1"
+    },
+    {
+      "id": "p26_goal_full",
+      "kind": "cover",
+      "label": "goal_full",
+      "statement": "goal_full: cover property (run && counter==8 && wrote)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1881:1"
+    },
+    {
+      "id": "p27_goal_full_accept",
+      "kind": "cover",
+      "label": "goal_full_accept",
+      "statement": "goal_full_accept: cover property (run && accept && counter==8)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1883:1"
+    },
+    {
+      "id": "p28_goal_wait",
+      "kind": "cover",
+      "label": "goal_wait",
+      "statement": "goal_wait: cover property (run && io_ptw_req_0_valid && !io_ptw_req_0_ready)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1885:1"
+    },
+    {
+      "id": "p29_goal_queue",
+      "kind": "cover",
+      "label": "goal_queue",
+      "statement": "goal_queue: cover property (run && dup && !do_enq)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1887:1"
+    },
+    {
+      "id": "p30_goal_recent",
+      "kind": "cover",
+      "label": "goal_recent",
+      "statement": "goal_recent: cover property (run && accept && io_tlb_resp_valid && io_tlb_req_0_bits_vpn==0 && io_tlb_req_0_bits_s2xlate==0 && io_tlb_resp_bits_data_s2xlate==0 && io_tlb_resp_bits_data_s1_entry_tag==0 && io_tlb_resp_bits_data_s1_valididx_0 && (io_tlb_resp_bits_data_s1_entry_perm_g || io_tlb_resp_bits_data_s1_entry_asid==io_csr_satp_asid))",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1889:1"
+    },
+    {
+      "id": "p31_goal_pass",
+      "kind": "cover",
+      "label": "goal_pass",
+      "statement": "goal_pass: cover property (run && accepted && do_enq)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1891:1"
+    },
+    {
+      "id": "p32_goal_flush0",
+      "kind": "cover",
+      "label": "goal_flush0",
+      "statement": "goal_flush0: cover property (run && d2 && flushNow && inflight_counter==0)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1893:1"
+    },
+    {
+      "id": "p33_goal_flush1",
+      "kind": "cover",
+      "label": "goal_flush1",
+      "statement": "goal_flush1: cover property (run && d2 && flushNow && inflight_counter==1)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1895:1"
+    },
+    {
+      "id": "p34_goal_flush8",
+      "kind": "cover",
+      "label": "goal_flush8",
+      "statement": "goal_flush8: cover property (run && d2 && flushNow && inflight_counter==8)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1897:1"
+    },
+    {
+      "id": "p35_goal_collision",
+      "kind": "cover",
+      "label": "goal_collision",
+      "statement": "goal_collision: cover property (run && d2 && io_ptw_resp_valid && |hits)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1899:1"
+    },
+    {
+      "id": "p36_goal_gpa_hit",
+      "kind": "cover",
+      "label": "goal_gpa_hit",
+      "statement": "goal_gpa_hit: cover property (run && io_tlb_resp_valid && io_tlb_resp_bits_data_getGpa)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1901:1"
+    },
+    {
+      "id": "p37_goal_miss",
+      "kind": "cover",
+      "label": "goal_miss",
+      "statement": "goal_miss: cover property (run && io_ptw_resp_valid && !(|hits) && |vv)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1903:1"
+    },
+    {
+      "id": "p38_goal_both",
+      "kind": "cover",
+      "label": "goal_both",
+      "statement": "goal_both: cover property (run && issue && io_ptw_resp_valid)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1905:1"
+    },
+    {
+      "id": "p39_goal_global",
+      "kind": "cover",
+      "label": "goal_global",
+      "statement": "goal_global: cover property (run && io_ptw_resp_valid && |hits && io_ptw_resp_bits_s1_entry_perm_g && io_ptw_resp_bits_s1_entry_asid!=io_csr_satp_asid)",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/checks/PTWFilter_checked.sv:1907:1"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "103d7ee52d2712b08fcfff3033dcf2ac51f4cde758e81a6bb3f582514c7f76e9",
+    "model.ir.json": "f11c68a67dd46404c5942aaaeb107b3a9f1c01babee4e2109486baef022f664e",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "df7bf8f559060a1ff98e6a8c596ad51d40c6cb158eb0eed301a87243f7606ee0",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "359c60fc524d4af487b58e311598600f6a18ba46ea81a7fcb330037a025a8afa",
+    "PTWFilter.lean": "6f7dac5dc9d6366027ad07cc0278bbba8b7d394bfc438fec61a8e2d1ae4038ca",
+    "RTL2LeanGates_0.lean": "3b1fd403ce6ff1b68fa75a12012995400e665fe26130e54b72593dce9a406f28",
+    "RTL2LeanGates_1.lean": "6c300fb39dce47d53ee9d87e55133b810cc2724b6bc682cfb8569a8783901168",
+    "RTL2LeanGates_2.lean": "ef0880f315608d2ad0c19a8aa50c2bdea5a760c9960f149b8aedd0cf606dbd90"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

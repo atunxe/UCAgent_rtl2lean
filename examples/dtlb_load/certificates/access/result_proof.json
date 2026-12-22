@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model",
+  "top": "top_access",
+  "model_module": "top_access",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+    "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p0_goal_exclusive.lean",
+    "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p1_goal_bare.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "Bridge",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "sha256": "96076b6bc8708376c2c2b3996b54e3caf75ed2e15ce078be5759adc5198cd7f8"
+    },
+    {
+      "module": "p0_goal_exclusive",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p0_goal_exclusive.lean",
+      "sha256": "557de8293fcf6e041eb018b0308246416dcfc91c59b416f972d7ee742f163160"
+    },
+    {
+      "module": "p1_goal_bare",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p1_goal_bare.lean",
+      "sha256": "367967cbd3e5fc1621ad446656df56289a3721aa7094026370af9e3501b3c398"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "Bridge",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "p0_goal_exclusive",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p0_goal_exclusive.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "p1_goal_bare",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p1_goal_bare.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "global_timestep",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 2,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_exclusive",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/top.sv:48:3",
+      "end_line": 48,
+      "instance": "top_access",
+      "label": "goal_exclusive",
+      "description": "[FG-LOAD/FC-PERM/CK-EXCP] At most one fault class is reported across all command types.",
+      "statement": "goal_exclusive: assert (!(af && (pf || gpf)) && !(pf && gpf))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/top.sv",
+        "line": 48,
+        "column": 3,
+        "end_line": 48
+      },
+      "lean": {
+        "statement": "Model.p0_goal_exclusive_safe",
+        "frame_predicate": "Model.p0_goal_exclusive_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_exclusive",
+        "trace": "RTL2LeanProofs.p0_goal_exclusive_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_exclusive_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_exclusive_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_exclusive",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 9,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p0_goal_exclusive.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_bare",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/top.sv:50:3",
+      "end_line": 50,
+      "instance": "top_access",
+      "label": "goal_bare",
+      "description": "[FG-LOAD/FC-PERM/CK-EXCP] Disabled translation suppresses all permission faults.",
+      "statement": "goal_bare: assert (io_in_info_translateEnable || !(af || pf || gpf))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/top.sv",
+        "line": 50,
+        "column": 3,
+        "end_line": 50
+      },
+      "lean": {
+        "statement": "Model.p1_goal_bare_safe",
+        "frame_predicate": "Model.p1_goal_bare_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_bare",
+        "trace": "RTL2LeanProofs.p1_goal_bare_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_bare_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_bare_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p1_goal_bare",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 9,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/p1_goal_bare.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "phase": "proof_compile",
+      "severity": "warning",
+      "code": "lean_warning",
+      "message": "unused variable `n34`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+      "hint": "Edit the reported Lean file. For a missing import, pass its --proof file before the importer.",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "line": 8,
+      "column": 7,
+      "end_line": 8,
+      "end_column": 10
+    },
+    {
+      "phase": "proof_compile",
+      "severity": "warning",
+      "code": "lean_warning",
+      "message": "unused variable `n35`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+      "hint": "Edit the reported Lean file. For a missing import, pass its --proof file before the importer.",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "line": 9,
+      "column": 7,
+      "end_line": 9,
+      "end_column": 10
+    },
+    {
+      "phase": "proof_compile",
+      "severity": "warning",
+      "code": "lean_warning",
+      "message": "unused variable `n15`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+      "hint": "Edit the reported Lean file. For a missing import, pass its --proof file before the importer.",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "line": 22,
+      "column": 7,
+      "end_line": 22,
+      "end_column": 10
+    },
+    {
+      "phase": "proof_compile",
+      "severity": "warning",
+      "code": "lean_warning",
+      "message": "unused variable `n32`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+      "hint": "Edit the reported Lean file. For a missing import, pass its --proof file before the importer.",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "line": 31,
+      "column": 7,
+      "end_line": 31,
+      "end_column": 10
+    },
+    {
+      "phase": "proof_compile",
+      "severity": "warning",
+      "code": "lean_warning",
+      "message": "unused variable `n33`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+      "hint": "Edit the reported Lean file. For a missing import, pass its --proof file before the importer.",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/Bridge.lean",
+      "line": 32,
+      "column": 7,
+      "end_line": 32,
+      "end_column": 10
+    }
+  ],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "e54797d4c5fbd3fb8c8347fd83a12591ff87650a2e4c70e6964b4b82ed9ff3cc",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/lakefile.toml",
+      "sha256": "16a693257df66a06539825829c937e975b8a7589cfbce7a5cde3d02eb90a84e4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/manifest.json",
+      "sha256": "d4504a8d2d19daa82e4e1af341fa35648c266c3d8a46401f00b4bdfed84d3bfd"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/model.ir.json",
+      "sha256": "11a61407ab61f2b2f825287622042eced11f9dfbc7657a0ad5aa49f4360cd8df"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/Verification.lean",
+      "sha256": "693fca631474351bd2f79df0e6edd654c2b6256c5f9782c888b5830bb3082e0b"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/model/top_access.lean",
+      "sha256": "71a4c61d0275631dd91984941f4a9b49579880a9e9b841dd73df5b39a2bf2421"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 2,
+    "required": 2
+  },
+  "property_links": {
+    "p0_goal_exclusive": {
+      "location": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/top.sv:48-48",
+      "description": "[FG-LOAD/FC-PERM/CK-EXCP] At most one fault class is reported across all command types.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_bare": {
+      "location": "@PROJECTS@/rtl2lean-verify/dtlb_load/access/checks/top.sv:50-50",
+      "description": "[FG-LOAD/FC-PERM/CK-EXCP] Disabled translation suppresses all permission faults.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

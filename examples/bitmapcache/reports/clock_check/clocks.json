@@ -1,0 +1,476 @@
+{
+  "domains": [
+    {
+      "net": 3128,
+      "aliases": [
+        "ClockGate.Q",
+        "_ClockGate_Q",
+        "bitmapcache.clock",
+        "bitmapcache.array_0_0_0.clock",
+        "bitmapcache.array_0_0_1.clock",
+        "bitmapcache.array_0_1_0.clock",
+        "bitmapcache.array_0_1_1.clock",
+        "bitmapcache.array_0_0_0.array.RW0_clk"
+      ],
+      "driver": "$flatten\\ClockGate.$and$@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/ClockGate.sv:13$223",
+      "polarity": "1",
+      "root_posedge": false,
+      "counts": {
+        "$dff": 8,
+        "$adff": 4,
+        "$mem_v2": 4
+      },
+      "loads": [
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_0_0.$procdff$579",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_0_0.$procdff$582",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_0_0.\\array.\\array_ext.$procdff$571",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_0_1.$procdff$579",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_0_1.$procdff$582",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_0_1.\\array.\\array_ext.$procdff$571",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_1_0.$procdff$579",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_1_0.$procdff$582",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_1_0.\\array.\\array_ext.$procdff$571",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_1_1.$procdff$579",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_1_1.$procdff$582",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\bitmapcache.\\array_0_1_1.\\array.\\array_ext.$procdff$571",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "bitmapcache.array_0_0_0.array.array_ext.Memory",
+          "type": "$mem_v2",
+          "pin": "WR_CLK"
+        },
+        {
+          "name": "bitmapcache.array_0_0_1.array.array_ext.Memory",
+          "type": "$mem_v2",
+          "pin": "WR_CLK"
+        },
+        {
+          "name": "bitmapcache.array_0_1_0.array.array_ext.Memory",
+          "type": "$mem_v2",
+          "pin": "WR_CLK"
+        },
+        {
+          "name": "bitmapcache.array_0_1_1.array.array_ext.Memory",
+          "type": "$mem_v2",
+          "pin": "WR_CLK"
+        }
+      ]
+    },
+    {
+      "net": 2,
+      "aliases": [
+        "clock",
+        "ClockGate.CK",
+        "mbistBC.clock"
+      ],
+      "driver": null,
+      "polarity": "1",
+      "root_posedge": true,
+      "counts": {
+        "$adff": 45,
+        "$dff": 21
+      },
+      "loads": [
+        {
+          "name": "$flatten\\mbistBC.$procdff$585",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$588",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$591",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$594",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$597",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$603",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$606",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$flatten\\mbistBC.$procdff$609",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$610",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$611",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$612",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$613",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$614",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$615",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$616",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$617",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$618",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$619",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$620",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$621",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$622",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$623",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$624",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$625",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$626",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$627",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$628",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$629",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$630",
+          "type": "$dff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$633",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$636",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$639",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$642",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$645",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$648",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$651",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$654",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$657",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$660",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$663",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$666",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$669",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$672",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$675",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$678",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$681",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$684",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$687",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$690",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$693",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$696",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$699",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$702",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$705",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$708",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$711",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$714",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$717",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$720",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$723",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$726",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$729",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$732",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$735",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$738",
+          "type": "$adff",
+          "pin": "CLK"
+        },
+        {
+          "name": "$procdff$741",
+          "type": "$adff",
+          "pin": "CLK"
+        }
+      ]
+    }
+  ],
+  "latches": [
+    "$flatten\\ClockGate.$auto$proc_dlatch.cc:547:proc_dlatch$570"
+  ],
+  "non_root_or_negative_domains": 1,
+  "outcome": "review_required",
+  "exit_code": 3,
+  "top": "BitmapCache",
+  "clock": "clock",
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "inputs": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/filelist.f": "d762a82f1d97512e3eca0360a999a25ce8a76669657d3540264a9fb07803d1cf",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/BitmapCache.sv": "fab63a96efcb249b1baaf56d0667ddd4bc7c43340aa3dde22e4cbb24ce9c8f1f",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/ClockGate.sv": "da7f23bc71410e8f05f5a7d53585530c2cb6dfe16dde763b4844333f57d16e95",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/MbistBitmapCache.sv": "02f4ff895e58de5f6adfab5838ccec33c9312b13e4c86d89c585745c569d4626",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/SRAMTemplate_286.sv": "2b40ed80d5e47b14ad4b52032190b5d732f09516c3a2f2a2dbc30fde1ddeac96",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/SplittedSRAM.sv": "b68b5ad0d744fa5444dacd2a339276d498eb0d36ba863ab635fc45c2544490fc",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/array_32x90.sv": "a9bfbec6a526019f1d2335d9dbbbb04ebabfb6447caed253c6d683da602f2766",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/bitmapcache/inputs/BitmapCache/sram_array_1p32x90m45s1h0l1b_bitmap.sv": "424abfaf97ef3b9476dbde8233b64782a9cf681b9ac46ba720eb85bb4f555e64"
+  },
+  "scope": "structural_only"
+}

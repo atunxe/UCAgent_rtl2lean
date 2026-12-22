@@ -1,0 +1,19 @@
+--- a/src/main/scala/xiangshan/cache/mmu/Repeater.scala
++++ b/src/main/scala/xiangshan/cache/mmu/Repeater.scala
+@@ -106,14 +106,14 @@
+   // tlb -> repeater -> ptw
+   val req = RegEnable(req_in.bits, req_in.fire)
+   val sent = BoolStopWatch(req_in.fire, ptw.req(0).fire || flush)
+-  req_in.ready := !sent || { if (passReady) ptw.req(0).ready else false.B }
++  req_in.ready := !flush && (!sent || { if (passReady) ptw.req(0).ready else false.B })
+   ptw.req(0).valid := sent
+   ptw.req(0).bits := req
+ 
+   // ptw -> repeater -> tlb
+   val resp = RegEnable(ptw.resp.bits, ptw.resp.fire)
+   val recv = BoolStopWatch(ptw.resp.fire, tlb.resp.fire || flush)
+-  ptw.resp.ready := !recv || { if (passReady) tlb.resp.ready else false.B }
++  ptw.resp.ready := !flush && (!recv || { if (passReady) tlb.resp.ready else false.B })
+   tlb.resp.valid := recv
+   tlb.resp.bits := resp
+ 

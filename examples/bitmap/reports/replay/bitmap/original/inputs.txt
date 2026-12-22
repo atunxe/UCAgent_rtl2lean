@@ -1,0 +1,5 @@
+--binary --timing -DSYNTHESIS --assert -j 4 -Wno-fatal --top-module witness
+src/base/Arbiter8_bitmapCacheReqBundle.sv
+src/base/Bitmap.sv
+src/base/RRArbiterInit.sv
+test/bitmap.sv

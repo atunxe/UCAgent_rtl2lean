@@ -1,0 +1,7 @@
+{
+  "inventory": "3b4b7f64197a4eb88d67ad9e4037396431db5bcd713769e7672e9e8af18cbcef",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_pmp.lean": "028d5f1a2c69ef79750c4ccb310171e9d984757677de97093007bb029b3745ed",
+    "@PROJECTS@/rtl2lean-verify/llptw/fault/evidence/proof_goal_permission.lean": "1084b73b1a4e09bb29b9702aa6f448727d55fccf5e524716c0514c1a5a5c54d3"
+  }
+}

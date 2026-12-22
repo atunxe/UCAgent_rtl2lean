@@ -1,0 +1,11 @@
+case t io_ptw_req_0_valid io_ptw_req_0_ready io_ptw_resp_valid _flush_delay_io_out inflight_counter counter io_tlb_resp_valid
+p14_goal_no_stale 0 0 1 0 0 0 0 0
+p14_goal_no_stale 1 0 1 0 0 0 0 0
+p14_goal_no_stale 2 0 1 0 0 0 0 0
+p14_goal_no_stale 3 0 1 0 0 0 0 0
+p14_goal_no_stale 4 0 1 0 0 0 0 0
+p14_goal_no_stale 5 0 1 0 0 0 0 0
+p14_goal_no_stale 6 1 1 0 0 0 1 0
+p14_goal_no_stale 7 0 1 0 0 1 1 0
+p14_goal_no_stale 8 0 1 1 1 1 1 0
+p14_goal_no_stale 9 0 1 0 0 0 0 1

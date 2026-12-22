@@ -1,0 +1,85 @@
+{
+  "component": "ptwcache",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "候选已屏蔽冲刷同拍的旧响应。入口握手、相邻事务重叠和事件计数仍需确认。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "N06",
+    "N07",
+    "N08"
+  ],
+  "disposition_ids": [
+    "X03"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "N06",
+      "component": "ptwcache",
+      "category": "open",
+      "check": "CK-FLUSH-EFFECT",
+      "title": "冲刷同拍仍接受新请求",
+      "status": "候选仍复现",
+      "observation": "p5 在 t1 观测到 fence=req=ready=1，两版都接受。另一条 p4 在 t4 的旧响应有效位已由 1 变 0。只保留 p5。",
+      "assessment": "入口 ready 只反映流水及资源冲突。候选版屏蔽旧响应，未同步阻止入口握手。握手本身不能证明请求被保留。 对齐入口取消语义和规格第 132 行，跟踪同拍接受的请求是否被消费、取消或重试。",
+      "rtl": "PtwCache:3040-3042,44430-44431",
+      "scala": "PageTableCache:231-248,813",
+      "evidence": [
+        "reports/replay/ptwcache/rtl/p5_goal_admit.txt",
+        "reports/replay/ptwcache/candidate/p5_goal_admit.txt",
+        "reports/replay/ptwcache/rtl/p4_goal_cancel.txt",
+        "reports/replay/ptwcache/candidate/p4_goal_cancel.txt"
+      ]
+    },
+    {
+      "id": "N07",
+      "component": "ptwcache",
+      "category": "open",
+      "check": "CK-API-REQ",
+      "title": "旧响应与下一笔请求同拍握手",
+      "status": "候选仍复现",
+      "observation": "t1 接受一笔请求，t4 新请求和旧响应的 valid、ready 同时为 1。两版一致。",
+      "assessment": "多级流水允许不同事务重叠。按端口全局互斥判定会失败，尚无证据说明新请求零延时返回。 按事务身份记录接受和完成时间，确认是否只禁止同一笔请求同拍返回。",
+      "rtl": "PtwCache:3040-3042,44430-44431",
+      "scala": "PageTableCache:231-248,813",
+      "evidence": [
+        "reports/replay/ptwcache/rtl/p2_goal_overlap.txt",
+        "reports/replay/ptwcache/candidate/p2_goal_overlap.txt"
+      ]
+    },
+    {
+      "id": "N08",
+      "component": "ptwcache",
+      "category": "open",
+      "check": "CK-PERF-COUNT",
+      "title": "阻塞事件只维持一拍",
+      "status": "候选仍复现",
+      "observation": "t1 请求阻塞，t2 接受。通道 6 在 t3 输出 1，t4 回到 0，累计检查器预期仍为 1。两版一致。",
+      "assessment": "两级寄存传递单拍阻塞事件，输出零扩展，未在此接口累计。 确认累计发生在哪一级。若接口为事件脉冲，改用两拍前的阻塞条件逐拍比较。",
+      "rtl": "PtwCache:35821-35822,44965",
+      "scala": "PageTableCache:1389-1390,1433-1434",
+      "evidence": [
+        "reports/replay/ptwcache/rtl/p7_goal_count.txt",
+        "reports/replay/ptwcache/candidate/p7_goal_count.txt"
+      ]
+    },
+    {
+      "id": "X03",
+      "component": "ptwcache",
+      "category": "disposition",
+      "check": "CK-FLUSH-EFFECT / p4",
+      "title": "CK-FLUSH-EFFECT / p4",
+      "status": "局部通过",
+      "observation": "t4 旧响应被屏蔽。入口 p5 仍列 N06。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/replay/ptwcache/candidate/p4_goal_cancel.txt"
+      ]
+    }
+  ]
+}

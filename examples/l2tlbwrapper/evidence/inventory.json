@@ -1,0 +1,8 @@
+[
+ {"file":"evidence/proof_priority.lean","property":"goal_priority","purpose":"排他性"},
+ {"file":"evidence/proof_both.lean","property":"goal_both","purpose":"双有效竞争"},
+ {"file":"evidence/proof_align.lean","property":"goal_align","purpose":"64B 对齐"},
+ {"file":"evidence/proof_gate.lean","property":"goal_gate","purpose":"控制窗口禁止发出"},
+ {"file":"evidence/proof_hold.lean","property":"goal_hold","purpose":"WFI 背压反例"},
+ {"file":"evidence/proof_resume.lean","property":"goal_resume","purpose":"WFI 解除后恢复"}
+]

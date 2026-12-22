@@ -1,0 +1,1502 @@
+{
+  "version": 1,
+  "top": "TlbAccessCheck",
+  "clock": null,
+  "timebase": "global_timestep",
+  "inputs": [
+    {
+      "name": "io_in_gPbmt",
+      "bits": [
+        34,
+        35
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_a",
+      "bits": [
+        28
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_af",
+      "bits": [
+        26
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_d",
+      "bits": [
+        27
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_pf",
+      "bits": [
+        25
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_r",
+      "bits": [
+        31
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_w",
+      "bits": [
+        30
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_gPerm_x",
+      "bits": [
+        29
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_cmd",
+      "bits": [
+        2,
+        3,
+        4
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_hlvx",
+      "bits": [
+        5
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_ifetch",
+      "bits": [
+        11
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_isHyper",
+      "bits": [
+        15
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_mode",
+      "bits": [
+        6,
+        7
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_s1Mxr",
+      "bits": [
+        9
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_s2Mxr",
+      "bits": [
+        10
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_s2xlate",
+      "bits": [
+        13,
+        14
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_sum",
+      "bits": [
+        8
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_info_translateEnable",
+      "bits": [
+        12
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_pbmt",
+      "bits": [
+        32,
+        33
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_a",
+      "bits": [
+        20
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_af",
+      "bits": [
+        17
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_d",
+      "bits": [
+        19
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_pf",
+      "bits": [
+        16
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_r",
+      "bits": [
+        24
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_u",
+      "bits": [
+        21
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_v",
+      "bits": [
+        18
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_w",
+      "bits": [
+        23
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_in_perm_x",
+      "bits": [
+        22
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "io_out_excp_af_instr",
+      "bits": [
+        44
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_af_ld",
+      "bits": [
+        42
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_af_st",
+      "bits": [
+        43
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_gpf_instr",
+      "bits": [
+        38
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_gpf_ld",
+      "bits": [
+        36
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_gpf_st",
+      "bits": [
+        37
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_isHyper",
+      "bits": [
+        15
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_pf_instr",
+      "bits": [
+        41
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_pf_ld",
+      "bits": [
+        39
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_excp_pf_st",
+      "bits": [
+        40
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_isForVSnonLeafPTE",
+      "bits": [
+        45
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_out_pbmt",
+      "bits": [
+        46,
+        47
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "registers": [],
+  "gates": [
+    {
+      "bit": 48,
+      "op": "not",
+      "args": [
+        14
+      ]
+    },
+    {
+      "bit": 49,
+      "op": "not",
+      "args": [
+        2
+      ]
+    },
+    {
+      "bit": 50,
+      "op": "not",
+      "args": [
+        4
+      ]
+    },
+    {
+      "bit": 51,
+      "op": "not",
+      "args": [
+        3
+      ]
+    },
+    {
+      "bit": 52,
+      "op": "not",
+      "args": [
+        6
+      ]
+    },
+    {
+      "bit": 62,
+      "op": "not",
+      "args": [
+        29
+      ]
+    },
+    {
+      "bit": 64,
+      "op": "not",
+      "args": [
+        30
+      ]
+    },
+    {
+      "bit": 69,
+      "op": "not",
+      "args": [
+        28
+      ]
+    },
+    {
+      "bit": 70,
+      "op": "not",
+      "args": [
+        27
+      ]
+    },
+    {
+      "bit": 72,
+      "op": "and",
+      "args": [
+        10,
+        29
+      ]
+    },
+    {
+      "bit": 84,
+      "op": "and",
+      "args": [
+        9,
+        22
+      ]
+    },
+    {
+      "bit": 93,
+      "op": "or",
+      "args": [
+        24,
+        23
+      ]
+    },
+    {
+      "bit": 99,
+      "op": "not",
+      "args": [
+        8
+      ]
+    },
+    {
+      "bit": 104,
+      "op": "not",
+      "args": [
+        20
+      ]
+    },
+    {
+      "bit": 105,
+      "op": "not",
+      "args": [
+        19
+      ]
+    },
+    {
+      "bit": 114,
+      "op": "and",
+      "args": [
+        13,
+        14
+      ]
+    },
+    {
+      "bit": 152,
+      "op": "not",
+      "args": [
+        17
+      ]
+    },
+    {
+      "bit": 154,
+      "op": "not",
+      "args": [
+        16
+      ]
+    },
+    {
+      "bit": 158,
+      "op": "not",
+      "args": [
+        18
+      ]
+    },
+    {
+      "bit": 164,
+      "op": "not",
+      "args": [
+        21
+      ]
+    },
+    {
+      "bit": 166,
+      "op": "or",
+      "args": [
+        32,
+        33
+      ]
+    },
+    {
+      "bit": 167,
+      "op": "or",
+      "args": [
+        2,
+        3
+      ]
+    },
+    {
+      "bit": 171,
+      "op": "or",
+      "args": [
+        6,
+        7
+      ]
+    },
+    {
+      "bit": 150,
+      "op": "or",
+      "args": [
+        13,
+        48
+      ]
+    },
+    {
+      "bit": 168,
+      "op": "or",
+      "args": [
+        49,
+        3
+      ]
+    },
+    {
+      "bit": 170,
+      "op": "or",
+      "args": [
+        2,
+        51
+      ]
+    },
+    {
+      "bit": 169,
+      "op": "or",
+      "args": [
+        52,
+        7
+      ]
+    },
+    {
+      "bit": 63,
+      "op": "or",
+      "args": [
+        62,
+        25
+      ]
+    },
+    {
+      "bit": 65,
+      "op": "or",
+      "args": [
+        64,
+        25
+      ]
+    },
+    {
+      "bit": 71,
+      "op": "or",
+      "args": [
+        69,
+        70
+      ]
+    },
+    {
+      "bit": 73,
+      "op": "or",
+      "args": [
+        31,
+        72
+      ]
+    },
+    {
+      "bit": 85,
+      "op": "or",
+      "args": [
+        24,
+        84
+      ]
+    },
+    {
+      "bit": 94,
+      "op": "or",
+      "args": [
+        93,
+        22
+      ]
+    },
+    {
+      "bit": 100,
+      "op": "or",
+      "args": [
+        99,
+        11
+      ]
+    },
+    {
+      "bit": 106,
+      "op": "or",
+      "args": [
+        104,
+        105
+      ]
+    },
+    {
+      "bit": 157,
+      "op": "and",
+      "args": [
+        158,
+        154
+      ]
+    },
+    {
+      "bit": 172,
+      "op": "mux",
+      "args": [
+        166,
+        32,
+        34
+      ]
+    },
+    {
+      "bit": 174,
+      "op": "mux",
+      "args": [
+        166,
+        33,
+        35
+      ]
+    },
+    {
+      "bit": 122,
+      "op": "not",
+      "args": [
+        167
+      ]
+    },
+    {
+      "bit": 163,
+      "op": "not",
+      "args": [
+        171
+      ]
+    },
+    {
+      "bit": 90,
+      "op": "and",
+      "args": [
+        12,
+        150
+      ]
+    },
+    {
+      "bit": 110,
+      "op": "and",
+      "args": [
+        150,
+        17
+      ]
+    },
+    {
+      "bit": 113,
+      "op": "not",
+      "args": [
+        150
+      ]
+    },
+    {
+      "bit": 107,
+      "op": "not",
+      "args": [
+        168
+      ]
+    },
+    {
+      "bit": 165,
+      "op": "or",
+      "args": [
+        168,
+        50
+      ]
+    },
+    {
+      "bit": 119,
+      "op": "not",
+      "args": [
+        170
+      ]
+    },
+    {
+      "bit": 162,
+      "op": "not",
+      "args": [
+        169
+      ]
+    },
+    {
+      "bit": 178,
+      "op": "mux",
+      "args": [
+        5,
+        29,
+        73
+      ]
+    },
+    {
+      "bit": 148,
+      "op": "mux",
+      "args": [
+        5,
+        22,
+        85
+      ]
+    },
+    {
+      "bit": 155,
+      "op": "not",
+      "args": [
+        94
+      ]
+    },
+    {
+      "bit": 156,
+      "op": "and",
+      "args": [
+        157,
+        152
+      ]
+    },
+    {
+      "bit": 173,
+      "op": "mux",
+      "args": [
+        13,
+        172,
+        34
+      ]
+    },
+    {
+      "bit": 175,
+      "op": "mux",
+      "args": [
+        13,
+        174,
+        35
+      ]
+    },
+    {
+      "bit": 101,
+      "op": "and",
+      "args": [
+        163,
+        164
+      ]
+    },
+    {
+      "bit": 115,
+      "op": "or",
+      "args": [
+        113,
+        114
+      ]
+    },
+    {
+      "bit": 108,
+      "op": "not",
+      "args": [
+        165
+      ]
+    },
+    {
+      "bit": 140,
+      "op": "and",
+      "args": [
+        122,
+        165
+      ]
+    },
+    {
+      "bit": 54,
+      "op": "and",
+      "args": [
+        104,
+        119
+      ]
+    },
+    {
+      "bit": 59,
+      "op": "and",
+      "args": [
+        63,
+        119
+      ]
+    },
+    {
+      "bit": 60,
+      "op": "and",
+      "args": [
+        69,
+        119
+      ]
+    },
+    {
+      "bit": 161,
+      "op": "and",
+      "args": [
+        162,
+        21
+      ]
+    },
+    {
+      "bit": 77,
+      "op": "not",
+      "args": [
+        178
+      ]
+    },
+    {
+      "bit": 153,
+      "op": "and",
+      "args": [
+        155,
+        18
+      ]
+    },
+    {
+      "bit": 117,
+      "op": "and",
+      "args": [
+        156,
+        150
+      ]
+    },
+    {
+      "bit": 176,
+      "op": "mux",
+      "args": [
+        14,
+        173,
+        32
+      ]
+    },
+    {
+      "bit": 177,
+      "op": "mux",
+      "args": [
+        14,
+        175,
+        33
+      ]
+    },
+    {
+      "bit": 91,
+      "op": "and",
+      "args": [
+        12,
+        115
+      ]
+    },
+    {
+      "bit": 111,
+      "op": "and",
+      "args": [
+        115,
+        26
+      ]
+    },
+    {
+      "bit": 109,
+      "op": "or",
+      "args": [
+        107,
+        108
+      ]
+    },
+    {
+      "bit": 75,
+      "op": "and",
+      "args": [
+        69,
+        140
+      ]
+    },
+    {
+      "bit": 87,
+      "op": "and",
+      "args": [
+        104,
+        140
+      ]
+    },
+    {
+      "bit": 61,
+      "op": "or",
+      "args": [
+        59,
+        60
+      ]
+    },
+    {
+      "bit": 102,
+      "op": "and",
+      "args": [
+        161,
+        100
+      ]
+    },
+    {
+      "bit": 78,
+      "op": "or",
+      "args": [
+        77,
+        25
+      ]
+    },
+    {
+      "bit": 151,
+      "op": "and",
+      "args": [
+        153,
+        154
+      ]
+    },
+    {
+      "bit": 126,
+      "op": "not",
+      "args": [
+        117
+      ]
+    },
+    {
+      "bit": 46,
+      "op": "mux",
+      "args": [
+        12,
+        176,
+        "0"
+      ]
+    },
+    {
+      "bit": 47,
+      "op": "mux",
+      "args": [
+        12,
+        177,
+        "0"
+      ]
+    },
+    {
+      "bit": 92,
+      "op": "or",
+      "args": [
+        90,
+        91
+      ]
+    },
+    {
+      "bit": 112,
+      "op": "or",
+      "args": [
+        110,
+        111
+      ]
+    },
+    {
+      "bit": 57,
+      "op": "and",
+      "args": [
+        106,
+        109
+      ]
+    },
+    {
+      "bit": 66,
+      "op": "and",
+      "args": [
+        65,
+        109
+      ]
+    },
+    {
+      "bit": 67,
+      "op": "and",
+      "args": [
+        71,
+        109
+      ]
+    },
+    {
+      "bit": 137,
+      "op": "and",
+      "args": [
+        61,
+        91
+      ]
+    },
+    {
+      "bit": 103,
+      "op": "or",
+      "args": [
+        101,
+        102
+      ]
+    },
+    {
+      "bit": 74,
+      "op": "and",
+      "args": [
+        78,
+        140
+      ]
+    },
+    {
+      "bit": 116,
+      "op": "and",
+      "args": [
+        151,
+        152
+      ]
+    },
+    {
+      "bit": 118,
+      "op": "and",
+      "args": [
+        112,
+        119
+      ]
+    },
+    {
+      "bit": 120,
+      "op": "and",
+      "args": [
+        112,
+        107
+      ]
+    },
+    {
+      "bit": 121,
+      "op": "and",
+      "args": [
+        112,
+        122
+      ]
+    },
+    {
+      "bit": 128,
+      "op": "not",
+      "args": [
+        112
+      ]
+    },
+    {
+      "bit": 68,
+      "op": "or",
+      "args": [
+        66,
+        67
+      ]
+    },
+    {
+      "bit": 147,
+      "op": "not",
+      "args": [
+        103
+      ]
+    },
+    {
+      "bit": 76,
+      "op": "or",
+      "args": [
+        74,
+        75
+      ]
+    },
+    {
+      "bit": 45,
+      "op": "or",
+      "args": [
+        116,
+        117
+      ]
+    },
+    {
+      "bit": 124,
+      "op": "not",
+      "args": [
+        116
+      ]
+    },
+    {
+      "bit": 44,
+      "op": "and",
+      "args": [
+        118,
+        92
+      ]
+    },
+    {
+      "bit": 43,
+      "op": "and",
+      "args": [
+        120,
+        92
+      ]
+    },
+    {
+      "bit": 42,
+      "op": "and",
+      "args": [
+        121,
+        92
+      ]
+    },
+    {
+      "bit": 135,
+      "op": "and",
+      "args": [
+        137,
+        128
+      ]
+    },
+    {
+      "bit": 139,
+      "op": "and",
+      "args": [
+        68,
+        91
+      ]
+    },
+    {
+      "bit": 149,
+      "op": "and",
+      "args": [
+        147,
+        148
+      ]
+    },
+    {
+      "bit": 159,
+      "op": "and",
+      "args": [
+        147,
+        22
+      ]
+    },
+    {
+      "bit": 160,
+      "op": "and",
+      "args": [
+        147,
+        23
+      ]
+    },
+    {
+      "bit": 142,
+      "op": "and",
+      "args": [
+        76,
+        91
+      ]
+    },
+    {
+      "bit": 138,
+      "op": "and",
+      "args": [
+        139,
+        128
+      ]
+    },
+    {
+      "bit": 88,
+      "op": "not",
+      "args": [
+        149
+      ]
+    },
+    {
+      "bit": 95,
+      "op": "not",
+      "args": [
+        159
+      ]
+    },
+    {
+      "bit": 97,
+      "op": "not",
+      "args": [
+        160
+      ]
+    },
+    {
+      "bit": 141,
+      "op": "and",
+      "args": [
+        142,
+        128
+      ]
+    },
+    {
+      "bit": 89,
+      "op": "or",
+      "args": [
+        88,
+        16
+      ]
+    },
+    {
+      "bit": 96,
+      "op": "or",
+      "args": [
+        95,
+        16
+      ]
+    },
+    {
+      "bit": 98,
+      "op": "or",
+      "args": [
+        97,
+        16
+      ]
+    },
+    {
+      "bit": 86,
+      "op": "and",
+      "args": [
+        89,
+        140
+      ]
+    },
+    {
+      "bit": 53,
+      "op": "and",
+      "args": [
+        96,
+        119
+      ]
+    },
+    {
+      "bit": 56,
+      "op": "and",
+      "args": [
+        98,
+        109
+      ]
+    },
+    {
+      "bit": 83,
+      "op": "or",
+      "args": [
+        86,
+        87
+      ]
+    },
+    {
+      "bit": 55,
+      "op": "or",
+      "args": [
+        53,
+        54
+      ]
+    },
+    {
+      "bit": 58,
+      "op": "or",
+      "args": [
+        56,
+        57
+      ]
+    },
+    {
+      "bit": 82,
+      "op": "or",
+      "args": [
+        83,
+        56
+      ]
+    },
+    {
+      "bit": 134,
+      "op": "and",
+      "args": [
+        83,
+        90
+      ]
+    },
+    {
+      "bit": 127,
+      "op": "and",
+      "args": [
+        55,
+        90
+      ]
+    },
+    {
+      "bit": 131,
+      "op": "and",
+      "args": [
+        58,
+        90
+      ]
+    },
+    {
+      "bit": 81,
+      "op": "or",
+      "args": [
+        82,
+        57
+      ]
+    },
+    {
+      "bit": 133,
+      "op": "and",
+      "args": [
+        134,
+        128
+      ]
+    },
+    {
+      "bit": 125,
+      "op": "and",
+      "args": [
+        127,
+        128
+      ]
+    },
+    {
+      "bit": 130,
+      "op": "and",
+      "args": [
+        131,
+        128
+      ]
+    },
+    {
+      "bit": 79,
+      "op": "or",
+      "args": [
+        81,
+        53
+      ]
+    },
+    {
+      "bit": 132,
+      "op": "and",
+      "args": [
+        133,
+        126
+      ]
+    },
+    {
+      "bit": 123,
+      "op": "and",
+      "args": [
+        125,
+        126
+      ]
+    },
+    {
+      "bit": 129,
+      "op": "and",
+      "args": [
+        130,
+        126
+      ]
+    },
+    {
+      "bit": 80,
+      "op": "or",
+      "args": [
+        79,
+        54
+      ]
+    },
+    {
+      "bit": 39,
+      "op": "and",
+      "args": [
+        132,
+        124
+      ]
+    },
+    {
+      "bit": 41,
+      "op": "and",
+      "args": [
+        123,
+        124
+      ]
+    },
+    {
+      "bit": 40,
+      "op": "and",
+      "args": [
+        129,
+        124
+      ]
+    },
+    {
+      "bit": 146,
+      "op": "and",
+      "args": [
+        80,
+        90
+      ]
+    },
+    {
+      "bit": 145,
+      "op": "and",
+      "args": [
+        146,
+        128
+      ]
+    },
+    {
+      "bit": 143,
+      "op": "and",
+      "args": [
+        145,
+        126
+      ]
+    },
+    {
+      "bit": 144,
+      "op": "and",
+      "args": [
+        143,
+        124
+      ]
+    },
+    {
+      "bit": 136,
+      "op": "not",
+      "args": [
+        144
+      ]
+    },
+    {
+      "bit": 36,
+      "op": "and",
+      "args": [
+        141,
+        136
+      ]
+    },
+    {
+      "bit": 37,
+      "op": "and",
+      "args": [
+        138,
+        136
+      ]
+    },
+    {
+      "bit": 38,
+      "op": "and",
+      "args": [
+        135,
+        136
+      ]
+    }
+  ],
+  "properties": []
+}

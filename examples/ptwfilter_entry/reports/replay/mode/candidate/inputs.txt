@@ -1,0 +1,3 @@
+--binary --timing -DSYNTHESIS --assert -j 4 -Wno-fatal --top-module entry_case
+src/candidate/PTWFilterEntry.sv
+archive/review/entry_case.sv

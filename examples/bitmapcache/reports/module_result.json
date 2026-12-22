@@ -1,0 +1,230 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "BitmapCache",
+  "spec": "@PROJECTS@/rtl2lean-verify/bitmapcache/spec_compat.md",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "`req.valid` 时载荷稳定，且 `flush` 不与需完成请求同周期",
+      "line": 371,
+      "owner": "environment",
+      "evidence": [],
+      "blocker": null,
+      "status": "environment"
+    },
+    "CK-REQ-ACCEPT": {
+      "kind": "assert",
+      "requirement": "`refill.valid` 或响应未消费时 `req.ready` 为低；接受后请求不被静默丢弃",
+      "line": 372,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-REQ-ACCEPT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_accept",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-HIT-RESP": {
+      "kind": "assert",
+      "requirement": "响应与参考模型的 `hit`/`cfs`/`order` 一致且顺序保持",
+      "line": 373,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-CORE/FC-LOOKUP-RESPONSE/CK-HIT-RESP",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_hit",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-REFILL-EVICT": {
+      "kind": "assert",
+      "requirement": "重填只写受害路，位图与替换状态按规则更新",
+      "line": 374,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-CORE/FC-REFILL-REPLACE/CK-REFILL-EVICT",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_victim",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "RTL t=137 flush 同拍门控关闭而位图仍置位，t=139 已清除旧行再次命中",
+      "status": "conflict"
+    },
+    "CK-BCLEAR": {
+      "kind": "assert",
+      "requirement": "清除后至下一次重填前查询均未命中",
+      "line": 375,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-CORE/FC-CONFIG-CLEAR/CK-BCLEAR",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_clear",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-FLUSH": {
+      "kind": "assert",
+      "requirement": "`flush` 后在途事务不产生完成，响应有效撤销",
+      "line": 376,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-RECOVERY/FC-FLUSH-RESET/CK-FLUSH",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_flush",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位后位图与替换状态为初值，首查询未命中",
+      "line": 377,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-RECOVERY/FC-FLUSH-RESET/CK-RESET",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_reset",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-MBIST": {
+      "kind": "assert",
+      "requirement": "MBIST 访问不改变功能响应的正确性",
+      "line": 378,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-MBIST/FC-MBIST/CK-MBIST",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_mbist",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": "RTL t=161：测试写后原功能数据 88 变为 34，恢复协议待确认",
+      "status": "conflict"
+    },
+    "CK-CLOCKGATE": {
+      "kind": "assert",
+      "requirement": "SRAM 时钟使能等于“功能读接受或非 `flush` 重填或 MBIST 请求或测试使能”",
+      "line": 379,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "control",
+          "path": "FG-CLOCK/FC-CLOCK-GATING/CK-CLOCKGATE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_gate",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "空组、满组、反压三类边界可达",
+      "line": 380,
+      "owner": "dut",
+      "evidence": [],
+      "blocker": null,
+      "status": "missing"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "review_required",
+    "exit_code": 3,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 1，锁存器 1"
+  },
+  "batches": {
+    "control": {
+      "scope": "slice",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 8,
+    "unresolved": 0
+  },
+  "errors": [],
+  "counterexample_batches": [],
+  "outcome": "incomplete",
+  "module_signoff": "blocked",
+  "exit_code": 3
+}

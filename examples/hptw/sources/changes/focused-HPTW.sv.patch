@@ -1,0 +1,11 @@
+--- a/HPTW.sv
++++ b/HPTW.sv
+@@ -179,7 +179,7 @@
+     (_GEN_1 ? (&af_level) : af_level == 2'h2)
+       ? {io_csr_hgatp_ppn[35:2],
+          _GEN_1 ? _GEN_2 | {gpaddr[49:39], 3'h0} : _GEN_2 | {gpaddr[40:30], 3'h0}}
+-      : {_GEN, _GEN_0[level], 3'h0};
++      : {_GEN, _GEN_0[af_level], 3'h0};
+   reg              s_pmp_check;
+   reg              s_mem_req;
+   reg              w_mem_resp;

@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "workflow_version": "1.4.0",
+  "config": "@PROJECTS@/rtl2lean-verify/pmp_checker/module.json",
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/outputs/PMPChecker_design_document_zh.md",
+  "clock_check": null,
+  "simulations": [],
+  "top": "PMPChecker",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "采样时输入稳定且不含 X",
+      "line": 356,
+      "owner": "environment"
+    },
+    "CK-PMP-HIT": {
+      "kind": "assert",
+      "requirement": "逐条 PMP 命中与参考模型一致",
+      "line": 357,
+      "owner": "dut"
+    },
+    "CK-PMA-HIT": {
+      "kind": "assert",
+      "requirement": "逐条 PMA 命中与参考模型一致",
+      "line": 358,
+      "owner": "dut"
+    },
+    "CK-PMP-VERDICT": {
+      "kind": "assert",
+      "requirement": "最低索引 PMP 权限与锁定旁路正确",
+      "line": 359,
+      "owner": "dut"
+    },
+    "CK-PMA-ATTR": {
+      "kind": "assert",
+      "requirement": "最低索引 PMA 属性与无命中默认正确",
+      "line": 360,
+      "owner": "dut"
+    },
+    "CK-CMD-CLASS": {
+      "kind": "assert",
+      "requirement": "命令类别译码与参考模型一致",
+      "line": 361,
+      "owner": "dut"
+    },
+    "CK-FAULT": {
+      "kind": "assert",
+      "requirement": "三类违例公式与极性正确",
+      "line": 362,
+      "owner": "dut"
+    },
+    "CK-MMIO": {
+      "kind": "assert",
+      "requirement": "MMIO 等于所选可缓存位取反",
+      "line": 363,
+      "owner": "dut"
+    },
+    "CK-ATOMIC": {
+      "kind": "assert",
+      "requirement": "原子许可与原子命令违例关系正确",
+      "line": 364,
+      "owner": "dut"
+    },
+    "CK-CLINT-WINDOW": {
+      "kind": "cover",
+      "requirement": "窗口内外与 debug 组合可达",
+      "line": 365,
+      "owner": "dut"
+    },
+    "CK-PRIORITY": {
+      "kind": "cover",
+      "requirement": "重叠命中组合可达",
+      "line": 366,
+      "owner": "dut"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "地址与编码边界可达",
+      "line": 367,
+      "owner": "dut"
+    },
+    "CK-STATELESS": {
+      "kind": "assert",
+      "requirement": "输出不依赖历史输入",
+      "line": 368,
+      "owner": "dut"
+    }
+  },
+  "batches": {
+    "vectors": {
+      "lock": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model",
+      "scope": "slice",
+      "links": {
+        "FG-CORE/FC-PMP-MATCH/CK-PMP-HIT": "CK-PMP-HIT",
+        "FG-CORE/FC-PMP-MATCH/CK-CLINT-WINDOW": "CK-CLINT-WINDOW",
+        "FG-CORE/FC-PMP-VERDICT/CK-PRIORITY": "CK-PRIORITY",
+        "FG-CORE/FC-FAULT/CK-COVER-BOUNDARY": "CK-COVER-BOUNDARY"
+      }
+    },
+    "permissions": {
+      "lock": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model",
+      "scope": "slice",
+      "links": {
+        "FG-CORE/FC-FAULT/CK-FAULT": "CK-FAULT",
+        "FG-CORE/FC-CMD-DECODE/CK-CMD-CLASS": "CK-CMD-CLASS",
+        "FG-CORE/FC-PMP-VERDICT/CK-PMP-VERDICT": "CK-PMP-VERDICT",
+        "FG-CORE/FC-PMA-ATTR/CK-PMA-ATTR": "CK-PMA-ATTR",
+        "FG-CORE/FC-MMIO/CK-MMIO": "CK-MMIO",
+        "FG-CORE/FC-ATOMIC/CK-ATOMIC": "CK-ATOMIC",
+        "FG-CORE/FC-PMA-MATCH/CK-PMA-HIT": "CK-PMA-HIT"
+      }
+    },
+    "indexed": {
+      "lock": "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model",
+      "scope": "slice",
+      "links": {
+        "FG-CORE/FC-PMP-MATCH/CK-PMP-HIT": "CK-PMP-HIT",
+        "FG-CORE/FC-PMA-MATCH/CK-PMA-HIT": "CK-PMA-HIT"
+      }
+    },
+    "packed": {
+      "lock": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/config_evidence.json",
+      "plan": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/plan_functions.md",
+      "model": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model",
+      "scope": "slice",
+      "links": {
+        "FG-RECOVERY/FC-RECOVERY/CK-STATELESS": "CK-STATELESS"
+      }
+    }
+  },
+  "blockers": {
+    "CK-PMP-HIT": "原文134行对10编码自相矛盾，140行全1掩码描述与掩码公式冲突，两例均回放复现。",
+    "CK-FAULT": "224行原子条件措辞与262行及CASE-ATOMIC需统一；按独立拒绝项验证。"
+  },
+  "hashes": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/inputs/PMPChecker/PMPChecker.sv": "3dc22116d1294c2abb48279a102c36b06c710f603446457bf940493cb4bdff11",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/inputs/PMPChecker/filelist.f": "7f78d134b453a4d6b8877c9a63c880f809ead0539f39aa7a57e985f61d653097",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/outputs/PMPChecker_design_document_zh.md": "23cd140b026e84e83c1e5bd4bf47ac2087d2c99eb593717100e32b7e66a0b8bc",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/checks/Monitor.sv": "c1206bbf2079dfb145b555777c65b0830101d3cf533c35891fbc856bef0cd295",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/config_evidence.json": "7a983363842f3b33938cb787fce64782e58c28ec9461c91ceeff2500210f65bc",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/Monitor.lean": "0c80172d6715065f1e0abf38a45f296932f351fdf8c46d8a458087ffa59c8f75",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/Verification.lean": "f401ba902dda3e982af5be4d1b562a097ef050e90e77eb1b5f87dd57d80ba014",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/lakefile.toml": "d7e1d02124faa6a6496d697cdd87d6fde84662e82d7ac8163dfdb93ddd8d218c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/manifest.json": "2012425758e1ce5da050acb57385e2fdf089e5f840ec554bc91db123b322c689",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model/model.ir.json": "31813f61ad71eeb95398cfb0a24e584727814b5584b76094bf81bd6241535b8c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/model.lock.json": "4b79a0c643f136ea372d35f5a42e52c8b2ad48d6ef3635c78d2d15839a981e00",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/plan_functions.md": "29be35ffb70ef07a496d3958ec30515306ae156281071e15a13ca1eca2034266",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/proof_p0_goal_pmpindex.lean": "31f162c5872cce1b40abd720f921f0308c26e35ff887eaf9c80d320ab669cc92",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/proof_p1_goal_pmaindex.lean": "fc9489346c1442709cad959780652e1d89edd5163248313fd86ad993702c6bde",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/indexed/support_all.lean": "41257d94b8663c5497b82770dde89382650f6443c8db8345f08ab35dfdc79a82",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/module.json": "9c1cff84f1cc90187d14dc936ee6dc38e3fb4601530fc912320f8ee1161a89dc",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/checks/Packed.sv": "3dd8d8b04b71d2be2fe257613a530d58db72ad486c80fd5bee21b375d1ab031c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/config_evidence.json": "18e7cb3f6bfae93e69200479713193387aa8b4d2c559c6bc9b73e1ebeae3909e",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean": "2db37de4d06924fce07e15c8f03f0cc82f35d97bd43a42538efdf149a632297d",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/Packed.lean": "f473a5330be09c14ee3aa9323dddb960259424d07b35f6ecf624a4c11b7c3ae7",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_0.lean": "8034f07ff9198fa2233907fe8d46cb0cc0db50eef6ad24c9740ff4ae1b812dd3",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_1.lean": "32e2b8c3f4e38a21caed1670f448af5e0106d76039b14c48989752266ad78e7e",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_2.lean": "0f01dbb9294f191a9670b0e1f144ac0c1435e29aeb971594bf0eaa99bc2769cd",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_3.lean": "621618c3705d8dbf5e9c814dac170e793dcee11409b502e7642ebfa2396eb677",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_4.lean": "74a280533e127348789b06ca307bd9e04b65489f84dc2a6a4f7ff45b3c8a2508",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_5.lean": "fd0a407abb2b78de4e154d091f8bc60842b687f5eaf561ded918986b522be3cc",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_6.lean": "9b99e99f4cd26171a3e8da1e65610b18ac8979a93a78aaa453911d2968741c4c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/RTL2LeanGates_7.lean": "9239411b51c5dff89a997fb5562d5878e8a11555573cce1e317690ef6dd83ae6",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/Verification.lean": "c68344661fe204744abf038b7e37cd1624f93c9c70fb04ce7e15d59ca304c47b",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/lakefile.toml": "bfeb6e6f829da26ddac351bb223821cb710ca32703d5d9c4146842be05070607",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/manifest.json": "ab444967c039667e2d4063a7d26091d902b74906e4513636dd261e371675f886",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/model.ir.json": "f23ccb00498882c4f5d395d322a65774312e2a963d7f48a58c23554226212780",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model.lock.json": "523d5748ab4bb1de854e367a7252775dab991d6ecc9ac298c651c75af8be23c4",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/plan_functions.md": "a91724ab8d6d8f771ee6b26afd0e640ccfe563ff19440fb89738ac7d9edee36c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/proof_lean_goal_history.lean": "300751b4f046ed828ce4795cfbe8b3372338df604b7aa21ca069d7bef1b1a5cd",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/checks/Monitor.sv": "f2656ee0105733f72f2e3842a34d57eb9bbebf73f9b7a36400691cf0463af537",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/config_evidence.json": "b4563f92af69bdf156568c4336d71e7e1363503cf26d168cdc1e2edc9c522854",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/Monitor.lean": "4b14830405f9821e00777b6335cc83e4bd49befbf7d796a7717b8a1b6ad4ed75",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/Verification.lean": "fc065eebe51a5ac22e015a454b5850cb217aea71917adac412c51a9fd413739c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/lakefile.toml": "d7e1d02124faa6a6496d697cdd87d6fde84662e82d7ac8163dfdb93ddd8d218c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/manifest.json": "5976806192262e86bbcb598639400839ff69859810b978c119a8acadd11e1d0c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model/model.ir.json": "61e0c9c6fc92df80b9dbbaf9e50170a92bf0d347a5502951ce0a806d52c695d8",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/model.lock.json": "fcbc141d0309fced23056654d1dfeef55290520691a9b268c5ab9f7edf0daa66",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/plan_functions.md": "24260b6051027ed5aa81d1b018fdfd14ea6e486bae306a112744f430f1a740c6",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p0_goal_fault0.lean": "15eba7f79ff9813fe3d4c6dd84866163bfa3640bb61b69d213c1d6192d229327",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p10_goal_pma1.lean": "6a53a3174aa3c2e77e64720f22e9824be6b90502d95eed02b8ef5ddb815f3e9f",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p11_goal_pma2.lean": "88fb53a8e03094bc7dab334e50b65b9b8ce7ffe567a6cb8954dc614d50323944",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p12_goal_cache.lean": "5e2f3b913d8a7e04df36c47db9564a727fb5cc291b76e9eae1e6263a102fdd92",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p13_goal_atom.lean": "a0a02e79955fae8d9f616c517e6c1eaa36d0d7e259a266ad510b3a75f2139378",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p14_goal_match.lean": "0f2e7c542ec7853533f816708394ce2674ba5ec5fca7e1ad9f35af287ea29e70",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p1_goal_fault1.lean": "beb1fd50b21ce0124394d0072a76938c326fcf157def923928be8043b6cac1ad",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p2_goal_fault2.lean": "890e55262f41751d997384375273b5a96c63bc7fdced738d596d0fb85f28cd4f",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p3_goal_class0.lean": "1255c56980e983c47f35c6d4b8ad0918111f5aacc36d1a56d51bb3a60faf9500",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p4_goal_class1.lean": "67dcc4c0708220193842a036790c5ffbc55f8cec484912fac86c4bfc45755f59",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p5_goal_class2.lean": "c8e4ae65d944cdb959ced29f2b093afedd90505e04c276444a6ee43a72ea634b",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p6_goal_pmp0.lean": "708e2c8ffc8f101e6d0bf5db5ed768d272e420a79fa71f2970984c269ac7662e",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p7_goal_pmp1.lean": "1db27371175ebf3e033fb6386286a3d43ee30ba42b88a0098e449341a8d74f5c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p8_goal_pmp2.lean": "8abdc4fcdb191fa6aff40120452d8e81918f2eb7ce2ec98d19b2bebfb12d5738",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/proof_p9_goal_pma0.lean": "b2cea56c33f63d592b675cdcf52e0bfe82088586e3602b57c1d6a20e810f12f4",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/permissions/support_all.lean": "97f3a4c794ded0c7a0773e250b6d17352f6c60a2c16c61335f15aef25b057ab5",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv": "bc612777bc31d04cb2af4862860a5800dab6b5d4347e89d89cbc516331261a44",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/config_evidence.json": "73719ddf50bd253246e5c9311aad4f9a631f9bb39ed3fb7a1663d4aca4167cf6",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/Monitor.lean": "067400e6caa808dc8950964020ccb6265f77486e00a03ee360186bd9b0d48e82",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/Verification.lean": "07f34e689dcda6c498001e37cbfbf239544680abe70fbe3c680807ba95a71bc3",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/lakefile.toml": "d7e1d02124faa6a6496d697cdd87d6fde84662e82d7ac8163dfdb93ddd8d218c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/manifest.json": "ef3a2593c9a70dbe65e69d7f5e8fef085f6110f07f82884861c202acee7922b6",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model/model.ir.json": "a658ff615d51217a22ddc715ef90a1628c795ad1213bc873de33089ae093dac0",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/model.lock.json": "6d790c4c5924ddc41e5307afe0eb8b8c4186c8a5fd1cf8bac4dd78017bf173c6",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/plan_functions.md": "6c343a2e0c00a0a26f6de5edc83a2c73e905ce0e9edad96e0b7d2d5d11f0d834",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p0_goal_strict0.lean": "f85094597d8e357d311d343f1b00b01c4ccbb6e67ea83dcbb0cfe5f5760abe1e",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p10_goal_edge10.lean": "405bb75592cec32eec8139dfc7fe7001294eec6d1058153301f6968e2f489b21",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p11_goal_edge11.lean": "176a6aa36c26bc85e8f774f6d07902d56a8c341bf4ea408e0d1c5da37e287306",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p1_goal_strict1.lean": "a06a64132fcac32970dba6e2eca7d53459cc44c67d364c23dc749f01fa47f75c",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p2_goal_window2.lean": "3cf8c91cbe2a9766c2d340730aa5093f245093a4b83ffb51a80b652f7b4f8463",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p3_goal_window3.lean": "bfce0cc027e13eb50768804c4544a34368606832c01aa8ecb852a487e650d863",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p4_goal_window4.lean": "08dec9108d128fee8378e8cd678061d5c16f39a1ec9c16cd4000934b54a6529a",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p5_goal_window5.lean": "41295e8db30e062c91e90fcbfd45ceadea7130927f4b4d9ab8fa0cdc09ad6327",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p6_goal_priority.lean": "103353ceb31806a4280779e51b2dc5e1b1f7e162ee84809d265d02199cb5e750",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p7_goal_edge7.lean": "5ad4682609d4817505e3a49c8dc92c2325cfd5eaa0cc4a61aae5c92eec69acc0",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p8_goal_edge8.lean": "bbf12bfd8a3148bd01d990efe5692f261d416d09295cb4179178d4392bdb9f65",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/proof_p9_goal_edge9.lean": "fb76754ba034c4ee11afb91f5a074da00116d356544ef16133b24a7f9ab0fc29"
+  }
+}

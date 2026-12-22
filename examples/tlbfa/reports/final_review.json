@@ -1,0 +1,31 @@
+{
+  "component": "tlbfa",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "候选在原热复位向量上将 hit/PPN 从 1/9 清至 0/0。其余变体和父级待验证。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [
+    "R01"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "R01",
+      "component": "tlbfa",
+      "category": "disposition",
+      "check": "CK-RESET",
+      "title": "CK-RESET",
+      "status": "候选定向通过",
+      "observation": "重放原见证，t4 热复位时 hit/PPN 由 1/9 变为 0/0。未外推至所有变体。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/replay/tlbfa/candidate/p0_goal_reset.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "component": "llptw",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "增加 SYNTHESIS 后时钟预检通过。候选仲裁依次发出 VPN 9 和 a，输出保持、冲刷及位图配置仍待处理。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "C06",
+    "C07",
+    "C08"
+  ],
+  "disposition_ids": [
+    "C09"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C06",
+      "component": "llptw",
+      "category": "open",
+      "check": "CK-OUT-HANDSHAKE",
+      "title": "等待期间结果 ID、VPN 和 AF 改变",
+      "status": "候选版仍复现",
+      "observation": "两版在 t7→8 均处于背压，输出 ID 从 1 到 0，VPN 从 0x10 到 0x8，AF 从 1 到 0。",
+      "assessment": "PageTableWalker.scala 1226–1239 行实时按 mem_ptr 读取结果。多槽缓存通知补丁没有锁定该结果端口。 单独检查结果输出的载荷保持、消费顺序，以及同一结果能否被重复消费。",
+      "rtl": "LLPTW:732,4427",
+      "scala": "PageTableWalker.scala",
+      "evidence": [
+        "reports/replay/llptw/original/trace.txt",
+        "reports/replay/llptw/candidate/trace.txt"
+      ]
+    },
+    {
+      "id": "C07",
+      "component": "llptw",
+      "category": "open",
+      "check": "CK-RECOVERY",
+      "title": "冲刷当拍的两路有效信号仍高",
+      "status": "候选版仍复现",
+      "observation": "候选版 t43 冲刷当拍结果和 cache 的 valid 均为 1，两路 ready 都是 0。t44 已清空。",
+      "assessment": "PageTableWalker.scala 1220–1227、1288–1289 行在冲刷时更新状态，结果和缓存输出仍可反映沿前状态。 原同拍撤销要求仍冲突。补测 ready=1，并跟踪下游是否采纳旧事务。",
+      "rtl": "LLPTW:4427,4482",
+      "scala": "PageTableWalker.scala",
+      "evidence": [
+        "reports/replay/llptw/original/trace.txt",
+        "reports/replay/llptw/candidate/trace.txt"
+      ]
+    },
+    {
+      "id": "C08",
+      "component": "llptw",
+      "category": "open",
+      "check": "CK-BITMAP-CFG",
+      "title": "关闭位图后在途请求仍握手",
+      "status": "候选版仍复现",
+      "observation": "t30 CMODE 改变使 bitmap_enable=0，在途请求仍有效。测试台 t31 拉高 ready，完成握手。",
+      "assessment": "PageTableWalker.scala 1293 行位图请求由仲裁结果和冲刷门控，未直接按当前 CMODE 再次过滤在途项。 确定动态禁用时在途请求应排空还是撤销，分别验证存量和新请求。",
+      "rtl": "LLPTW:4489",
+      "scala": "PageTableWalker.scala",
+      "evidence": [
+        "reports/replay/llptw/original/trace.txt",
+        "reports/replay/llptw/candidate/trace.txt"
+      ]
+    },
+    {
+      "id": "C09",
+      "component": "llptw",
+      "category": "disposition",
+      "check": "CK-CACHE",
+      "title": "CK-CACHE",
+      "status": "候选定向通过",
+      "observation": "多槽不再合并为错误 VPN，顺序发出 9 和 a。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/related/llptw-summary.txt"
+      ]
+    }
+  ]
+}

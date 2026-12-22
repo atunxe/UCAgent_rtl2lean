@@ -1,0 +1,65 @@
+﻿component,batch,scope,ck,id,kind,status,statement,description,reason,theorem_or_witness,evidence,result,review_id,review_status
+l2tlbwrapper,control,slice,CK-REQ-PRIORITY,p0_goal_priority,assert,proven,goal_priority: assert(!(v0 && r1)),[FG-CORE/FC-BEHAVIOR/CK-REQ-PRIORITY] Port zero excludes port one.,Lean checked the supplied theorem,RTL2LeanProofs.p0_goal_priority,evidence/proofs/proof_priority.lean,certificates/control/result_proof.json,,
+l2tlbwrapper,control,slice,CK-REQ-PRIORITY,p1_goal_both,cover,covered,goal_both: cover(!reset && v0 && v1 && r0 && !r1),[FG-CORE/FC-BEHAVIOR/CK-REQ-PRIORITY] Both ports compete.,Lean verified the event on an admissible finite prefix,RTL2LeanProofs.p1_goal_both_witness; certified_p1_goal_both,evidence/proofs/proof_both.lean,certificates/control/result_proof.json,,
+l2tlbwrapper,control,slice,CK-MEM-ALIGN,p2_goal_align,assert,proven,goal_align: assert(!auto_out_a_valid || auto_out_a_bits_address[5:0]==0),[FG-CORE/FC-MEMORY/CK-MEM-ALIGN] Issued line starts on a 64 byte boundary.,Lean checked the supplied theorem,RTL2LeanProofs.p2_goal_align,evidence/proofs/proof_align.lean,certificates/control/result_proof.json,,
+l2tlbwrapper,control,slice,CK-MEM-GATE,p3_goal_gate,assert,proven,goal_gate: assert(!(auto_out_a_valid && (flush || _wfiReq_delay_io_out))),[FG-CORE/FC-MEMORY/CK-MEM-GATE] Neither cancellation window permits a valid A.,Lean checked the supplied theorem,RTL2LeanProofs.p3_goal_gate,evidence/proofs/proof_gate.lean,certificates/control/result_proof.json,,
+l2tlbwrapper,control,slice,CK-MEM-GATE,p4_goal_hold,assert,counterexample,goal_hold: assert(reset || !stalled || (auto_out_a_valid && payload==prev)),[FG-CORE/FC-MEMORY/CK-MEM-GATE] Pending offer must persist with identical payload.,Lean verified the event on an admissible finite prefix,RTL2LeanProofs.p4_goal_hold_counterexample; certified_p4_goal_hold,evidence/proofs/proof_hold.lean,certificates/control/result_proof.json,A08,候选仍复现
+l2tlbwrapper,control,slice,CK-MEM-GATE,p5_goal_resume,cover,covered,goal_resume: cover(!reset && withdrawn && auto_out_a_valid && payload==prev),[FG-CORE/FC-MEMORY/CK-MEM-GATE] WFI withdrawal followed by renewed offer matching gated bus.,Lean verified the event on an admissible finite prefix,RTL2LeanProofs.p5_goal_resume_witness; certified_p5_goal_resume,evidence/proofs/proof_resume.lean,certificates/control/result_proof.json,,
+l2tlbwrapper,pipeline,slice,CK-PERF-PIPE,lean_goal_perf,custom,proven,"∀ (s : Model.State) (a b c : Model.Inputs),
+  (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_0_value = a._ptw_io_perf_0_value ∧
+    (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_1_value = a._ptw_io_perf_1_value ∧
+      (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_2_value = a._ptw_io_perf_2_value ∧
+        (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_3_value = a._ptw_io_perf_3_value ∧
+          (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_4_value = a._ptw_io_perf_4_value ∧
+            (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_5_value =
+                a._ptw_io_perf_5_value ∧
+              (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_6_value =
+                  a._ptw_io_perf_6_value ∧
+                (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_7_value =
+                    a._ptw_io_perf_7_value ∧
+                  (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_8_value =
+                      a._ptw_io_perf_8_value ∧
+                    (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_9_value =
+                        a._ptw_io_perf_9_value ∧
+                      (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_10_value =
+                          a._ptw_io_perf_10_value ∧
+                        (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_11_value =
+                            a._ptw_io_perf_11_value ∧
+                          (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_12_value =
+                              a._ptw_io_perf_12_value ∧
+                            (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_13_value =
+                                a._ptw_io_perf_13_value ∧
+                              (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_14_value =
+                                  a._ptw_io_perf_14_value ∧
+                                (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_15_value =
+                                    a._ptw_io_perf_15_value ∧
+                                  (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_perf_16_value =
+                                      a._ptw_io_perf_16_value ∧
+                                    (Model.step (Model.step (Model.step s a).fst b).fst
+                                                c).snd.outputs.io_perf_17_value =
+                                        a._ptw_io_perf_17_value ∧
+                                      (Model.step (Model.step (Model.step s a).fst b).fst
+                                                c).snd.outputs.io_perf_18_value =
+                                        a._ptw_io_perf_18_value",[FG-CORE/FC-BEHAVIOR/CK-PERF-PIPE] All channels preserve the input from two rising edges ago.,Lean checked the supplied theorem,RTL2LeanProofs.lean_goal_perf,evidence/pipeline/proofs/proof_perf.lean,certificates/pipeline/result_proof.json,,
+l2tlbwrapper,pipeline,slice,CK-WFI-SAFE,lean_goal_safe,custom,proven,"∀ (s : Model.State) (a b c : Model.Inputs),
+  (Model.step (Model.step (Model.step s a).fst b).fst c).snd.outputs.io_wfi_wfiSafe =
+    if
+        a.io_wfi_wfiReq = 1 ∧
+          b.waiting_resp_0 = 0 ∧
+            b.waiting_resp_1 = 0 ∧
+              b.waiting_resp_2 = 0 ∧
+                b.waiting_resp_3 = 0 ∧
+                  b.waiting_resp_4 = 0 ∧
+                    b.waiting_resp_5 = 0 ∧
+                      b.waiting_resp_6 = 0 ∧
+                        b.waiting_resp_7 = 0 ∧
+                          b.waiting_resp_8 = 0 ∧
+                            b.waiting_resp_9 = 0 ∧
+                              b.waiting_resp_10 = 0 ∧
+                                b.waiting_resp_11 = 0 ∧
+                                  b.waiting_resp_12 = 0 ∧
+                                    b.waiting_resp_13 = 0 ∧ b.waiting_resp_14 = 0 ∧ b.waiting_resp_15 = 0 then
+      1
+    else 0",[FG-CORE/FC-MEMORY/CK-WFI-SAFE] Safe reflects the request and absence of outstanding responses one sample later.,Lean checked the supplied theorem,RTL2LeanProofs.lean_goal_safe,evidence/pipeline/proofs/proof_safe.lean,certificates/pipeline/result_proof.json,,
+l2tlbwrapper,prefetch,slice,CK-PREFETCH-HISTORY,p0_goal_unique,assert,counterexample,goal_unique: assert(!duplicate),[FG-RECOVERY/FC-CONFIG/CK-PREFETCH-HISTORY] Accepted line differs from the previous four transfers.,Lean verified the event on an admissible finite prefix,RTL2LeanProofs.p0_goal_unique_counterexample; certified_p0_goal_unique,evidence/prefetch/proofs/proof_unique.lean,certificates/prefetch/result_proof.json,X06,子模块候选通过
+l2tlbwrapper,prefetch,slice,CK-PREFETCH-HISTORY,p1_goal_fill,cover,covered,goal_fill: cover(used==7 && !duplicate && a!=b && b!=c && a!=c),[FG-RECOVERY/FC-CONFIG/CK-PREFETCH-HISTORY] Accept a fourth distinct line.,Lean verified the event on an admissible finite prefix,RTL2LeanProofs.p1_goal_fill_witness; certified_p1_goal_fill,evidence/prefetch/proofs/proof_fill.lean,certificates/prefetch/result_proof.json,,

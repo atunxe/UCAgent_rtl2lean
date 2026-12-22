@@ -1,0 +1,29 @@
+{
+  "top":"Bitmap", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"../../mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/outputs_v2/Bitmap_design_document_zh.md",
+  "filelist":"../../mmu-multi-ready-20261206-rtl2spec-output/bitmap/workspace/inputs/Bitmap/filelist.f",
+  "owners":{"CK-REQ-READY":"dut"},
+  "blockers":{
+    "CK-REQ-READY":"任意槽状态的组合等价已在切片证明，整模仅检查从空到满。",
+    "CK-REQ-ACCEPT":"按可观察地址、标签和结果检查，未逐字段证明任意分配槽。",
+    "CK-PMP-FAULT":"三类访问错误及跨槽同时命中为定向场景；尚未证明所有竞争。",
+    "CK-CACHE-HIT":"八槽逆序返回为定向场景，未覆盖任意乱序和数据组合。",
+    "CK-CACHE-MISS":"单笔定向，未证明任意并发未命中。",
+    "CK-MEM-ADDR-ID":"八个 ID 与两种基址为样本，未证明任意地址。",
+    "CK-MEM-RESP-DATA":"八个字及字节索引为定向样本，非任意 512 位数据。",
+    "CK-DUP-MERGE":"发出、等待、返回三种合并时机，未证明任意多路合并。",
+    "CK-RESP-ORDER":"组合选择器切片已证；整模按拍重选与背压保持冲突。",
+    "CK-RESP-PAYLOAD":"已核验反例：第5拍唤醒阻塞导致 valid 撤销；第8拍低序号抢占导致 ID 6 变 3。均无 flush。",
+    "CK-REFILL":"仅检查定向命中、未命中；PMP 错误也会伴随 refill，需明确预期。",
+    "CK-WAKEUP-QUALIFY":"只检查代表性属性组合及负载。",
+    "CK-WAKEUP-HOLD":"保持与恢复为定向检查，需裁定与响应严格保持的冲突。",
+    "CK-FLUSH-CLEAR":"五类 flush 定向检查；挂起唤醒跨 flush 保留，同编号复用待核对。",
+    "CK-RESET-CLEAR":"只检查采样沿复位后恢复，没有任意异步相位证明。",
+    "CK-CFG-BMA":"有稳定基址样本和超出稳定约束的变化测试，未证明任意 mask 仲裁。"
+  },
+  "batches":[
+    {"name":"original","scope":"full","lock":"original.lock.json","inventory":"original_inventory.json"},
+    {"name":"selection","scope":"slice","lock":"select.lock.json","inventory":"select_inventory.json"},
+    {"name":"monitor","scope":"slice","lock":"monitor.lock.json","inventory":"monitor_inventory.json"}
+  ]
+}

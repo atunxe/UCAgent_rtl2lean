@@ -1,0 +1,22 @@
+[
+  {
+    "file": "evidence/proof_p0_goal_stable_id.lean",
+    "property": "p0_goal_stable_id",
+    "purpose": "Slice trace p0_goal_stable_id"
+  },
+  {
+    "file": "evidence/proof_p1_goal_stable_cache.lean",
+    "property": "p1_goal_stable_cache",
+    "purpose": "Slice trace p1_goal_stable_cache"
+  },
+  {
+    "file": "evidence/proof_p2_goal_immediate.lean",
+    "property": "p2_goal_immediate",
+    "purpose": "Slice trace p2_goal_immediate"
+  },
+  {
+    "file": "evidence/proof_p3_goal_live.lean",
+    "property": "p3_goal_live",
+    "purpose": "Slice trace p3_goal_live"
+  }
+]

@@ -1,0 +1,4 @@
+--binary --timing -DSYNTHESIS -j 4 -Wno-fatal --top-module Replay --no-assert
+src/base/PMPChecker.sv
+archive/reports/pmp_checker/vectors/checks/Monitor.sv
+test/pmp.sv

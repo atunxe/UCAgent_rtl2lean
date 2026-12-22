@@ -1,0 +1,82 @@
+--- a/TLBFA.sv
++++ b/TLBFA.sv
+@@ -9967,7 +9967,64 @@
+       entries_47_vmid <= _entries_vmid_T_1;
+       entries_47_s2xlate <= io_w_bits_data_s2xlate;
+     end
+-    if (io_r_req_0_valid) begin
++    io_r_resp_0_valid_REG <= io_r_req_0_valid;
++    reqVpn <= io_r_req_0_bits_vpn;
++    if (io_w_valid)
++      refill_wayIdx_reg <= io_w_bits_wayIdx;
++    REG <= io_w_valid;
++  end // always @(posedge)
++  always @(posedge clock or posedge reset) begin
++    if (reset) begin
++      hitVecReg_0 <= 1'b0;
++      hitVecReg_1 <= 1'b0;
++      hitVecReg_2 <= 1'b0;
++      hitVecReg_3 <= 1'b0;
++      hitVecReg_4 <= 1'b0;
++      hitVecReg_5 <= 1'b0;
++      hitVecReg_6 <= 1'b0;
++      hitVecReg_7 <= 1'b0;
++      hitVecReg_8 <= 1'b0;
++      hitVecReg_9 <= 1'b0;
++      hitVecReg_10 <= 1'b0;
++      hitVecReg_11 <= 1'b0;
++      hitVecReg_12 <= 1'b0;
++      hitVecReg_13 <= 1'b0;
++      hitVecReg_14 <= 1'b0;
++      hitVecReg_15 <= 1'b0;
++      hitVecReg_16 <= 1'b0;
++      hitVecReg_17 <= 1'b0;
++      hitVecReg_18 <= 1'b0;
++      hitVecReg_19 <= 1'b0;
++      hitVecReg_20 <= 1'b0;
++      hitVecReg_21 <= 1'b0;
++      hitVecReg_22 <= 1'b0;
++      hitVecReg_23 <= 1'b0;
++      hitVecReg_24 <= 1'b0;
++      hitVecReg_25 <= 1'b0;
++      hitVecReg_26 <= 1'b0;
++      hitVecReg_27 <= 1'b0;
++      hitVecReg_28 <= 1'b0;
++      hitVecReg_29 <= 1'b0;
++      hitVecReg_30 <= 1'b0;
++      hitVecReg_31 <= 1'b0;
++      hitVecReg_32 <= 1'b0;
++      hitVecReg_33 <= 1'b0;
++      hitVecReg_34 <= 1'b0;
++      hitVecReg_35 <= 1'b0;
++      hitVecReg_36 <= 1'b0;
++      hitVecReg_37 <= 1'b0;
++      hitVecReg_38 <= 1'b0;
++      hitVecReg_39 <= 1'b0;
++      hitVecReg_40 <= 1'b0;
++      hitVecReg_41 <= 1'b0;
++      hitVecReg_42 <= 1'b0;
++      hitVecReg_43 <= 1'b0;
++      hitVecReg_44 <= 1'b0;
++      hitVecReg_45 <= 1'b0;
++      hitVecReg_46 <= 1'b0;
++      hitVecReg_47 <= 1'b0;
++    end
++    else if (io_r_req_0_valid) begin
+       hitVecReg_0 <=
+         entries_0_s2xlate == io_r_req_0_bits_s2xlate
+         & (_hitVec_hit_asid_hit_T_141 | entries_0_asid == hitVec_hit_x2
+@@ -10641,12 +10698,7 @@
+              & _hitVec_hit_pteidx_hit_T_331 & ~entries_47_n)
+            | _GEN_141[io_r_req_0_bits_vpn[2:0]]) & v_47 & ~(refill_mask[47]);
+     end
+-    io_r_resp_0_valid_REG <= io_r_req_0_valid;
+-    reqVpn <= io_r_req_0_bits_vpn;
+-    if (io_w_valid)
+-      refill_wayIdx_reg <= io_w_bits_wayIdx;
+-    REG <= io_w_valid;
+-  end // always @(posedge)
++  end // always @(posedge or posedge)
+   `ifdef ENABLE_INITIAL_REG_
+     `ifdef FIRRTL_BEFORE_INITIAL
+       `FIRRTL_BEFORE_INITIAL

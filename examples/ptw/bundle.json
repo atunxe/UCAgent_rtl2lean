@@ -1,0 +1,144 @@
+{
+  "top": "PTW",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "4888582474fbd0e42b7f92e8bdec3102db036691f1613b3fa5fc9d0fab984d36",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 2,
+    "bounded_proven": 0,
+    "counterexample": 6,
+    "covered": 31,
+    "proven": 3,
+    "unresolved": 21
+  },
+  "ck_counts": {
+    "conflict": 6,
+    "partial": 4,
+    "counterexample": 3
+  },
+  "modeling_run": "openai/gpt-6.3-astra",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "4888582474fbd0e42b7f92e8bdec3102db036691f1613b3fa5fc9d0fab984d36",
+  "format": "MMU source review v1",
+  "component": "ptw",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "interfaces",
+  "groups": {
+    "interfaces": {
+      "scope": "full",
+      "top": "PTW",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 3,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/interfaces.f",
+      "model_module": "PTW",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/interfaces/result_proof.json",
+      "original_result_sha256": "e83bce14352735224f0730f7e4c9449a4ebc5f0b728e4eab2cb3f23ef461dfd6",
+      "goal_origin": "locked"
+    },
+    "transactions": {
+      "scope": "cone",
+      "top": "PackedWalk",
+      "model": "model/transactions",
+      "evidence": "evidence/transactions",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 1,
+        "bounded_proven": 0,
+        "counterexample": 3,
+        "covered": 12,
+        "proven": 0,
+        "unresolved": 7
+      },
+      "filelist": "sources/filelists/transactions.f",
+      "model_module": "PackedWalk",
+      "goals": "evidence/transactions/LeanGoals.lean",
+      "result": "certificates/transactions/result_proof.json",
+      "original_result_sha256": "292ab423a3ee26fd32d7731113ac28c28406170040acf8074e1122c9e4b8199f",
+      "certificate": "certificates/transactions/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "directed": {
+      "scope": "slice",
+      "top": "Directed",
+      "model": "model/directed",
+      "evidence": "evidence/directed",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 1,
+        "bounded_proven": 0,
+        "counterexample": 3,
+        "covered": 12,
+        "proven": 0,
+        "unresolved": 7
+      },
+      "filelist": "sources/filelists/directed.f",
+      "model_module": "Directed",
+      "goals": "evidence/directed/LeanGoals.lean",
+      "result": "certificates/directed/result_proof.json",
+      "original_result_sha256": "c08f0684521e0bada03b679d3b9bbf1b6af9976c2f5ba4fa18c5c4242d01a157",
+      "certificate": "certificates/directed/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "control": {
+      "scope": "cone",
+      "top": "Packed",
+      "model": "model/control",
+      "evidence": "evidence/control",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "open_or_bounded",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 7,
+        "proven": 0,
+        "unresolved": 7
+      },
+      "filelist": "sources/filelists/control.f",
+      "model_module": "Packed",
+      "goals": "evidence/control/LeanGoals.lean",
+      "result": "certificates/control/result_proof.json",
+      "original_result_sha256": "22856c4f19499734f04d5968b95cbb8663dd860b4e0b2681be3e3bf062601584",
+      "certificate": "certificates/control/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "fresh",
+  "run_id": "20261221-194438-29neofac",
+  "attempt": "attempt-nv51gkaw",
+  "runner_status": "counterexample"
+}

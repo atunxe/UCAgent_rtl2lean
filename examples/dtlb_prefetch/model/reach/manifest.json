@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "top": "Reach",
+  "model_module": "Reach",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2",
+    "RTL2LeanGates_3",
+    "RTL2LeanGates_4",
+    "RTL2LeanGates_5",
+    "RTL2LeanGates_6",
+    "RTL2LeanGates_7"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_5.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLBFA_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLB_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbAccessCheck.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbRequestPrepare_1.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbStorageWrapper_3.sv",
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch",
+  "input_files": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_5.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLBFA_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLB_3.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbAccessCheck.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbRequestPrepare_1.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbStorageWrapper_3.sv",
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_3.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_5.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLBFA_3.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLB_3.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbAccessCheck.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbRequestPrepare_1.sv",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbStorageWrapper_3.sv",
+      "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_3.sv": "8bb75aa83aa3186f514cbefec0b11aef757ae1770789d01661d6b80085e5395d",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/DelayN_5.sv": "6cc4a2285e03cb125e7ea0a50b9cdea707da4a74d20429225311edaf0d393590",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLBFA_3.sv": "ccce2b85c00dbd90880729e1da09ebbc9da08681ccb884323b433f4b3d7995d8",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TLB_3.sv": "7bc63a9105260fcd5f5412fe7a367ecb1e9432874139dfb424830835bc298784",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbAccessCheck.sv": "5e6ab93e45b58508d49be1df43235012f1b9e2dbb352fc1797c6589fcf741dc8",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbRequestPrepare_1.sv": "e97da2c345c7f7461eb46b9809dbb035b926cea5db68abcf69494de9b80e210a",
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/dtlb_prefetch/workspace/inputs/TLB_3/TlbStorageWrapper_3.sv": "5b021ca5b36e14e67a9eed43e1e15bb0ab57c06bcce14f049fb2ea1e699c93c4",
+      "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv": "bea4d9d9038bec05925143bba92d920f666b7f330c100486590a8910d8fb265d"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_wait_req",
+      "index": 0,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv:125:3",
+      "end_line": 125,
+      "instance": "Reach",
+      "label": "goal_wait_req",
+      "description": "[FG-CORE/FC-PTW/CK-COVER-WAIT] Cold translated miss launches VPN 0x12 without a matching return.",
+      "statement": "goal_wait_req: cover (t==5 && resp && miss && walk && vpn==18 && cfg==1)",
+      "lean": {
+        "statement": "Model.p0_goal_wait_req_reachable",
+        "frame_predicate": "Model.p0_goal_wait_req_hit",
+        "theorem": "RTL2LeanProofs.p0_goal_wait_req",
+        "trace": "RTL2LeanProofs.p0_goal_wait_req_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p1_goal_config0",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv:127:3",
+      "end_line": 127,
+      "instance": "Reach",
+      "label": "goal_config0",
+      "description": "[FG-CORE/FC-CONFIG/CK-COVER-CONFIG] Valid response for configuration 0 (bare or stage index plus one).",
+      "statement": "goal_config0: cover (t==5 && resp && cfg==0 && !miss && !walk && pa==48'h12345)",
+      "lean": {
+        "statement": "Model.p1_goal_config0_reachable",
+        "frame_predicate": "Model.p1_goal_config0_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_config0",
+        "trace": "RTL2LeanProofs.p1_goal_config0_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p2_goal_config1",
+      "index": 2,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv:129:3",
+      "end_line": 129,
+      "instance": "Reach",
+      "label": "goal_config1",
+      "description": "[FG-CORE/FC-CONFIG/CK-COVER-CONFIG] Valid response for configuration 1 (bare or stage index plus one).",
+      "statement": "goal_config1: cover (t==5 && resp && cfg==1 && walk && miss && stage==0)",
+      "lean": {
+        "statement": "Model.p2_goal_config1_reachable",
+        "frame_predicate": "Model.p2_goal_config1_hit",
+        "theorem": "RTL2LeanProofs.p2_goal_config1",
+        "trace": "RTL2LeanProofs.p2_goal_config1_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p3_goal_config2",
+      "index": 3,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv:131:3",
+      "end_line": 131,
+      "instance": "Reach",
+      "label": "goal_config2",
+      "description": "[FG-CORE/FC-CONFIG/CK-COVER-CONFIG] Valid response for configuration 2 (bare or stage index plus one).",
+      "statement": "goal_config2: cover (t==5 && resp && cfg==2 && walk && miss && stage==1)",
+      "lean": {
+        "statement": "Model.p3_goal_config2_reachable",
+        "frame_predicate": "Model.p3_goal_config2_hit",
+        "theorem": "RTL2LeanProofs.p3_goal_config2",
+        "trace": "RTL2LeanProofs.p3_goal_config2_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p4_goal_config3",
+      "index": 4,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv:133:3",
+      "end_line": 133,
+      "instance": "Reach",
+      "label": "goal_config3",
+      "description": "[FG-CORE/FC-CONFIG/CK-COVER-CONFIG] Valid response for configuration 3 (bare or stage index plus one).",
+      "statement": "goal_config3: cover (t==5 && resp && cfg==3 && walk && miss && stage==2)",
+      "lean": {
+        "statement": "Model.p4_goal_config3_reachable",
+        "frame_predicate": "Model.p4_goal_config3_hit",
+        "theorem": "RTL2LeanProofs.p4_goal_config3",
+        "trace": "RTL2LeanProofs.p4_goal_config3_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p5_goal_config4",
+      "index": 5,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/reach/checks/top_reach.sv:135:3",
+      "end_line": 135,
+      "instance": "Reach",
+      "label": "goal_config4",
+      "description": "[FG-CORE/FC-CONFIG/CK-COVER-CONFIG] Valid response for configuration 4 (bare or stage index plus one).",
+      "statement": "goal_config4: cover (t==5 && resp && cfg==4 && walk && miss && stage==3)",
+      "lean": {
+        "statement": "Model.p5_goal_config4_reachable",
+        "frame_predicate": "Model.p5_goal_config4_hit",
+        "theorem": "RTL2LeanProofs.p5_goal_config4",
+        "trace": "RTL2LeanProofs.p5_goal_config4_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

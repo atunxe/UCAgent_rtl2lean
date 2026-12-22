@@ -1,0 +1,21 @@
+--- a/src/main/scala/xiangshan/cache/mmu/Repeater.scala
++++ b/src/main/scala/xiangshan/cache/mmu/Repeater.scala
+@@ -508,7 +508,7 @@
+   val newMatchVec_early = io.tlb.req.map(a => io.tlb.req.map(b => a.bits.vpn === b.bits.vpn && a.bits.s2xlate === b.bits.s2xlate))
+ 
+   (0 until Width) foreach { i =>
+-    tlb_req(i).valid := GatedValidRegNext(io.tlb.req(i).valid &&
++    tlb_req(i).valid := GatedValidRegNext(io.tlb.req(i).fire &&
+       !(ptwResp_valid && ptwResp_hit(io.tlb.req(i).bits.vpn, io.tlb.req(i).bits.s2xlate, ptwResp)) &&
+       !Cat(lastReqMatchVec_early(i)).orR,
+       init = false.B)
+@@ -559,7 +559,8 @@
+ 
+   // the req may recv false ready, but actually received. Filter and TLB will handle it.
+   val enqNum_fake = PopCount(io.tlb.req.map(_.valid))
+-  val canEnqueue_fake = counter +& enqNum_fake <= Size.U
++  val reserved = Mux(canEnqueue, enqNum, 0.U)
++  val canEnqueue_fake = (counter +& reserved) +& enqNum_fake <= Size.U
+   io.tlb.req.map(_.ready := canEnqueue_fake) // NOTE: just drop un-fire reqs
+ 
+   // tlb req flushed by ptw resp: last ptw resp && current ptw resp

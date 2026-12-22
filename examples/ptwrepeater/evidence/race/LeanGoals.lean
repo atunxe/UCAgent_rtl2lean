@@ -1,0 +1,33 @@
+-- Generated reference index for RTL properties. Excluded from the proof inventory.
+import Verification
+
+#check Model.p0_goal_strict_req_safe
+#check Model.p1_goal_strict_resp_safe
+#check Model.p2_goal_first_safe
+#check Model.p3_goal_release_reachable
+#check Model.p4_goal_dual_reachable
+#check Model.p5_goal_cross_reachable
+#check Model.p6_goal_flush_1_0_reachable
+#check Model.p7_goal_flush_1_1_reachable
+#check Model.p8_goal_flush_1_2_reachable
+#check Model.p9_goal_flush_1_3_reachable
+#check Model.p10_goal_flush_2_0_reachable
+#check Model.p11_goal_flush_2_1_reachable
+#check Model.p12_goal_flush_2_2_reachable
+#check Model.p13_goal_flush_2_3_reachable
+#check Model.p14_goal_flush_4_0_reachable
+#check Model.p15_goal_flush_4_1_reachable
+#check Model.p16_goal_flush_4_2_reachable
+#check Model.p17_goal_flush_4_3_reachable
+#check Model.p18_goal_flush_8_0_reachable
+#check Model.p19_goal_flush_8_1_reachable
+#check Model.p20_goal_flush_8_2_reachable
+#check Model.p21_goal_flush_8_3_reachable
+#check Model.p22_goal_flush_16_0_reachable
+#check Model.p23_goal_flush_16_1_reachable
+#check Model.p24_goal_flush_16_2_reachable
+#check Model.p25_goal_flush_16_3_reachable
+#check Model.p26_goal_flush_31_0_reachable
+#check Model.p27_goal_flush_31_1_reachable
+#check Model.p28_goal_flush_31_2_reachable
+#check Model.p29_goal_flush_31_3_reachable

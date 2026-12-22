@@ -1,0 +1,9 @@
+import Verification
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+
+theorem certified_p1_goal_pbmt :
+    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «io_in_perm_x» := BitVec.ofNat _ 0x0, «io_in_perm_w» := BitVec.ofNat _ 0x0, «io_in_perm_v» := BitVec.ofNat _ 0x1, «io_in_perm_u» := BitVec.ofNat _ 0x0, «io_in_perm_r» := BitVec.ofNat _ 0x1, «io_in_perm_pf» := BitVec.ofNat _ 0x0, «io_in_perm_d» := BitVec.ofNat _ 0x0, «io_in_perm_af» := BitVec.ofNat _ 0x0, «io_in_perm_a» := BitVec.ofNat _ 0x1, «io_in_pbmt» := BitVec.ofNat _ 0x1, «io_in_info_translateEnable» := BitVec.ofNat _ 0x1, «io_in_info_sum» := BitVec.ofNat _ 0x0, «io_in_info_s2xlate» := BitVec.ofNat _ 0x3, «io_in_info_s2Mxr» := BitVec.ofNat _ 0x0, «io_in_info_s1Mxr» := BitVec.ofNat _ 0x0, «io_in_info_mode» := BitVec.ofNat _ 0x1, «io_in_gPerm_x» := BitVec.ofNat _ 0x0, «io_in_gPerm_w» := BitVec.ofNat _ 0x0, «io_in_gPerm_r» := BitVec.ofNat _ 0x1, «io_in_gPerm_pf» := BitVec.ofNat _ 0x0, «io_in_gPerm_d» := BitVec.ofNat _ 0x0, «io_in_gPerm_af» := BitVec.ofNat _ 0x0, «io_in_gPerm_a» := BitVec.ofNat _ 0x1, «io_in_gPbmt» := BitVec.ofNat _ 0x2 }] }
+     trace.verifies 1 0 .failed && trace.matches 0 "{\"trace\":[{\"outputs\":{},\"inputs\":{\"io_in_perm_x\":\"0x0\",\"io_in_perm_w\":\"0x0\",\"io_in_perm_v\":\"0x1\",\"io_in_perm_u\":\"0x0\",\"io_in_perm_r\":\"0x1\",\"io_in_perm_pf\":\"0x0\",\"io_in_perm_d\":\"0x0\",\"io_in_perm_af\":\"0x0\",\"io_in_perm_a\":\"0x1\",\"io_in_pbmt\":\"0x1\",\"io_in_info_translateEnable\":\"0x1\",\"io_in_info_sum\":\"0x0\",\"io_in_info_s2xlate\":\"0x3\",\"io_in_info_s2Mxr\":\"0x0\",\"io_in_info_s1Mxr\":\"0x0\",\"io_in_info_mode\":\"0x1\",\"io_in_gPerm_x\":\"0x0\",\"io_in_gPerm_w\":\"0x0\",\"io_in_gPerm_r\":\"0x1\",\"io_in_gPerm_pf\":\"0x0\",\"io_in_gPerm_d\":\"0x0\",\"io_in_gPerm_af\":\"0x0\",\"io_in_gPerm_a\":\"0x1\",\"io_in_gPbmt\":\"0x2\"}}],\"registers\":\"0x0\",\"initial\":\"0x0\",\"cycle\":0}") = true := by
+  native_decide

@@ -1,0 +1,10 @@
+{
+  "advisory_only": true,
+  "exit_code": 0,
+  "inventory": "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/config_evidence.json",
+  "model_ir_sha256": "f23ccb00498882c4f5d395d322a65774312e2a963d7f48a58c23554226212780",
+  "action": "局部计划已通过锁定审计。使用 verify-spec 检查原规格缺口，不能据此签核整模块。",
+  "missing": [],
+  "issues": [],
+  "targets": []
+}

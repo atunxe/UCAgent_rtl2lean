@@ -1,0 +1,9 @@
+--binary --timing --assert -j 4 -Wno-fatal --top-module TB --trace
+src/candidate/BitmapCache.sv
+src/base/ClockGate.sv
+src/base/MbistBitmapCache.sv
+src/base/SRAMTemplate_286.sv
+src/base/SplittedSRAM.sv
+src/base/array_32x90.sv
+src/base/sram_array_1p32x90m45s1h0l1b_bitmap.sv
+test/bc.sv

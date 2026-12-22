@@ -1,0 +1,28 @@
+[
+  {"file":"build/data/LeanGoals.lean","property":null,"purpose":"Shared independent queue and contracts"},
+  {
+    "file": "evidence/proof_corners.lean",
+    "property": "lean_goal_corners",
+    "purpose": "Fixed scoreboard campaign: corners"
+  },
+  {
+    "file": "evidence/proof_fills.lean",
+    "property": "lean_goal_fills",
+    "purpose": "Fixed scoreboard campaign: fills"
+  },
+  {
+    "file": "evidence/proof_mixed.lean",
+    "property": "lean_goal_mixed",
+    "purpose": "Fixed scoreboard campaign: mixed"
+  },
+  {
+    "file": "evidence/proof_masks.lean",
+    "property": "lean_goal_masks",
+    "purpose": "Fixed scoreboard campaign: masks"
+  },
+  {
+    "file": "evidence/proof_restart.lean",
+    "property": "lean_goal_restart",
+    "purpose": "Fixed scoreboard campaign: restart"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "top": "Pack",
+  "model_module": "Pack",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1",
+    "RTL2LeanGates_2",
+    "RTL2LeanGates_3",
+    "RTL2LeanGates_4",
+    "RTL2LeanGates_5",
+    "RTL2LeanGates_6",
+    "RTL2LeanGates_7",
+    "RTL2LeanGates_8",
+    "RTL2LeanGates_9"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/PMP/PMP.sv",
+    "checks/top_pack.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_pack.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_pack.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_pack.sv": "acf8ed6343100d40c671b0179e68d60ef20cb600b1b175bd21fd4ba5fa43baf6",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/inputs/PMP/PMP.sv": "35177a5266568b7f3a6adf2723fc22b788ba21e078fe8e1abe015552ef3135d5"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_locked_ends",
+      "index": 0,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/pmp/attempt-gyckgv4i/checks/top_pack.sv:617:3",
+      "end_line": 617,
+      "instance": "Pack",
+      "label": "goal_locked_ends",
+      "description": "[FG-CORE/FC-PMP-CONFIG/CK-COVER-BOUNDARY] First and last normalized locked all-one PMP configuration visible together.",
+      "statement": "goal_locked_ends: cover (!reset && entry0[101:94]==8'h9f && entry31[101:94]==8'h9f)",
+      "lean": {
+        "statement": "Model.p0_goal_locked_ends_reachable",
+        "frame_predicate": "Model.p0_goal_locked_ends_hit",
+        "theorem": "RTL2LeanProofs.p0_goal_locked_ends",
+        "trace": "RTL2LeanProofs.p0_goal_locked_ends_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

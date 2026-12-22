@@ -1,0 +1,98 @@
+OUT
+0 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+1 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+2 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+3 r0 f0 in01:8 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+4 r0 f0 in01:8 s=400000 mem11:0 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+5 r0 f0 in11:10 s=500000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+6 r0 f0 in01:10 s=530000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0010
+7 r0 f0 in01:10 s=560000 mem00:5 resp1 out10:1/10/af1 cache00:0 ptr0 bm0:0 h0 perf=1001
+8 r0 f0 in01:10 s=660000 mem00:5 resp0 out10:0/8/af0 cache00:0 ptr0 bm0:0 h0 perf=0001
+9 r0 f0 in01:10 s=660000 mem00:5 resp0 out11:0/8/af0 cache00:0 ptr0 bm0:0 h0 perf=0001
+10 r0 f0 in01:10 s=060000 mem00:5 resp0 out11:1/10/af1 cache00:0 ptr0 bm0:0 h0 perf=0000
+11 r0 f0 in01:10 s=000000 mem00:5 resp0 out01:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+CACHE
+12 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+13 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+14 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+15 r0 f0 in01:8 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+16 r0 f0 in11:9 s=600000 mem00:5 resp0 out10:0/8/af1 cache00:0 ptr0 bm0:0 h0 perf=1000
+17 r0 f0 in11:a s=690000 mem00:5 resp0 out10:0/8/af1 cache10:9 ptr1 bm0:0 h0 perf=0000
+18 r0 f0 in01:a s=699000 mem00:5 resp0 out10:0/8/af1 cache10:b ptr3 bm0:0 h0 perf=1000
+19 r0 f0 in01:a s=699000 mem00:5 resp0 out10:0/8/af1 cache11:b ptr3 bm0:0 h0 perf=1000
+20 r0 f0 in01:a s=699000 mem00:5 resp0 out10:0/8/af1 cache11:b ptr3 bm0:0 h0 perf=0000
+21 r0 f1 in01:a s=699000 mem00:5 resp0 out10:0/8/af1 cache11:b ptr3 bm0:0 h0 perf=0000
+22 r0 f0 in01:a s=000000 mem00:5 resp0 out00:5/0/af0 cache01:0 ptr0 bm0:0 h0 perf=0000
+BITMAP
+23 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+24 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+25 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm1:0 h0 perf=0000
+26 r0 f0 in01:8 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm1:0 h0 perf=0000
+27 r0 f0 in01:8 s=400000 mem11:0 resp0 out00:5/0/af0 cache00:0 ptr0 bm1:0 h0 perf=1000
+28 r0 f0 in01:8 s=500000 mem00:5 resp1 out00:5/0/af0 cache00:0 ptr0 bm1:0 h0 perf=0000
+29 r0 f0 in01:8 s=a00000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm1:1 h0 perf=0010
+30 r0 f0 in01:8 s=a00000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:1 h0 perf=0001
+31 r0 f0 in01:8 s=a00000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:1 h0 perf=0000
+32 r0 f1 in01:8 s=b00000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+33 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+FLUSH
+34 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+35 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+36 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+37 r0 f0 in01:8 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+38 r0 f0 in01:8 s=400000 mem11:0 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+39 r0 f0 in11:10 s=500000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+40 r0 f0 in01:10 s=530000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0010
+41 r0 f0 in11:11 s=560000 mem00:5 resp0 out10:1/10/af1 cache00:0 ptr0 bm0:0 h0 perf=1001
+42 r0 f0 in01:11 s=569000 mem00:5 resp0 out10:1/10/af1 cache10:11 ptr2 bm0:0 h0 perf=0001
+43 r0 f1 in01:11 s=569000 mem00:5 resp1 out10:1/10/af1 cache10:11 ptr2 bm0:0 h0 perf=1001
+44 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0001
+45 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0001
+FULL
+46 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+47 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+48 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+49 r0 f0 in11:10 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+50 r0 f0 in11:18 s=430000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+51 r0 f0 in11:20 s=443000 mem10:1 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+52 r0 f0 in11:28 s=444300 mem10:1 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+53 r0 f0 in11:30 s=444430 mem10:1 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+54 r0 f0 in10:38 s=444443 mem10:1 resp0 out00:5/30/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+55 r0 f0 in10:38 s=444444 mem10:1 resp0 out00:5/30/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+56 r0 f0 in10:38 s=444444 mem10:1 resp0 out00:5/30/af0 cache00:0 ptr0 bm0:0 h0 perf=0100
+57 r1 f0 in11:38 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0100
+58 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0100
+DUP
+59 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+60 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+61 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+62 r0 f0 in01:8 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+63 r0 f0 in01:8 s=400000 mem11:0 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+64 r0 f0 in11:9 s=500000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+65 r0 f0 in01:9 s=550000 mem00:5 resp1 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0010
+66 r0 f0 in11:18 s=660000 mem00:5 resp0 out11:0/8/af0 cache00:0 ptr0 bm0:0 h0 perf=1001
+67 r0 f0 in01:18 s=063000 mem00:5 resp0 out11:1/9/af0 cache00:0 ptr0 bm0:0 h0 perf=0002
+68 r0 f0 in01:18 s=004000 mem10:2 resp0 out01:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+TWIN
+69 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+70 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+71 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+72 r0 f0 in11:8 s=300000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+73 r0 f0 in01:8 s=430000 mem11:0 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+74 r0 f0 in01:8 s=550000 mem01:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=1000
+75 r0 f0 in01:8 s=550000 mem01:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0010
+76 r0 f0 in01:8 s=550000 mem01:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0002
+HPTW
+77 r1 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0002
+78 r0 f0 in01:0 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0002
+79 r0 f0 in11:8 s=000000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+80 r0 f0 in01:8 s=100000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+81 r0 f0 in01:8 s=100000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h1 perf=1000
+82 r0 f0 in01:8 s=200000 mem00:5 resp0 out00:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+83 r0 f0 in01:8 s=600000 mem00:5 resp0 out10:0/8/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+84 r0 f0 in01:8 s=600000 mem00:5 resp0 out11:0/8/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+85 r0 f0 in01:8 s=000000 mem00:5 resp0 out01:5/0/af0 cache00:0 ptr0 bm0:0 h0 perf=0000
+- @HOME@/cex-review.PStZ5r4k/archive/reports/llptw/replay/check_tb.sv:110: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 860ps; walltime 0.001 s; speed 892.279 ns/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 7 MB

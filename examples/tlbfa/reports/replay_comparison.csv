@@ -1,0 +1,3 @@
+﻿file,match,sha256
+replay/tlbfa/candidate/p0_goal_reset.txt,signal records,0826238ad9affcde68553a32d87606593af1aae6f3687bfa65d868c9ccda929e
+replay/tlbfa/rtl/p0_goal_reset.txt,signal records,1593fa182b402bea5c136a16e2a7c5aefffc9f80ffed5318ad51005702a67feb

@@ -1,0 +1,10 @@
+{
+  "advisory_only": true,
+  "exit_code": 0,
+  "inventory": "@PROJECTS@/rtl2lean-verify/bitmap/original_inventory.json",
+  "model_ir_sha256": "95bb9d22a83f80f00c14e7c1206cce885ea97e2ef30e996397ae7e03a87912e8",
+  "action": "局部计划已通过锁定审计。使用 verify-spec 检查原规格缺口，不能据此签核整模块。",
+  "missing": [],
+  "issues": [],
+  "targets": []
+}

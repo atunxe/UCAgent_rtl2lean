@@ -1,0 +1,31 @@
+--- a/HPTW.sv
++++ b/HPTW.sv
+@@ -302,6 +302,16 @@
+   wire [63:0]      _GEN_18 = _GEN_17[io_req_bits_gvpn[2:0]];
+   wire             _GEN_19 =
+     sent_to_pmp ? io_pmp_resp_ld | io_pmp_resp_mmio : accessFault;
++  always @(posedge clock, posedge reset) begin
++    if (reset)
++      accessFault <= 1'h0;
++    else
++      accessFault <=
++        ~flush
++        & (mem_addr_update & _GEN_6 & resp_valid
++             ? ~(_GEN_7 | _GEN_4) & _GEN_19
++             : ~_GEN_4 & _GEN_19);
++  end
+   always @(posedge clock) begin
+     if (idle) begin
+       if (_GEN_4)
+@@ -355,11 +365,6 @@
+       cache_hitway <= io_req_bits_bitmapCheck_hitway;
+       cache_level <= io_req_bits_bitmapCheck_SPlevel;
+     end
+-    accessFault <=
+-      ~flush
+-      & (mem_addr_update & _GEN_6 & resp_valid
+-           ? ~(_GEN_7 | _GEN_4) & _GEN_19
+-           : ~_GEN_4 & _GEN_19);
+     if (_GEN_5)
+       id <= io_req_bits_id;
+     if (way_info_REG)

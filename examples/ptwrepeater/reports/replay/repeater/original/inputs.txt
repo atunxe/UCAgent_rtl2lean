@@ -1,0 +1,4 @@
+iverilog -g2012 -s test
+src/base/DelayN_6.sv
+src/base/PTWRepeaterNB.sv
+archive/reports/ptwrepeater/checks/check_original.sv

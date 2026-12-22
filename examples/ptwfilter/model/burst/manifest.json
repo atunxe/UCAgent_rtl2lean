@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "top": "PTWFilter",
+  "model_module": "PTWFilter",
+  "gate_modules": [
+    "RTL2LeanGates_0",
+    "RTL2LeanGates_1"
+  ],
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/PTWFilter/DelayN_6.sv",
+    "burst/checked.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/burst/checked.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/burst/checked.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/burst/checked.sv": "dbef8eefd6c738007aa1ceb98537062f8036e0c72397b96a81671c8df2d554d1",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/inputs/PTWFilter/DelayN_6.sv": "2974e300874a9b0873745582b8d995a81907d274866b97e143ae7787ee21ed25"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_ninth",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/burst/checked.sv:1792:1",
+      "end_line": 1792,
+      "instance": "PTWFilter",
+      "label": "goal_ninth",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ENQ-PAYLOAD] Distinct ninth accepted transaction is present two cycles later",
+      "statement": "goal_ninth: assert property (phase!=12 || !clean || foundNinth)",
+      "lean": {
+        "statement": "Model.p0_goal_ninth_safe",
+        "frame_predicate": "Model.p0_goal_ninth_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_ninth",
+        "trace": "RTL2LeanProofs.p0_goal_ninth_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_ninth_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_ninth_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_nine",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/burst/checked.sv:1794:1",
+      "end_line": 1794,
+      "instance": "PTWFilter",
+      "label": "goal_nine",
+      "description": "[FG-CORE/FC-ACCEPT/CK-ENQ-PAYLOAD] All nine distinct handshakes happened before the check",
+      "statement": "goal_nine: cover property (phase==12 && clean)",
+      "lean": {
+        "statement": "Model.p1_goal_nine_reachable",
+        "frame_predicate": "Model.p1_goal_nine_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_nine",
+        "trace": "RTL2LeanProofs.p1_goal_nine_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

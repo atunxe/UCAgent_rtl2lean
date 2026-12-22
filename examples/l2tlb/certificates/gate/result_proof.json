@@ -1,0 +1,847 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "counterexample",
+  "project": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2",
+  "top": "Gate",
+  "model_module": "Gate",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_format.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/support_frames.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_hold.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_resume.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_idle.lean",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_safe.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "proof_format",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_format.lean",
+      "sha256": "cd0181b6c69531c2132a1bf1484b5d755e9cf5c6afd4768faec307b27071b62a"
+    },
+    {
+      "module": "support_frames",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/support_frames.lean",
+      "sha256": "f7fd069c9872c865a5a8d11e3778ceb8ddd6d2fccfaf486d7705819601383c88"
+    },
+    {
+      "module": "proof_hold",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_hold.lean",
+      "sha256": "f8a3e2abf38c08d2f4cb180120c6bea4a2f55e2298f44951462bb26cd67bd45a"
+    },
+    {
+      "module": "proof_resume",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_resume.lean",
+      "sha256": "a28189e910986efe5bccaa5bc6436154a3d2b4ebf3a36c7368bdcf53d377fb70"
+    },
+    {
+      "module": "proof_idle",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_idle.lean",
+      "sha256": "af30ec728f58b657e0b7b6a09e4ed9d2d5c34dd27a22a6962e57a804c29db537"
+    },
+    {
+      "module": "proof_safe",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_safe.lean",
+      "sha256": "8880c75bccb97e5856a96d4bd901c59f3ca76e80db5eb5039683542229231e3d"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "proof_format",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_format.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "support_frames",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/support_frames.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_hold",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_hold.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_resume",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_resume.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_idle",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_idle.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_safe",
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_safe.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 2,
+    "proven": 2,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_format",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:52:5",
+      "end_line": 52,
+      "instance": "Gate",
+      "label": "goal_format",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] Valid reads are aligned and retain the selected source.",
+      "statement": "goal_format: assert (!auto_out_a_valid || (auto_out_a_bits_address[5:0]==0 && auto_out_a_bits_source==_mem_arb_io_out_bits_id))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv",
+        "line": 52,
+        "column": 5,
+        "end_line": 52
+      },
+      "lean": {
+        "statement": "Model.p0_goal_format_safe",
+        "frame_predicate": "Model.p0_goal_format_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_format",
+        "trace": "RTL2LeanProofs.p0_goal_format_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_format_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_format_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_format",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 4,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_format.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_hold",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:54:5",
+      "end_line": 54,
+      "instance": "Gate",
+      "label": "goal_hold",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] Backpressured requests stay valid with unchanged payload.",
+      "statement": "goal_hold: assert (!stalled || (auto_out_a_valid && payload=={auto_out_a_bits_source,auto_out_a_bits_address}))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv",
+        "line": 54,
+        "column": 5,
+        "end_line": 54
+      },
+      "lean": {
+        "statement": "Model.p1_goal_hold_safe",
+        "frame_predicate": "Model.p1_goal_hold_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_hold",
+        "trace": "RTL2LeanProofs.p1_goal_hold_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_hold_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_hold_bounded"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 3,
+        "initial": "0x000000000000000",
+        "initial_registers": "0x000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000000000000",
+              "_mem_arb_io_out_bits_id": "0x0",
+              "_mem_arb_io_out_valid": "0x0",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x1",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000000000000",
+              "auto_out_a_bits_source": "0x0",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000000000000",
+              "_mem_arb_io_out_bits_id": "0x0",
+              "_mem_arb_io_out_valid": "0x0",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000000000000",
+              "auto_out_a_bits_source": "0x0",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x1",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x1",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          }
+        ]
+      },
+      "status": "counterexample",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_hold.lean",
+          "name": "RTL2LeanProofs.p1_goal_hold_counterexample",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p1_goal_hold",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p2_goal_resume",
+      "index": 2,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:56:5",
+      "end_line": 56,
+      "instance": "Gate",
+      "label": "goal_resume",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] A request resumes following WFI withdrawal.",
+      "statement": "goal_resume: cover (withdrawn && auto_out_a_valid && auto_out_a_ready)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv",
+        "line": 56,
+        "column": 5,
+        "end_line": 56
+      },
+      "lean": {
+        "statement": "Model.p2_goal_resume_reachable",
+        "frame_predicate": "Model.p2_goal_resume_hit",
+        "theorem": "RTL2LeanProofs.p2_goal_resume",
+        "trace": "RTL2LeanProofs.p2_goal_resume_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 4,
+        "initial": "0x000000000000000",
+        "initial_registers": "0x000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000000000000",
+              "_mem_arb_io_out_bits_id": "0x0",
+              "_mem_arb_io_out_valid": "0x0",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x1",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000000000000",
+              "auto_out_a_bits_source": "0x0",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000000000000",
+              "_mem_arb_io_out_bits_id": "0x0",
+              "_mem_arb_io_out_valid": "0x0",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000000000000",
+              "auto_out_a_bits_source": "0x0",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x1",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x1",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 4,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x1",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x1",
+              "io_wfi_wfiSafe": "0x1"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_resume.lean",
+          "name": "RTL2LeanProofs.p2_goal_resume_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p2_goal_resume",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "p3_goal_safe",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:58:5",
+      "end_line": 58,
+      "instance": "Gate",
+      "label": "goal_safe",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE] Block new reads after WFI and signal safety after drain.",
+      "statement": "goal_safe: assert ((!asked || !auto_out_a_valid) && (!due || io_wfi_wfiSafe))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv",
+        "line": 58,
+        "column": 5,
+        "end_line": 58
+      },
+      "lean": {
+        "statement": "Model.p3_goal_safe_safe",
+        "frame_predicate": "Model.p3_goal_safe_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_safe",
+        "trace": "RTL2LeanProofs.p3_goal_safe_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_safe_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_safe_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p3_goal_safe",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 23,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_safe.lean"
+        }
+      ]
+    },
+    {
+      "id": "p4_goal_idle",
+      "index": 4,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:60:5",
+      "end_line": 60,
+      "instance": "Gate",
+      "label": "goal_idle",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE] Empty pipeline reaches WFI safety.",
+      "statement": "goal_idle: cover (due && io_wfi_wfiSafe)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv",
+        "line": 60,
+        "column": 5,
+        "end_line": 60
+      },
+      "lean": {
+        "statement": "Model.p4_goal_idle_reachable",
+        "frame_predicate": "Model.p4_goal_idle_hit",
+        "theorem": "RTL2LeanProofs.p4_goal_idle",
+        "trace": "RTL2LeanProofs.p4_goal_idle_witness",
+        "trace_type": "Verification.Trace"
+      },
+      "scope": "finite_prefix",
+      "witness": {
+        "method": "provided_trace",
+        "cycle": 4,
+        "initial": "0x000000000000000",
+        "initial_registers": "0x000000000000000",
+        "trace": [
+          {
+            "cycle": 0,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000000000000",
+              "_mem_arb_io_out_bits_id": "0x0",
+              "_mem_arb_io_out_valid": "0x0",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x1",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000000000000",
+              "auto_out_a_bits_source": "0x0",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 1,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000000000000",
+              "_mem_arb_io_out_bits_id": "0x0",
+              "_mem_arb_io_out_valid": "0x0",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000000000000",
+              "auto_out_a_bits_source": "0x0",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 2,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x1",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x1",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 3,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x0",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x0",
+              "io_wfi_wfiSafe": "0x0"
+            }
+          },
+          {
+            "cycle": 4,
+            "inputs": {
+              "_mem_arb_io_out_bits_addr": "0x000080000000",
+              "_mem_arb_io_out_bits_id": "0x6",
+              "_mem_arb_io_out_valid": "0x1",
+              "auto_out_a_ready": "0x1",
+              "flush": "0x0",
+              "io_wfi_wfiReq": "0x0",
+              "reset": "0x0",
+              "waiting": "0x0000"
+            },
+            "outputs": {
+              "auto_out_a_bits_address": "0x000080000000",
+              "auto_out_a_bits_source": "0x6",
+              "auto_out_a_valid": "0x1",
+              "io_wfi_wfiSafe": "0x1"
+            }
+          }
+        ]
+      },
+      "status": "covered",
+      "reason": "Lean verified the event on an admissible finite prefix",
+      "evidence": [
+        {
+          "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/evidence/proof_idle.lean",
+          "name": "RTL2LeanProofs.p4_goal_idle_witness",
+          "axioms": [
+            "propext"
+          ],
+          "line": 3,
+          "kind": "trace",
+          "accepted": true,
+          "column": 5
+        },
+        {
+          "kind": "certificate",
+          "name": "certified_p4_goal_idle",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 1,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "3846c41cf045d31510bba077f5d208d1bf8833467c7027441166936bd12eb11c",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/lakefile.toml",
+      "sha256": "d184d7e836d807ad883f19d73894d2b528c5cceb5d1f4773de6e5b2cdef0975d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/manifest.json",
+      "sha256": "92103a19788c4142bd7086fd8339d52ce0abfc375b68165981fed8dca86e835d"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/model.ir.json",
+      "sha256": "66a827875097c3de0ecd7c3c0e52376beebc4d14b0174f767b3554028107c0cf"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/Verification.lean",
+      "sha256": "ab2181277468b33aa28c891c5bf2229c66ea74b21c3dd2b97a7f3b85102489d4"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/build/gate2/Gate.lean",
+      "sha256": "26e23a6c51cfbf200e97823f160ff96828d89844c6e9c2344e324fc83750451a"
+    }
+  ],
+  "certificate_sha256": "229e56be819a61eb553ec22791786d2bcca0a206d2c4534f52ba5b8260a459f7",
+  "certificate_source": "import Verification\n\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\ntheorem certified_p1_goal_hold :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x1, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x0 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x0 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x1, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }] }\n     trace.verifies 1 3 .failed && trace.matches 3 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x0\\\",\\\"auto_out_a_bits_address\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x1\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x0\\\",\\\"auto_out_a_bits_address\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x1\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x1\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":3}\") = true := by\n  native_decide\n\ntheorem certified_p2_goal_resume :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x1, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x0 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x0 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x1, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }] }\n     trace.verifies 2 4 .hit && trace.matches 4 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x0\\\",\\\"auto_out_a_bits_address\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x1\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x0\\\",\\\"auto_out_a_bits_address\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x1\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x1\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x1\\\",\\\"auto_out_a_valid\\\":\\\"0x1\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":4}\") = true := by\n  native_decide\n\ntheorem certified_p4_goal_idle :\n    (let trace : Verification.Trace := { initial := BitVec.ofNat _ 0x0, inputs := [{ «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x1, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x0 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x0 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x1, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x0, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }, { «waiting» := BitVec.ofNat _ 0x0, «reset» := BitVec.ofNat _ 0x0, «io_wfi_wfiReq» := BitVec.ofNat _ 0x0, «flush» := BitVec.ofNat _ 0x0, «auto_out_a_ready» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_valid» := BitVec.ofNat _ 0x1, «_mem_arb_io_out_bits_id» := BitVec.ofNat _ 0x6, «_mem_arb_io_out_bits_addr» := BitVec.ofNat _ 0x80000000 }] }\n     trace.verifies 4 4 .hit && trace.matches 4 \"{\\\"trace\\\":[{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x0\\\",\\\"auto_out_a_bits_address\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x1\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x0\\\",\\\"auto_out_a_bits_address\\\":\\\"0x0\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x0\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x1\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x1\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x0\\\",\\\"auto_out_a_valid\\\":\\\"0x0\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x0\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}},{\\\"outputs\\\":{\\\"io_wfi_wfiSafe\\\":\\\"0x1\\\",\\\"auto_out_a_valid\\\":\\\"0x1\\\",\\\"auto_out_a_bits_source\\\":\\\"0x6\\\",\\\"auto_out_a_bits_address\\\":\\\"0x80000000\\\"},\\\"inputs\\\":{\\\"waiting\\\":\\\"0x0\\\",\\\"reset\\\":\\\"0x0\\\",\\\"io_wfi_wfiReq\\\":\\\"0x0\\\",\\\"flush\\\":\\\"0x0\\\",\\\"auto_out_a_ready\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_valid\\\":\\\"0x1\\\",\\\"_mem_arb_io_out_bits_id\\\":\\\"0x6\\\",\\\"_mem_arb_io_out_bits_addr\\\":\\\"0x80000000\\\"}}],\\\"registers\\\":\\\"0x0\\\",\\\"initial\\\":\\\"0x0\\\",\\\"cycle\\\":4}\") = true := by\n  native_decide\n",
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 5,
+    "required": 5
+  },
+  "property_links": {
+    "p0_goal_format": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:52-52",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] Valid reads are aligned and retain the selected source.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_hold": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:54-54",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] Backpressured requests stay valid with unchanged payload.",
+      "status": "counterexample",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_counterexample",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/1"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/properties/1/evidence/1",
+          "#/proof_sources",
+          "#/properties/1/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "failed",
+      "pytest_satisfied": false
+    },
+    "p2_goal_resume": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:56-56",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-REQ-FORMAT] A request resumes following WFI withdrawal.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/1"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/properties/2/evidence/1",
+          "#/proof_sources",
+          "#/properties/2/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p3_goal_safe": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:58-58",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE] Block new reads after WFI and signal safety after drain.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/3/evidence/0"
+        ],
+        "refs": [
+          "#/properties/3",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/3/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p4_goal_idle": {
+      "location": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/checks/check_gate.sv:60-60",
+      "description": "[FG-RECOVERY/FC-FLUSH/CK-WFI-SAFE] Empty pipeline reaches WFI safety.",
+      "status": "covered",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "checked_cover_witness",
+        "report": null,
+        "claim_refs": [
+          "#/properties/4/evidence/1"
+        ],
+        "refs": [
+          "#/properties/4",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/4/evidence/0",
+          "#/properties/4/evidence/1",
+          "#/proof_sources",
+          "#/properties/4/witness",
+          "#/certificate_source",
+          "#/certificate_sha256"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "top": "LLPTW",
+  "clock": "clock",
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "spec": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/llptw/outputs/LLPTW_design_document_zh.md",
+  "filelist": "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/llptw/inputs/LLPTW/filelist.f",
+  "owners": {
+    "CK-API-INPUT": "environment"
+  },
+  "blockers": {
+    "CK-OUT-HANDSHAKE": "t7→8 背压期结果 ID、VPN 和 AF 改变。",
+    "CK-CACHE": "t17→18 背压时 VPN 被多槽按位或，握手释放指针也错误。",
+    "CK-RECOVERY": "t43 flush 与返回同拍结果和 cache 未撤销；t44 清空。",
+    "CK-BITMAP-CFG": "t30 CMODE 置位后仍有位图请求，t31 握手。",
+    "CK-CSR": "同一位图场景冲突；需确认在途时配置变更协议。",
+    "CK-DUP-MERGE": "t64→65 等待合并实际占第二槽，与 P-DUP 不额外占槽冲突。"
+  },
+  "batches": [
+    {
+      "name": "dispatch",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/dispatch/config_evidence.json"
+    },
+    {
+      "name": "slots",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/slots/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/slots/config_evidence.json"
+    },
+    {
+      "name": "fault",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/fault/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/fault/config_evidence.json"
+    },
+    {
+      "name": "config",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/config/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/config/config_evidence.json"
+    },
+    {
+      "name": "merge",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/merge/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/merge/config_evidence.json"
+    },
+    {
+      "name": "result",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/result/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/result/config_evidence.json"
+    },
+    {
+      "name": "events",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/events/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/events/config_evidence.json"
+    },
+    {
+      "name": "conflict",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/conflict/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/conflict/config_evidence.json"
+    },
+    {
+      "name": "observed",
+      "scope": "slice",
+      "lock": "@PROJECTS@/rtl2lean-verify/llptw/observed/model.lock.json",
+      "inventory": "@PROJECTS@/rtl2lean-verify/llptw/observed/config_evidence.json"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "top": "Slice",
+  "model_module": "Slice",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "conflict/checks/check_slice.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify/llptw",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv": "587ba2bfb7325b61ef10630572e57614f2711ea44f784660dfeb02109de363a8"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_stable_id",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv:53:2",
+      "end_line": 53,
+      "instance": "Slice",
+      "label": "goal_stable_id",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-OUT-HANDSHAKE] Previous stalled ID supplied from original RTL trace.",
+      "statement": "goal_stable_id: assert (flush || !stalled_out || (io_out_valid && io_out_bits_id == prev_id))",
+      "lean": {
+        "statement": "Model.p0_goal_stable_id_safe",
+        "frame_predicate": "Model.p0_goal_stable_id_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_stable_id",
+        "trace": "RTL2LeanProofs.p0_goal_stable_id_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_stable_id_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_stable_id_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_stable_cache",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv:55:2",
+      "end_line": 55,
+      "instance": "Slice",
+      "label": "goal_stable_cache",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-CACHE] Previous stalled VPN supplied from original RTL trace.",
+      "statement": "goal_stable_cache: assert (flush || !stalled_cache || (io_cache_valid && io_cache_bits_vpn == prev_vpn))",
+      "lean": {
+        "statement": "Model.p1_goal_stable_cache_safe",
+        "frame_predicate": "Model.p1_goal_stable_cache_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_stable_cache",
+        "trace": "RTL2LeanProofs.p1_goal_stable_cache_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_stable_cache_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_stable_cache_bounded"
+      }
+    },
+    {
+      "id": "p2_goal_immediate",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv:57:2",
+      "end_line": 57,
+      "instance": "Slice",
+      "label": "goal_immediate",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] Strict flush sampling before edge.",
+      "statement": "goal_immediate: assert (!flush || !(io_out_valid || io_cache_valid))",
+      "lean": {
+        "statement": "Model.p2_goal_immediate_safe",
+        "frame_predicate": "Model.p2_goal_immediate_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_immediate",
+        "trace": "RTL2LeanProofs.p2_goal_immediate_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_immediate_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_immediate_bounded"
+      }
+    },
+    {
+      "id": "p3_goal_live",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/conflict/checks/check_slice.sv:59:2",
+      "end_line": 59,
+      "instance": "Slice",
+      "label": "goal_live",
+      "description": "[FG-CONFIG/FC-CONFIG/CK-BITMAP-CFG] Current configuration gates visible request.",
+      "statement": "goal_live: assert (!io_bitmap_req_valid || bitmap_enable)",
+      "lean": {
+        "statement": "Model.p3_goal_live_safe",
+        "frame_predicate": "Model.p3_goal_live_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_live",
+        "trace": "RTL2LeanProofs.p3_goal_live_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_live_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_live_bounded"
+      }
+    }
+  ]
+}

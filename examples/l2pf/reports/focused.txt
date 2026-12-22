@@ -1,0 +1,4 @@
+original
+repeat=8/8 stalled_overwrite=8/8 flush_write=5/5 distinct_and_eviction=pass
+candidate
+repeat=0/8 stalled_overwrite=0/8 flush_write=0/5 distinct_and_eviction=pass

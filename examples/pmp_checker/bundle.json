@@ -1,0 +1,133 @@
+{
+  "top": "PMPChecker",
+  "spec_lock_version": "1.4.0",
+  "spec_lock_sha256": "028348193f4ae8aa30f59d77629682735aa612aac1d7ba50f0bcc0cbc95dc686",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 10,
+    "proven": 18,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "environment": 1,
+    "counterexample": 1,
+    "partial": 10,
+    "conflict": 1
+  },
+  "modeling_run": "existing locked project",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.4.0",
+  "original_spec_lock_sha256": "028348193f4ae8aa30f59d77629682735aa612aac1d7ba50f0bcc0cbc95dc686",
+  "format": "MMU source review v1",
+  "component": "pmp_checker",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "vectors",
+  "groups": {
+    "vectors": {
+      "scope": "slice",
+      "top": "Monitor",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [],
+      "clock": null,
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 10,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/vectors.f",
+      "model_module": "Monitor",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/vectors/result_proof.json",
+      "original_result_sha256": "6c67baadb24627785b33bf25e1e5930cbb74f7bb3680b15e7b55f9d7084a5506",
+      "certificate": "certificates/vectors/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "permissions": {
+      "scope": "slice",
+      "top": "Monitor",
+      "model": "model/permissions",
+      "evidence": "evidence/permissions",
+      "defines": [],
+      "clock": null,
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 15,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/permissions.f",
+      "model_module": "Monitor",
+      "goals": "evidence/permissions/LeanGoals.lean",
+      "result": "certificates/permissions/result_proof.json",
+      "original_result_sha256": "eb7e26fed4197d2aa336c7076bb7c53fd34fa7d7c068878e5c7c30c3f802005d",
+      "goal_origin": "derived_rtl_index"
+    },
+    "indexed": {
+      "scope": "slice",
+      "top": "Monitor",
+      "model": "model/indexed",
+      "evidence": "evidence/indexed",
+      "defines": [],
+      "clock": null,
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 2,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/indexed.f",
+      "model_module": "Monitor",
+      "goals": "evidence/indexed/LeanGoals.lean",
+      "result": "certificates/indexed/result_proof.json",
+      "original_result_sha256": "5e7306533429b409c62b43ce390ee627a08312759b682eb16cf173be4c5cb44b",
+      "goal_origin": "derived_rtl_index"
+    },
+    "packed": {
+      "scope": "slice",
+      "top": "Packed",
+      "model": "model/packed",
+      "evidence": "evidence/packed",
+      "defines": [],
+      "clock": null,
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 1,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/packed.f",
+      "model_module": "Packed",
+      "goals": "evidence/packed/LeanGoals.lean",
+      "result": "certificates/packed/result_proof.json",
+      "original_result_sha256": "d38a474a869f17d0c8b517e976137b57650e3facbf993a12ca5dae3e7ba49fbd",
+      "goal_origin": "locked"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "existing_locked_project",
+  "original_model_provider": null
+}

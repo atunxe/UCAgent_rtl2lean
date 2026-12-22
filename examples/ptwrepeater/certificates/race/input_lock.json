@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/model",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/review/plan_functions.md",
+    "sha256": "1576c867869a579a687bab337640c3620bd95634fda688a590e180561dca953e"
+  },
+  "top": "Race",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-verify/ptwrepeater",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv",
+    "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/DelayN_6.sv": "2974e300874a9b0873745582b8d995a81907d274866b97e143ae7787ee21ed25",
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwrepeater/inputs/PTWRepeaterNB/PTWRepeaterNB.sv": "2c78ee77ff0a0bed04033e02fa3651b99db49069529a057a789ee28490a3baa4",
+    "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv": "1ef4b8eb6d1158123e2fe1fec8c5c55180970d44ede43b699ec47bb1234e12b5"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_strict_req",
+      "kind": "assert",
+      "label": "goal_strict_req",
+      "statement": "goal_strict_req: assert (reset || !aq || q)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:147:2"
+    },
+    {
+      "id": "p1_goal_strict_resp",
+      "kind": "assert",
+      "label": "goal_strict_resp",
+      "statement": "goal_strict_resp: assert (reset || !br || r)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:149:2"
+    },
+    {
+      "id": "p2_goal_first",
+      "kind": "assert",
+      "label": "goal_first",
+      "statement": "goal_first: assert (reset || !firstq || q)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:151:2"
+    },
+    {
+      "id": "p3_goal_release",
+      "kind": "cover",
+      "label": "goal_release",
+      "statement": "goal_release: cover (firstq&&q)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:153:2"
+    },
+    {
+      "id": "p4_goal_dual",
+      "kind": "cover",
+      "label": "goal_dual",
+      "statement": "goal_dual: cover (rel&&r&&q)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:155:2"
+    },
+    {
+      "id": "p5_goal_cross",
+      "kind": "cover",
+      "label": "goal_cross",
+      "statement": "goal_cross: cover (r&&io_tlb_resp_ready&&a)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:157:2"
+    },
+    {
+      "id": "p6_goal_flush_1_0",
+      "kind": "cover",
+      "label": "goal_flush_1_0",
+      "statement": "goal_flush_1_0: cover (!reset && f3==1 && occ==0 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:159:2"
+    },
+    {
+      "id": "p7_goal_flush_1_1",
+      "kind": "cover",
+      "label": "goal_flush_1_1",
+      "statement": "goal_flush_1_1: cover (!reset && f3==1 && occ==1 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:161:2"
+    },
+    {
+      "id": "p8_goal_flush_1_2",
+      "kind": "cover",
+      "label": "goal_flush_1_2",
+      "statement": "goal_flush_1_2: cover (!reset && f3==1 && occ==2 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:163:2"
+    },
+    {
+      "id": "p9_goal_flush_1_3",
+      "kind": "cover",
+      "label": "goal_flush_1_3",
+      "statement": "goal_flush_1_3: cover (!reset && f3==1 && occ==3 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:165:2"
+    },
+    {
+      "id": "p10_goal_flush_2_0",
+      "kind": "cover",
+      "label": "goal_flush_2_0",
+      "statement": "goal_flush_2_0: cover (!reset && f3==2 && occ==0 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:167:2"
+    },
+    {
+      "id": "p11_goal_flush_2_1",
+      "kind": "cover",
+      "label": "goal_flush_2_1",
+      "statement": "goal_flush_2_1: cover (!reset && f3==2 && occ==1 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:169:2"
+    },
+    {
+      "id": "p12_goal_flush_2_2",
+      "kind": "cover",
+      "label": "goal_flush_2_2",
+      "statement": "goal_flush_2_2: cover (!reset && f3==2 && occ==2 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:171:2"
+    },
+    {
+      "id": "p13_goal_flush_2_3",
+      "kind": "cover",
+      "label": "goal_flush_2_3",
+      "statement": "goal_flush_2_3: cover (!reset && f3==2 && occ==3 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:173:2"
+    },
+    {
+      "id": "p14_goal_flush_4_0",
+      "kind": "cover",
+      "label": "goal_flush_4_0",
+      "statement": "goal_flush_4_0: cover (!reset && f3==4 && occ==0 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:175:2"
+    },
+    {
+      "id": "p15_goal_flush_4_1",
+      "kind": "cover",
+      "label": "goal_flush_4_1",
+      "statement": "goal_flush_4_1: cover (!reset && f3==4 && occ==1 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:177:2"
+    },
+    {
+      "id": "p16_goal_flush_4_2",
+      "kind": "cover",
+      "label": "goal_flush_4_2",
+      "statement": "goal_flush_4_2: cover (!reset && f3==4 && occ==2 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:179:2"
+    },
+    {
+      "id": "p17_goal_flush_4_3",
+      "kind": "cover",
+      "label": "goal_flush_4_3",
+      "statement": "goal_flush_4_3: cover (!reset && f3==4 && occ==3 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:181:2"
+    },
+    {
+      "id": "p18_goal_flush_8_0",
+      "kind": "cover",
+      "label": "goal_flush_8_0",
+      "statement": "goal_flush_8_0: cover (!reset && f3==8 && occ==0 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:183:2"
+    },
+    {
+      "id": "p19_goal_flush_8_1",
+      "kind": "cover",
+      "label": "goal_flush_8_1",
+      "statement": "goal_flush_8_1: cover (!reset && f3==8 && occ==1 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:185:2"
+    },
+    {
+      "id": "p20_goal_flush_8_2",
+      "kind": "cover",
+      "label": "goal_flush_8_2",
+      "statement": "goal_flush_8_2: cover (!reset && f3==8 && occ==2 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:187:2"
+    },
+    {
+      "id": "p21_goal_flush_8_3",
+      "kind": "cover",
+      "label": "goal_flush_8_3",
+      "statement": "goal_flush_8_3: cover (!reset && f3==8 && occ==3 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:189:2"
+    },
+    {
+      "id": "p22_goal_flush_16_0",
+      "kind": "cover",
+      "label": "goal_flush_16_0",
+      "statement": "goal_flush_16_0: cover (!reset && f3==16 && occ==0 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:191:2"
+    },
+    {
+      "id": "p23_goal_flush_16_1",
+      "kind": "cover",
+      "label": "goal_flush_16_1",
+      "statement": "goal_flush_16_1: cover (!reset && f3==16 && occ==1 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:193:2"
+    },
+    {
+      "id": "p24_goal_flush_16_2",
+      "kind": "cover",
+      "label": "goal_flush_16_2",
+      "statement": "goal_flush_16_2: cover (!reset && f3==16 && occ==2 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:195:2"
+    },
+    {
+      "id": "p25_goal_flush_16_3",
+      "kind": "cover",
+      "label": "goal_flush_16_3",
+      "statement": "goal_flush_16_3: cover (!reset && f3==16 && occ==3 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:197:2"
+    },
+    {
+      "id": "p26_goal_flush_31_0",
+      "kind": "cover",
+      "label": "goal_flush_31_0",
+      "statement": "goal_flush_31_0: cover (!reset && f3==31 && occ==0 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:199:2"
+    },
+    {
+      "id": "p27_goal_flush_31_1",
+      "kind": "cover",
+      "label": "goal_flush_31_1",
+      "statement": "goal_flush_31_1: cover (!reset && f3==31 && occ==1 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:201:2"
+    },
+    {
+      "id": "p28_goal_flush_31_2",
+      "kind": "cover",
+      "label": "goal_flush_31_2",
+      "statement": "goal_flush_31_2: cover (!reset && f3==31 && occ==2 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:203:2"
+    },
+    {
+      "id": "p29_goal_flush_31_3",
+      "kind": "cover",
+      "label": "goal_flush_31_3",
+      "statement": "goal_flush_31_3: cover (!reset && f3==31 && occ==3 && !q && !r && io_tlb_req_0_ready && io_ptw_resp_ready)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwrepeater/race/checks/check_race.sv:205:2"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "a85caa5b47bb1bd8f9b5a1cc591b0675424506a7a128efd8b63bbc7dd214169d",
+    "model.ir.json": "888a07af66a4c2da77bf16c380258d6169dfb6c5ec286e8e6a908e3007f300a4",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "b383969889e287d5d7957c554c6947d5cc240cf63f539afa6959968fd2e9ecdf",
+    "Runtime.lean": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05",
+    "Verification.lean": "18ce5fd37231f6a8569a28d7a523f1a9dfe1425c65ee3ccf5e93b1eea0d8dcae",
+    "Race.lean": "bf8c1f215d3db49dc8980624f09a310bdf2f341aa1988fa3e15a463fb5aced5e"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

@@ -1,0 +1,6 @@
+name = "rtlmodel"
+defaultTargets = ["Model"]
+
+[[lean_lib]]
+name = "Model"
+globs = ["Credit", "Runtime", "Verification"]

@@ -1,0 +1,30 @@
+n=28 accept p=0 vpn=0000012345 count= 0
+pf n=33 vpn=0000012348 type=0
+n=37 A=1 ready=0 WFI=0 delayed=0 flush=0 address=000080000000
+n=38 A=1 ready=0 WFI=1 delayed=0 flush=0 address=000080000000
+n=39 A=0 ready=0 WFI=1 delayed=1 flush=0 address=000080000000
+n=40 A=0 ready=0 WFI=1 delayed=1 flush=0 address=000080000000
+n=41 A=0 ready=0 WFI=1 delayed=1 flush=0 address=000080000000
+n=42 A=0 ready=0 WFI=1 delayed=1 flush=0 address=000080000000
+n=43 A=0 ready=0 WFI=1 delayed=1 flush=0 address=000080000000
+n=44 A=0 ready=0 WFI=0 delayed=1 flush=0 address=000080000000
+n=45 A=1 ready=1 WFI=0 delayed=0 flush=0 address=000080000000
+n=45 A=000080000000 src= 6
+n=46 A=0 ready=1 WFI=0 delayed=0 flush=0 address=000090000000
+n=50 resp p=10 ppn=00000010000 tag=000002468 low=5 fault=0 s2=0 gpf=0
+n=80 accept p=1 vpn=0000012345 count= 0
+n=83 resp p=01 ppn=00000010000 tag=000002468 low=5 fault=0 s2=0 gpf=0
+n=130 accept p=0 vpn=0000012345 count= 0
+n=133 resp p=10 ppn=00000010000 tag=000002468 low=5 fault=0 s2=0 gpf=0
+n=180 accept p=1 vpn=0000012345 count= 0
+n=183 resp p=01 ppn=00000010000 tag=000002468 low=5 fault=0 s2=0 gpf=0
+n=230 accept p=0 vpn=0000012345 count= 0
+n=233 resp p=10 ppn=00000010000 tag=000002468 low=5 fault=0 s2=0 gpf=0
+n=280 accept p=1 vpn=0000012345 count= 0
+n=283 resp p=01 ppn=00000010000 tag=000002468 low=5 fault=0 s2=0 gpf=0
+RESULT acc=6 done=6 issues=1 returns=1 peak=1 full=0 stall=0 pf=1 rotations=0 filtered=0 hits=5 consecutive=0 ack=0 rd=0
+maxmq=1
+- @HOME@/cex-review.PStZ5r4k/test/wrapper.sv:579: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 2ns; walltime 0.004 s; speed 520.100 ns/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 9 MB

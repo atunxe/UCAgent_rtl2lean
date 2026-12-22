@@ -1,0 +1,38 @@
+[
+  {"file":"../build/byte2/LeanGoals.lean","property":null,"purpose":"Model custom goal definitions"},
+  {
+    "property": null,
+    "file": "checks/support_byte.lean",
+    "purpose": "Definitional projection of the generated step and settle; verified bit packing"
+  },
+  {
+    "property": "lean_goal_capture",
+    "file": "checks/proof_capture.lean",
+    "purpose": "PMP entry 0 capture"
+  },
+  {
+    "property": "lean_goal_normal",
+    "file": "checks/proof_normal.lean",
+    "purpose": "PMP entry 0 normal"
+  },
+  {
+    "property": "lean_goal_hold",
+    "file": "checks/proof_hold.lean",
+    "purpose": "PMP entry 0 hold"
+  },
+  {
+    "property": "lean_goal_lock",
+    "file": "checks/proof_lock.lean",
+    "purpose": "PMP entry 0 lock"
+  },
+  {
+    "property": "lean_goal_clear",
+    "file": "checks/proof_clear.lean",
+    "purpose": "PMP entry 0 clear"
+  },
+  {
+    "property": "lean_goal_view",
+    "file": "checks/proof_view.lean",
+    "purpose": "PMP entry 0 view"
+  }
+]

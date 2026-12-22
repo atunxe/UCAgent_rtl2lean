@@ -1,0 +1,8 @@
+{
+  "inventory": "ac1706547f0ed0f9aebad76e4d792389cd1f79bc34fead62f2b36afc28c6aadf",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_drop.lean": "750b0bd7a0340dbccfcfc2a0fb930c63c75ef0013282f68bd318f52b7608bbc2",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_fresh.lean": "7462148b2a0cffdc8c74da3b29f1249648c283e704513b1a7630e11fa0a85c85",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlb/attempt-k0mkmsol/drain/evidence/proof_stale.lean": "1e3d64b0cf2539edfe5df85fba0c80fb7635f7b4c865d6143fa267557a3cb8ae"
+  }
+}

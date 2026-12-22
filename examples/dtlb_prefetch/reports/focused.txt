@@ -1,0 +1,4 @@
+original
+SAT proof finished - model found: FAIL!
+candidate
+SAT proof finished - no model found: SUCCESS!

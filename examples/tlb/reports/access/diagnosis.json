@@ -1,0 +1,10 @@
+{
+  "advisory_only": true,
+  "exit_code": 0,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/tlb/attempt-ee2cxqo0/checks/access/config_evidence.json",
+  "model_ir_sha256": "23ab593393aa35eddd6cc7f9e9ff33b309f7048915684195f1177c2eaebf762a",
+  "action": "局部计划已通过锁定审计。使用 verify-spec 检查原规格缺口，不能据此签核整模块。",
+  "missing": [],
+  "issues": [],
+  "targets": []
+}

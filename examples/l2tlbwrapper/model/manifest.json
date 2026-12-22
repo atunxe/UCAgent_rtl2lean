@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "top": "Control",
+  "model_module": "Control",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/L2TLBWrapper/Arbiter2_PtwReq.sv",
+    "checks/control.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_PtwReq.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_PtwReq.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv": "b1b69afc00d1f24d6ff7b557c8e9a5a9b93c5d529eb8994d929dfdda585c8707",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/Arbiter2_PtwReq.sv": "4a2ed470f8cfb360e075a6055b5d7271acd1a0d8e11a88bc935847109baa345d"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_priority",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv:17:5",
+      "end_line": 17,
+      "instance": "Control",
+      "label": "goal_priority",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-REQ-PRIORITY] Port zero excludes port one.",
+      "statement": "goal_priority: assert(!(v0 && r1))",
+      "lean": {
+        "statement": "Model.p0_goal_priority_safe",
+        "frame_predicate": "Model.p0_goal_priority_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_priority",
+        "trace": "RTL2LeanProofs.p0_goal_priority_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_priority_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_priority_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_both",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv:19:5",
+      "end_line": 19,
+      "instance": "Control",
+      "label": "goal_both",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-REQ-PRIORITY] Both ports compete.",
+      "statement": "goal_both: cover(!reset && v0 && v1 && r0 && !r1)",
+      "lean": {
+        "statement": "Model.p1_goal_both_reachable",
+        "frame_predicate": "Model.p1_goal_both_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_both",
+        "trace": "RTL2LeanProofs.p1_goal_both_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p2_goal_align",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv:21:5",
+      "end_line": 21,
+      "instance": "Control",
+      "label": "goal_align",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-ALIGN] Issued line starts on a 64 byte boundary.",
+      "statement": "goal_align: assert(!auto_out_a_valid || auto_out_a_bits_address[5:0]==0)",
+      "lean": {
+        "statement": "Model.p2_goal_align_safe",
+        "frame_predicate": "Model.p2_goal_align_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_align",
+        "trace": "RTL2LeanProofs.p2_goal_align_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_align_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_align_bounded"
+      }
+    },
+    {
+      "id": "p3_goal_gate",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv:23:5",
+      "end_line": 23,
+      "instance": "Control",
+      "label": "goal_gate",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-GATE] Neither cancellation window permits a valid A.",
+      "statement": "goal_gate: assert(!(auto_out_a_valid && (flush || _wfiReq_delay_io_out)))",
+      "lean": {
+        "statement": "Model.p3_goal_gate_safe",
+        "frame_predicate": "Model.p3_goal_gate_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_gate",
+        "trace": "RTL2LeanProofs.p3_goal_gate_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_gate_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_gate_bounded"
+      }
+    },
+    {
+      "id": "p4_goal_hold",
+      "index": 4,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv:25:5",
+      "end_line": 25,
+      "instance": "Control",
+      "label": "goal_hold",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-GATE] Pending offer must persist with identical payload.",
+      "statement": "goal_hold: assert(reset || !stalled || (auto_out_a_valid && payload==prev))",
+      "lean": {
+        "statement": "Model.p4_goal_hold_safe",
+        "frame_predicate": "Model.p4_goal_hold_holds",
+        "theorem": "RTL2LeanProofs.p4_goal_hold",
+        "trace": "RTL2LeanProofs.p4_goal_hold_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p4_goal_hold_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p4_goal_hold_bounded"
+      }
+    },
+    {
+      "id": "p5_goal_resume",
+      "index": 5,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/control.sv:27:5",
+      "end_line": 27,
+      "instance": "Control",
+      "label": "goal_resume",
+      "description": "[FG-CORE/FC-MEMORY/CK-MEM-GATE] WFI withdrawal followed by renewed offer matching gated bus.",
+      "statement": "goal_resume: cover(!reset && withdrawn && auto_out_a_valid && payload==prev)",
+      "lean": {
+        "statement": "Model.p5_goal_resume_reachable",
+        "frame_predicate": "Model.p5_goal_resume_hit",
+        "theorem": "RTL2LeanProofs.p5_goal_resume",
+        "trace": "RTL2LeanProofs.p5_goal_resume_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

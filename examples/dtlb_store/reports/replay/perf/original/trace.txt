@@ -1,0 +1,19 @@
+cycle=0 rst=1 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=1 rst=1 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=2 rst=1 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=3 rst=0 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=4 rst=0 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=5 rst=0 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=6 rst=0 req=01 kill0=1 resp=00 ptw=00 perf=0,0
+cycle=7 rst=0 req=00 kill0=0 resp=01 ptw=01 perf=0,0
+cycle=8 rst=0 req=11 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=9 rst=0 req=11 kill0=0 resp=11 ptw=11 perf=1,1
+cycle=10 rst=0 req=11 kill0=0 resp=11 ptw=11 perf=0,0
+cycle=11 rst=1 req=00 kill0=0 resp=00 ptw=00 perf=2,2
+cycle=12 rst=1 req=00 kill0=0 resp=00 ptw=00 perf=2,2
+cycle=13 rst=0 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+cycle=14 rst=0 req=00 kill0=0 resp=00 ptw=00 perf=0,0
+- @HOME@/cex-review.PStZ5r4k/test/perf.sv:16: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 120ps; walltime 0.001 s; speed 110.896 ns/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 8 MB

@@ -1,0 +1,4 @@
+﻿file,match,sha256
+replay/bitmap/original/0.txt,signal records,3d082f67939fc421e536205f9f5cdcda131d4ffccf39ccfc637b7f76e8653a14
+replay/bitmap/original/1.txt,signal records,1952b484f98ba87eaac0184b51cb543d2a6c9cdf62e2a1660cd67db2b3022dd6
+replay/bitmap/original/exit.csv,exit codes,03c3542d52ba65b1cf7232e696f8a03619275521e25313c4ae013c8531b96de1

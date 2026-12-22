@@ -1,0 +1,3 @@
+src/rtl/HPTW.sv
+test/hptw_dut.sv
+test/hptw.sv

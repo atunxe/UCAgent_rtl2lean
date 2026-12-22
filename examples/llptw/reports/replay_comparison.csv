@@ -1,0 +1,5 @@
+﻿file,match,sha256
+replay/llptw/original/trace.txt,signal records,f1978adeb14a1467c483b53a40f243c2cc2bce70449aca58baa507c519df44ad
+replay/llptw/original/exit.csv,exit codes,b752f6c7cc2371a94a3e8ef724dcd99ef741d3f41eecd33545846d305b388eba
+replay/llptw/candidate/trace.txt,signal records,585d09a27a627cc4d0fa66975d8559a7227646d8d4447b0d1bf24999863fe1c3
+replay/llptw/candidate/exit.csv,exit codes,b752f6c7cc2371a94a3e8ef724dcd99ef741d3f41eecd33545846d305b388eba

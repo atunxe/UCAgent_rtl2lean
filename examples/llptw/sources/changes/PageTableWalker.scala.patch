@@ -1,0 +1,29 @@
+--- a/src/main/scala/xiangshan/cache/mmu/PageTableWalker.scala
++++ b/src/main/scala/xiangshan/cache/mmu/PageTableWalker.scala
+@@ -879,7 +879,16 @@
+     }
+   }
+ 
+-  val cache_ptr = ParallelMux(is_cache, (0 until l2tlbParams.llptwsize).map(_.U(log2Up(l2tlbParams.llptwsize).W)))
++  val cache_mask = VecInit(is_cache).asUInt
++  val cache_hold = RegInit(false.B)
++  val cache_saved = RegInit(0.U(log2Up(l2tlbParams.llptwsize).W))
++  val cache_ptr = Mux(cache_hold, cache_saved, Mux(cache_mask.orR, PriorityEncoder(cache_mask), 0.U))
++  when (flush || io.cache.fire) {
++    cache_hold := false.B
++  }.elsewhen (cache_mask.orR && !cache_hold) {
++    cache_saved := cache_ptr
++    cache_hold := true.B
++  }
+ 
+   // duplicate req
+   // to_wait: wait for the last to access mem, set to mem_resp
+@@ -1286,7 +1295,7 @@
+   }
+ 
+   io.cache.valid := Cat(is_cache).orR
+-  io.cache.bits := ParallelMux(is_cache, entries.map(_.req_info))
++  io.cache.bits := Mux(cache_mask.orR, entries(cache_ptr).req_info, 0.U.asTypeOf(io.cache.bits))
+ 
+   val has_bitmap_resp = ParallelOR(is_bitmap_resp).asBool
+   if (HasBitmapCheck) {

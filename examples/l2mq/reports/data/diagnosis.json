@@ -1,0 +1,25 @@
+{
+  "advisory_only": true,
+  "exit_code": 3,
+  "inventory": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/data_evidence.json",
+  "model_ir_sha256": "6eab7d577a0a08c1ed48ed33ba5e664e03978ef8e58335f5f1c6169bade2b2d6",
+  "action": "检查遗漏的检查点和证据。覆盖项需要见证，未决安全断言需要原始 Lean 安全定理。",
+  "missing": [
+    "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT",
+    "FG-CORE/FC-CAPACITY/CK-BOUNDARY"
+  ],
+  "issues": [],
+  "targets": [
+    {
+      "id": "lean_goal_all_histories",
+      "kind": "custom",
+      "status": "unresolved",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2mq/attempt-eyg14r8o/build/data/LeanGoals.lean:52:5",
+      "reason": "lean_evidence_required",
+      "in_inventory": false,
+      "statement": "RTL2LeanGoals.goal_all_histories",
+      "cycle": null
+    }
+  ],
+  "candidate_inventories": []
+}

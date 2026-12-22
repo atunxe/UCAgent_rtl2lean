@@ -1,0 +1,47 @@
+{
+  "component": "dtlb_load",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "同键 GPA 请求重复发出，PF 与 GPF 并发的优先级待定。尚未证明下游发生重复遍历。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "incomplete",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [],
+  "observation_ids": [
+    "S01",
+    "S02"
+  ],
+  "cases": [
+    {
+      "id": "S01",
+      "component": "dtlb_load",
+      "category": "observation",
+      "check": "CK-GPA-WAIT",
+      "title": "同键 GPA 请求重复发出",
+      "status": "关联观察",
+      "observation": "t426 和 t428 均发出 VPN=0、模式 3 的请求，中间无返回。等待逻辑只阻止异键。尚未证明下游重复遍历。",
+      "assessment": "",
+      "rtl": "TLB_1:1883-1888",
+      "scala": "TLB:397-406",
+      "evidence": [
+        "reports/related/replay.txt"
+      ]
+    },
+    {
+      "id": "S02",
+      "component": "dtlb_load",
+      "category": "observation",
+      "check": "CK-EXCP",
+      "title": "PF 与 GPF 同时有效的优先级",
+      "status": "关联观察",
+      "observation": "权限切片强制双故障且无 AF 时只报 PF。规格第 202、409 行口径不同。需确认顶层可达性。",
+      "assessment": "",
+      "rtl": "TlbAccessCheck:72-96",
+      "scala": "TLB:592,605-607",
+      "evidence": [
+        "reports/related/trace.txt"
+      ]
+    }
+  ]
+}

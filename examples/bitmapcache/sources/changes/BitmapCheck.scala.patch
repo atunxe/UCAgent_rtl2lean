@@ -1,0 +1,11 @@
+--- a/src/main/scala/xiangshan/cache/mmu/BitmapCheck.scala
++++ b/src/main/scala/xiangshan/cache/mmu/BitmapCheck.scala
+@@ -500,7 +500,7 @@
+   val bcVictimWayOH = UIntToOH(bcVictimWay).asUInt.suggestName(s"bc_victimWayOH")
+   val bcRfvOH = UIntToOH(Cat(bcRefillIdx, bcVictimWay)).suggestName(s"bc_rfvOH")
+ 
+-  when (io.refill.valid) {
++  when (io.refill.valid && !flush) {
+     bitmapcache.io.w.apply(
+       valid = true.B,
+       setIdx = bcRefillIdx,

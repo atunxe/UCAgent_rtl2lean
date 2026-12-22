@@ -1,0 +1,52 @@
+0 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000000 type=0 faults=000
+1 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000000 type=0 faults=000
+2 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000000 type=0 faults=000
+3 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000000 type=0 faults=000
+leaf stage=3 S1=1 S2=2 got=1 expected=2
+4 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+5 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+6 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+7 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+8 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+9 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+10 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+11 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+12 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+13 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+14 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=0 gpa=0 pa=000000000345 type=0 faults=000
+15 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=1 gpa=0 pa=000000000345 type=0 faults=000
+16 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=1 gpa=0 pa=000000000345 type=0 faults=000
+17 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=1 gpa=0 pa=000000000345 type=0 faults=000
+18 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=2 gpa=0 pa=000000000345 type=0 faults=001
+19 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=2 gpa=0 pa=000000000345 type=0 faults=001
+20 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=2 gpa=0 pa=000000000345 type=0 faults=001
+21 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=2 gpa=0 pa=000000000345 type=0 faults=001
+22 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=2 gpa=0 pa=000000000345 type=0 faults=001
+23 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=2 gpa=0 pa=000000000345 type=0 faults=001
+24 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+25 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+26 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+27 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+28 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+29 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=1 resp=1 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+30 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+31 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+32 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+33 reset=0 req=0 fence=1 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+34 reset=0 req=0 fence=0 delayed=1 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+35 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+36 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+37 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+38 reset=0 req=0 fence=1 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+39 reset=0 req=0 fence=0 delayed=1 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+40 reset=0 req=0 fence=0 delayed=0 redirect=1 ret=1 resp=0 miss=0 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000123345 type=1 faults=000
+41 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+42 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+43 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+44 reset=1 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+45 reset=0 req=0 fence=0 delayed=0 redirect=0 ret=0 resp=0 miss=1 ptw=0 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+46 reset=0 req=1 fence=0 delayed=0 redirect=0 ret=0 resp=1 miss=1 ptw=1 vpn=0000000000 stage=3 gpa=0 pa=000000000345 type=0 faults=001
+- @HOME@/cex-review.PStZ5r4k/test/test_top.sv:47: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 282ps; walltime 0.001 s; speed 413.512 ns/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 7 MB

@@ -1,0 +1,7 @@
+--binary --timing --assert -j 4 -Wno-fatal --top-module tb --trace
+src/base/Arbiter2_LLPTW_Anon.sv
+src/base/FastArbiter.sv
+src/candidate/LLPTW.sv
+src/base/RRArbiterInit_1.sv
+src/base/TwoLevelRRArbiter.sv
+archive/reports/llptw/replay/check_tb.sv

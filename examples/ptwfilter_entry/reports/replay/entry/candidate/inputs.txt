@@ -1,0 +1,3 @@
+--binary --timing -DSYNTHESIS --assert -j 4 -Wno-fatal --top-module witness
+src/candidate/PTWFilterEntry.sv
+test/ptwfilter_entry.sv

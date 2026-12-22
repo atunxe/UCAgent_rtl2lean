@@ -1,0 +1,8 @@
+HPTW original pending FAIL
+HPTW original consume PASS
+HPTW original fence PASS
+HPTW original 8 seeds DONE
+HPTW candidate pending PASS
+HPTW candidate consume PASS
+HPTW candidate fence PASS
+HPTW candidate 8 seeds DONE

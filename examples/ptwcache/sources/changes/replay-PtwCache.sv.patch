@@ -1,0 +1,47 @@
+--- a/PtwCache.sv
++++ b/PtwCache.sv
+@@ -6280,7 +6280,7 @@
+                                                    : {1'h0,
+                                                       _spRefill_T_18
+                                                         | (&io_refill_bits_req_info_dup_0_s2xlate)});
+-  wire             _base_valid_access_3_T_2 = io_resp_ready & valid_2;
++  wire             _base_valid_access_3_T_2 = io_resp_ready & valid_2 & ~flush_dup_0;
+   reg              hptw_bypassed_0_valid;
+   wire             _hptw_bypassed_1_T_7 =
+     io_refill_valid & _pf_T_10
+@@ -27157,13 +27157,13 @@
+       bypassed_3_valid_1 <=
+         ~(bypassed_3_valid | io_refill_valid) & (_bypassed_3_T_7 | bypassed_3_valid_1);
+       hptw_bypassed_0_valid <=
+-        ~_base_valid_access_3_T_2 & (_hptw_bypassed_0_T_7 | hptw_bypassed_0_valid);
++        valid_2 & ~flush_dup_0 & ~_base_valid_access_3_T_2 & (_hptw_bypassed_0_T_7 | hptw_bypassed_0_valid);
+       hptw_bypassed_1_valid <=
+-        ~_base_valid_access_3_T_2 & (_hptw_bypassed_1_T_7 | hptw_bypassed_1_valid);
++        valid_2 & ~flush_dup_0 & ~_base_valid_access_3_T_2 & (_hptw_bypassed_1_T_7 | hptw_bypassed_1_valid);
+       hptw_bypassed_2_valid <=
+-        ~_base_valid_access_3_T_2 & (_hptw_bypassed_2_T_7 | hptw_bypassed_2_valid);
++        valid_2 & ~flush_dup_0 & ~_base_valid_access_3_T_2 & (_hptw_bypassed_2_T_7 | hptw_bypassed_2_valid);
+       hptw_bypassed_3_valid <=
+-        ~_base_valid_access_3_T_2 & (_hptw_bypassed_3_T_7 | hptw_bypassed_3_valid);
++        valid_2 & ~flush_dup_0 & ~_base_valid_access_3_T_2 & (_hptw_bypassed_3_T_7 | hptw_bypassed_3_valid);
+     end
+   end // always @(posedge, posedge)
+   wire             sp_perm_pm_g =
+@@ -35820,7 +35820,7 @@
+     io_perf_5_value_REG_1 <= io_perf_5_value_REG;
+     io_perf_6_value_REG <= io_req_valid & ~stageReq_ready;
+     io_perf_6_value_REG_1 <= io_perf_6_value_REG;
+-    io_perf_7_value_REG <= valid_2 & ~io_resp_ready;
++    io_perf_7_value_REG <= valid_2 & ~io_resp_ready & ~flush_dup_0;
+     io_perf_7_value_REG_1 <= io_perf_7_value_REG;
+   end // always @(posedge)
+   `ifdef ENABLE_INITIAL_REG_
+@@ -44428,7 +44428,7 @@
+     .Q  (_ClockGate_1_Q)
+   );
+   assign io_req_ready = stageReq_ready;
+-  assign io_resp_valid = valid_2;
++  assign io_resp_valid = valid_2 & ~flush_dup_0;
+   assign io_resp_bits_req_info_vpn = data_2_req_info_vpn;
+   assign io_resp_bits_req_info_s2xlate = data_2_req_info_s2xlate;
+   assign io_resp_bits_req_info_source = data_2_req_info_source;

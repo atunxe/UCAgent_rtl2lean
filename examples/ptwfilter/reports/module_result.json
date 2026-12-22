@@ -1,0 +1,577 @@
+{
+  "workflow_version": "1.5.0",
+  "top": "PTWFilter",
+  "spec": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwfilter/attempt-2wowhac8/PTWFilter_design_document_zh.md",
+  "rows": {
+    "CK-API-INPUT": {
+      "kind": "assume",
+      "requirement": "输入协议与 payload 稳定",
+      "line": 330,
+      "owner": "environment",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-API/FC-INPUT-CONTRACT/CK-API-INPUT",
+          "status": "environment",
+          "properties": [
+            {
+              "id": "p0_env_hold",
+              "status": "assumption",
+              "kind": "assume"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "environment"
+    },
+    "CK-ACCEPT-READY": {
+      "kind": "assert",
+      "requirement": "ready 与占用/valid 关系",
+      "line": 331,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "original",
+          "path": "FG-CORE/FC-ACCEPT/CK-ACCEPT-READY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "lean_goal_ready",
+              "status": "proven",
+              "kind": "custom"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ACCEPT/CK-ACCEPT-READY",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p1_goal_credit",
+              "status": "unresolved",
+              "kind": "assert"
+            }
+          ]
+        },
+        {
+          "batch": "credit",
+          "path": "FG-CORE/FC-ACCEPT/CK-ACCEPT-READY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p0_goal_ready",
+              "status": "proven",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-ENQ-PAYLOAD": {
+      "kind": "assert",
+      "requirement": "入队 payload 与请求一致",
+      "line": 332,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "burst",
+          "path": "FG-CORE/FC-ACCEPT/CK-ENQ-PAYLOAD",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p0_goal_ninth",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p1_goal_nine",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        },
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ACCEPT/CK-ENQ-PAYLOAD",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p2_goal_payload",
+              "status": "unresolved",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "连续第九笔接受后队列已满，需确认丢单及重新提交策略",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-DUP-FILTER": {
+      "kind": "assert",
+      "requirement": "重复请求不入队",
+      "line": 333,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-FILTER/CK-DUP-FILTER",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p3_goal_no_duplicate",
+              "status": "unresolved",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-ISSUE-VALID": {
+      "kind": "assert",
+      "requirement": "发请求条件与 payload=head",
+      "line": 334,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ISSUE/CK-ISSUE-VALID",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p4_goal_head",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p5_goal_strict_wait",
+              "status": "counterexample",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": "背压中的 valid 在 flush 后撤销，严格保持冲突",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-INFLIGHT-COUNT": {
+      "kind": "assert",
+      "requirement": "在途计数正确且不超 8",
+      "line": 335,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ISSUE/CK-INFLIGHT-COUNT",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p6_goal_balance",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p7_goal_limit",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p38_goal_both",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "flush 后旧返回引发下溢，需确认上游取消协议",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-RESP-VALID": {
+      "kind": "assert",
+      "requirement": "响应 valid 与匹配等价",
+      "line": 336,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-RESPONSE/CK-RESP-VALID",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p8_goal_forward",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p37_goal_miss",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "匹配向量尚需独立全模式地址参考模型",
+      "status": "conflict"
+    },
+    "CK-RESP-DATA": {
+      "kind": "assert",
+      "requirement": "响应数据和清除正确",
+      "line": 337,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-RESPONSE/CK-RESP-DATA",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p9_goal_data",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p10_goal_clear",
+              "status": "unresolved",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-GETGPA": {
+      "kind": "assert",
+      "requirement": "getGpa 来自命中槽",
+      "line": 338,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-RESPONSE/CK-GETGPA",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p11_goal_priority",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p36_goal_gpa_hit",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-FLUSH": {
+      "kind": "assert",
+      "requirement": "flush 清空且抑制响应",
+      "line": 339,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-FLUSH",
+          "status": "counterexample",
+          "properties": [
+            {
+              "id": "p12_goal_timing",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p13_goal_purge",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p14_goal_no_stale",
+              "status": "counterexample",
+              "kind": "assert"
+            },
+            {
+              "id": "p35_goal_collision",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "生效沿与匹配返回重叠，下一拍出现残留响应",
+      "counterexample": true,
+      "status": "counterexample"
+    },
+    "CK-RESET": {
+      "kind": "assert",
+      "requirement": "复位清空状态",
+      "line": 340,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-RESET",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p15_goal_reset_state",
+              "status": "unresolved",
+              "kind": "assert"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-CFG-LIVE": {
+      "kind": "assert",
+      "requirement": "实时上下文匹配",
+      "line": 341,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-API/FC-CONFIG/CK-CFG-LIVE",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p16_goal_context0",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p17_goal_context1",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p18_goal_context2",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p19_goal_context3",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p20_goal_context4",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p21_goal_context5",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p22_goal_context6",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p23_goal_context7",
+              "status": "unresolved",
+              "kind": "assert"
+            },
+            {
+              "id": "p39_goal_global",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "混合模式 VMID 来源及 CSR 高位语义待确认",
+      "status": "conflict"
+    },
+    "CK-COVER-BOUNDARY": {
+      "kind": "cover",
+      "requirement": "容量边界可达",
+      "line": 342,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ACCEPT/CK-COVER-BOUNDARY",
+          "status": "open",
+          "properties": [
+            {
+              "id": "p24_goal_empty",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p25_goal_near",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p26_goal_full",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p27_goal_full_accept",
+              "status": "unresolved",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": "满时同拍接受与 ready 定义冲突；另已覆盖到达满态",
+      "status": "conflict"
+    },
+    "CK-COVER-BACKPRESSURE": {
+      "kind": "cover",
+      "requirement": "背压等待可达",
+      "line": 343,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-ISSUE/CK-COVER-BACKPRESSURE",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p28_goal_wait",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-COVER-FILTER": {
+      "kind": "cover",
+      "requirement": "过滤分箱可达",
+      "line": 344,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-CORE/FC-FILTER/CK-COVER-FILTER",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p29_goal_queue",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p30_goal_recent",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p31_goal_pass",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    },
+    "CK-COVER-RECOVERY": {
+      "kind": "cover",
+      "requirement": "恢复分箱可达",
+      "line": 345,
+      "owner": "dut",
+      "evidence": [
+        {
+          "batch": "monitor",
+          "path": "FG-RECOVERY/FC-RECOVERY/CK-COVER-RECOVERY",
+          "status": "resolved",
+          "properties": [
+            {
+              "id": "p32_goal_flush0",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p33_goal_flush1",
+              "status": "covered",
+              "kind": "cover"
+            },
+            {
+              "id": "p34_goal_flush8",
+              "status": "covered",
+              "kind": "cover"
+            }
+          ]
+        }
+      ],
+      "blocker": null,
+      "status": "partial"
+    }
+  },
+  "simulations": [],
+  "clock_check": {
+    "outcome": "no_clock_obstacle_detected",
+    "exit_code": 0,
+    "file": "clocks.json",
+    "detail": "非主时钟正沿域 0，锁存器 0"
+  },
+  "batches": {
+    "original": {
+      "scope": "full",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    },
+    "burst": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    },
+    "monitor": {
+      "scope": "slice",
+      "outcome": "counterexample",
+      "exit_code": 1,
+      "warnings": [],
+      "error": null
+    },
+    "credit": {
+      "scope": "cone",
+      "outcome": "verified",
+      "exit_code": 0,
+      "warnings": [],
+      "error": null
+    }
+  },
+  "native_counts": {
+    "assumption": 1,
+    "bounded_proven": 0,
+    "counterexample": 5,
+    "covered": 16,
+    "proven": 2,
+    "unresolved": 20
+  },
+  "errors": [],
+  "counterexample_batches": [
+    "burst",
+    "monitor"
+  ],
+  "outcome": "counterexample",
+  "module_signoff": "blocked",
+  "exit_code": 1
+}

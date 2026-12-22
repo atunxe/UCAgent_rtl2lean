@@ -1,0 +1,5 @@
+﻿file,match,sha256
+replay/bitmapcache/original/trace.txt,signal records,c1293bb6c867ebd0e029384f3e6fc778fa0154c22f4c59b62a1eaccaeec264b2
+replay/bitmapcache/original/exit.csv,exit codes,b752f6c7cc2371a94a3e8ef724dcd99ef741d3f41eecd33545846d305b388eba
+replay/bitmapcache/candidate/trace.txt,signal records,6a2b1edb7d05254ea55b59f88112a765316e2684244b71f4ca2a9764495ca268
+replay/bitmapcache/candidate/exit.csv,exit codes,b752f6c7cc2371a94a3e8ef724dcd99ef741d3f41eecd33545846d305b388eba

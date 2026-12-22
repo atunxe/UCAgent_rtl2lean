@@ -1,0 +1,47 @@
+{
+  "component": "wrapper",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "连续写 48 次只覆盖 24 路，空闲复位保留旧命中。子模块修正尚未在此顶层回放。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "incomplete",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [],
+  "observation_ids": [
+    "S03",
+    "S04"
+  ],
+  "cases": [
+    {
+      "id": "S03",
+      "component": "wrapper",
+      "category": "observation",
+      "check": "CK-REPLACE-PLRU",
+      "title": "连续写 48 次只覆盖 24 路",
+      "status": "关联观察",
+      "observation": "替换更新延迟一拍，连续写前六次为 0、0、32、32、16、16。与延迟模型相符，需定义轮转窗口。",
+      "assessment": "",
+      "rtl": "TlbStorageWrapper:355-426",
+      "scala": "TLBStorage:114-119,361-368",
+      "evidence": [
+        "reports/related/sim.txt"
+      ]
+    },
+    {
+      "id": "S04",
+      "component": "wrapper",
+      "category": "observation",
+      "check": "CK-RESET",
+      "title": "空闲热复位时旧 hit 留存",
+      "status": "关联观察",
+      "observation": "无读复位时保留 hit=1、PPN=0x12345，首读后清除。与 R01 有关，未对 Wrapper 重新编译候选版。",
+      "assessment": "",
+      "rtl": "TLBFA:9970,10629",
+      "scala": "TLBStorage:65-77",
+      "evidence": [
+        "reports/related/sim.txt"
+      ]
+    }
+  ]
+}

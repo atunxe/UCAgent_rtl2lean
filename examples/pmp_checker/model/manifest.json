@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "top": "Monitor",
+  "model_module": "Monitor",
+  "clock": null,
+  "timebase": "global_timestep",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/inputs/PMPChecker/PMPChecker.sv",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-verify",
+  "input_files": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/inputs/PMPChecker/PMPChecker.sv",
+    "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/inputs/PMPChecker/PMPChecker.sv",
+      "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv"
+    ],
+    "includes": [],
+    "defines": [],
+    "clocks": [],
+    "digests": {
+      "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/pmp_checker/inputs/PMPChecker/PMPChecker.sv": "3dc22116d1294c2abb48279a102c36b06c710f603446457bf940493cb4bdff11",
+      "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv": "bc612777bc31d04cb2af4862860a5800dab6b5d4347e89d89cbc516331261a44"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_strict0",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:496:1",
+      "end_line": 496,
+      "instance": "Monitor",
+      "label": "goal_strict0",
+      "description": "[FG-CORE/FC-PMP-MATCH/CK-PMP-HIT] P134 mode 10 must miss with non-M read",
+      "statement": "goal_strict0: assert (s!=0 || cmd!=0 || io_resp_ld)",
+      "lean": {
+        "statement": "Model.p0_goal_strict0_safe",
+        "frame_predicate": "Model.p0_goal_strict0_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_strict0",
+        "trace": "RTL2LeanProofs.p0_goal_strict0_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_strict0_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_strict0_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_strict1",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:498:1",
+      "end_line": 498,
+      "instance": "Monitor",
+      "label": "goal_strict1",
+      "description": "[FG-CORE/FC-PMP-MATCH/CK-PMP-HIT] P140 all ones must miss unequal base with non-M read",
+      "statement": "goal_strict1: assert (s!=1 || cmd!=0 || io_resp_ld)",
+      "lean": {
+        "statement": "Model.p1_goal_strict1_safe",
+        "frame_predicate": "Model.p1_goal_strict1_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_strict1",
+        "trace": "RTL2LeanProofs.p1_goal_strict1_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_strict1_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_strict1_bounded"
+      }
+    },
+    {
+      "id": "p2_goal_window2",
+      "index": 2,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:500:1",
+      "end_line": 500,
+      "instance": "Monitor",
+      "label": "goal_window2",
+      "description": "[FG-CORE/FC-PMP-MATCH/CK-CLINT-WINDOW] Window sample 2 with cache and read scoreboard",
+      "statement": "goal_window2: cover (s==2 && cmd==0 && response==5'd18)",
+      "lean": {
+        "statement": "Model.p2_goal_window2_reachable",
+        "frame_predicate": "Model.p2_goal_window2_hit",
+        "theorem": "RTL2LeanProofs.p2_goal_window2",
+        "trace": "RTL2LeanProofs.p2_goal_window2_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p3_goal_window3",
+      "index": 3,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:502:1",
+      "end_line": 502,
+      "instance": "Monitor",
+      "label": "goal_window3",
+      "description": "[FG-CORE/FC-PMP-MATCH/CK-CLINT-WINDOW] Window sample 3 with cache and read scoreboard",
+      "statement": "goal_window3: cover (s==3 && cmd==0 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p3_goal_window3_reachable",
+        "frame_predicate": "Model.p3_goal_window3_hit",
+        "theorem": "RTL2LeanProofs.p3_goal_window3",
+        "trace": "RTL2LeanProofs.p3_goal_window3_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p4_goal_window4",
+      "index": 4,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:504:1",
+      "end_line": 504,
+      "instance": "Monitor",
+      "label": "goal_window4",
+      "description": "[FG-CORE/FC-PMP-MATCH/CK-CLINT-WINDOW] Window sample 4 with cache and read scoreboard",
+      "statement": "goal_window4: cover (s==4 && cmd==0 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p4_goal_window4_reachable",
+        "frame_predicate": "Model.p4_goal_window4_hit",
+        "theorem": "RTL2LeanProofs.p4_goal_window4",
+        "trace": "RTL2LeanProofs.p4_goal_window4_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p5_goal_window5",
+      "index": 5,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:506:1",
+      "end_line": 506,
+      "instance": "Monitor",
+      "label": "goal_window5",
+      "description": "[FG-CORE/FC-PMP-MATCH/CK-CLINT-WINDOW] Window sample 5 with cache and read scoreboard",
+      "statement": "goal_window5: cover (s==5 && cmd==0 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p5_goal_window5_reachable",
+        "frame_predicate": "Model.p5_goal_window5_hit",
+        "theorem": "RTL2LeanProofs.p5_goal_window5",
+        "trace": "RTL2LeanProofs.p5_goal_window5_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p6_goal_priority",
+      "index": 6,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:508:1",
+      "end_line": 508,
+      "instance": "Monitor",
+      "label": "goal_priority",
+      "description": "[FG-CORE/FC-PMP-VERDICT/CK-PRIORITY] Both banks overlap, entry zero permits read and execution, cache and atomic",
+      "statement": "goal_priority: cover (s==6 && cmd==7 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p6_goal_priority_reachable",
+        "frame_predicate": "Model.p6_goal_priority_hit",
+        "theorem": "RTL2LeanProofs.p6_goal_priority",
+        "trace": "RTL2LeanProofs.p6_goal_priority_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p7_goal_edge7",
+      "index": 7,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:510:1",
+      "end_line": 510,
+      "instance": "Monitor",
+      "label": "goal_edge7",
+      "description": "[FG-CORE/FC-FAULT/CK-COVER-BOUNDARY] Boundary 7 with response scoreboard",
+      "statement": "goal_edge7: cover (s==7 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p7_goal_edge7_reachable",
+        "frame_predicate": "Model.p7_goal_edge7_hit",
+        "theorem": "RTL2LeanProofs.p7_goal_edge7",
+        "trace": "RTL2LeanProofs.p7_goal_edge7_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p8_goal_edge8",
+      "index": 8,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:512:1",
+      "end_line": 512,
+      "instance": "Monitor",
+      "label": "goal_edge8",
+      "description": "[FG-CORE/FC-FAULT/CK-COVER-BOUNDARY] Boundary 8 with response scoreboard",
+      "statement": "goal_edge8: cover (s==8 && response=={(cmd==0 || cmd==4 || cmd==7),(cmd==1 || cmd==5),(cmd==2 || cmd==6 || cmd==7),2'b10})",
+      "lean": {
+        "statement": "Model.p8_goal_edge8_reachable",
+        "frame_predicate": "Model.p8_goal_edge8_hit",
+        "theorem": "RTL2LeanProofs.p8_goal_edge8",
+        "trace": "RTL2LeanProofs.p8_goal_edge8_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p9_goal_edge9",
+      "index": 9,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:514:1",
+      "end_line": 514,
+      "instance": "Monitor",
+      "label": "goal_edge9",
+      "description": "[FG-CORE/FC-FAULT/CK-COVER-BOUNDARY] Boundary 9 with response scoreboard",
+      "statement": "goal_edge9: cover (s==9 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p9_goal_edge9_reachable",
+        "frame_predicate": "Model.p9_goal_edge9_hit",
+        "theorem": "RTL2LeanProofs.p9_goal_edge9",
+        "trace": "RTL2LeanProofs.p9_goal_edge9_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p10_goal_edge10",
+      "index": 10,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:516:1",
+      "end_line": 516,
+      "instance": "Monitor",
+      "label": "goal_edge10",
+      "description": "[FG-CORE/FC-FAULT/CK-COVER-BOUNDARY] Boundary 10 with response scoreboard",
+      "statement": "goal_edge10: cover (s==10 && response==5'd1)",
+      "lean": {
+        "statement": "Model.p10_goal_edge10_reachable",
+        "frame_predicate": "Model.p10_goal_edge10_hit",
+        "theorem": "RTL2LeanProofs.p10_goal_edge10",
+        "trace": "RTL2LeanProofs.p10_goal_edge10_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p11_goal_edge11",
+      "index": 11,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-verify/pmp_checker/vectors/checks/Monitor.sv:518:1",
+      "end_line": 518,
+      "instance": "Monitor",
+      "label": "goal_edge11",
+      "description": "[FG-CORE/FC-FAULT/CK-COVER-BOUNDARY] Boundary 11 with response scoreboard",
+      "statement": "goal_edge11: cover (s==11 && response=={(cmd==0 || cmd==4 || cmd==7),(cmd==1 || cmd==5),(cmd==2 || cmd==6 || cmd==7),2'b10})",
+      "lean": {
+        "statement": "Model.p11_goal_edge11_reachable",
+        "frame_predicate": "Model.p11_goal_edge11_hit",
+        "theorem": "RTL2LeanProofs.p11_goal_edge11",
+        "trace": "RTL2LeanProofs.p11_goal_edge11_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

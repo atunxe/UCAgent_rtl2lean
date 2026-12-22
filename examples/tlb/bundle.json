@@ -1,0 +1,141 @@
+{
+  "top": "TLB",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "49c8e0258c67d7fd5811abf8a8d2128b4de5ed3d0aa86ff9a9a9c445a16549d7",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 1,
+    "covered": 1,
+    "proven": 14,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "conflict": 11,
+    "counterexample": 1
+  },
+  "modeling_run": "openai/gpt-6.3-astra",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "49c8e0258c67d7fd5811abf8a8d2128b4de5ed3d0aa86ff9a9a9c445a16549d7",
+  "format": "MMU source review v1",
+  "component": "tlb",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "full",
+  "groups": {
+    "full": {
+      "scope": "full",
+      "top": "TLB",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "open_or_bounded",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 12,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/full.f",
+      "model_module": "TLB",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/full/result_proof.json",
+      "original_result_sha256": "f250b4a1ad2c3e840a1da1ecc4b65bbd63654219620c0e31aaaeec2eec770b3a",
+      "goal_origin": "locked"
+    },
+    "fence": {
+      "scope": "slice",
+      "top": "FenceCase",
+      "model": "model/fence",
+      "evidence": "evidence/fence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 1,
+        "covered": 1,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/fence.f",
+      "model_module": "FenceCase",
+      "goals": "evidence/fence/LeanGoals.lean",
+      "result": "certificates/fence/result_proof.json",
+      "original_result_sha256": "4751115a018d561d9ea0ad97429c1bc65ce94b8f7f09e1b9fe25e0600697f2d3",
+      "certificate": "certificates/fence/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    },
+    "access": {
+      "scope": "slice",
+      "top": "TlbAccessCheck",
+      "model": "model/access",
+      "evidence": "evidence/access",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": null,
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 1,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/access.f",
+      "model_module": "TlbAccessCheck",
+      "goals": "evidence/access/LeanGoals.lean",
+      "result": "certificates/access/result_proof.json",
+      "original_result_sha256": "1650483bd2595d2c03f3c7e8e6902bc46a325915bcf54944f82e3adad0aa137d",
+      "goal_origin": "locked"
+    },
+    "prepare": {
+      "scope": "slice",
+      "top": "TlbRequestPrepare",
+      "model": "model/prepare",
+      "evidence": "evidence/prepare",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": null,
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 1,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/prepare.f",
+      "model_module": "TlbRequestPrepare",
+      "goals": "evidence/prepare/LeanGoals.lean",
+      "result": "certificates/prepare/result_proof.json",
+      "original_result_sha256": "1b3a45d56d2acb23e13c89dbd414ec53785354a1999d61a2742b2c3df9c3448b",
+      "goal_origin": "locked"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "fresh",
+  "run_id": "20261221-194438-29neofac",
+  "attempt": "attempt-ee2cxqo0",
+  "runner_status": "counterexample"
+}

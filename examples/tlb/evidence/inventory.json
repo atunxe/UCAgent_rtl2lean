@@ -1,0 +1,67 @@
+[
+  {
+    "file": "../../build/full/LeanGoals.lean",
+    "property": null,
+    "purpose": "Model-specific custom proposition definitions"
+  },
+  {
+    "file": "proof_goal_lookup.lean",
+    "property": "lean_goal_lookup",
+    "purpose": "[FG-CORE/FC-LOOKUP/CK-LOOKUP-HIT] Directed host 4K cold, refill, indexed hit, invalid sibling and tag miss."
+  },
+  {
+    "file": "proof_goal_priority.lean",
+    "property": "lean_goal_priority",
+    "purpose": "[FG-CORE/FC-LOOKUP/CK-PREFAULT] Directed next-cycle PF, GPF, AF priority and legal boundary."
+  },
+  {
+    "file": "proof_goal_steer.lean",
+    "property": "lean_goal_steer",
+    "purpose": "[FG-CORE/FC-LOOKUP/CK-RESP-STEER] Directed bare back-to-back addresses, guest-only translation, page offset and PBMT."
+  },
+  {
+    "file": "proof_goal_permissions.lean",
+    "property": "lean_goal_permissions",
+    "purpose": "[FG-CORE/FC-FAULT/CK-FAULT] Directed leaf, U page, no accessed bit, AF, fake and nonleaf at bypass and storage."
+  },
+  {
+    "file": "proof_goal_bypass.lean",
+    "property": "lean_goal_bypass",
+    "purpose": "[FG-CORE/FC-PTW/CK-PTW-BYPASS] Directed registered bypass, stored address and suppressed-write expiry."
+  },
+  {
+    "file": "proof_goal_invalidate.lean",
+    "property": "lean_goal_invalidate",
+    "purpose": "[FG-CORE/FC-REFILL/CK-REFILL-SFENCE] Directed host global invalidate after hit and two-cycle delayed CSR/fence write collisions."
+  },
+  {
+    "file": "proof_goal_gpa.lean",
+    "property": "lean_goal_gpa",
+    "purpose": "[FG-CORE/FC-REFILL/CK-GPA] Directed two-stage leaf GPF, stored hit requesting GPA and matching getGpa return."
+  },
+  {
+    "file": "proof_goal_recover.lean",
+    "property": "lean_goal_recover",
+    "purpose": "[FG-RECOVERY/FC-RECOVERY/CK-RECOVERY] Directed idle, simultaneous cancellation, preserved entry, reset interruption and first fresh walk."
+  },
+  {
+    "file": "proof_goal_modes.lean",
+    "property": "lean_goal_modes",
+    "purpose": "[FG-CORE/FC-LOOKUP/CK-COVER-CONFIG] Concrete accepted requests for 2 host, 2 VS, 2 G and 4 combined modes."
+  },
+  {
+    "file": "proof_goal_wait.lean",
+    "property": "lean_goal_wait",
+    "purpose": "[FG-CORE/FC-PTW/CK-COVER-BOUNDARY] Directed repeated misses with 1, 2, 5 cycle PTW delays and simultaneous flush."
+  },
+  {
+    "file": "proof_goal_capacity.lean",
+    "property": "lean_goal_capacity",
+    "purpose": "[FG-CORE/FC-PTW/CK-COVER-BOUNDARY] Directed 64 distinct cold refills, then 48 distinct resident translations with individual PPN comparison."
+  },
+  {
+    "file": "proof_goal_virtual.lean",
+    "property": "lean_goal_virtual",
+    "purpose": "[FG-CORE/FC-REFILL/CK-REFILL-SFENCE] Directed non-global combined translation: VMID and ASID match, mismatch and wildcard."
+  }
+]

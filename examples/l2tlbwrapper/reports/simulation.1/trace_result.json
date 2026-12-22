@@ -1,0 +1,8 @@
+{
+  "scope": "A_valid_address_window",
+  "path": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pmp2.log",
+  "samples": 0,
+  "same_address_accepted": [],
+  "issues": [],
+  "exit_code": 3
+}

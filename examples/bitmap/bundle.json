@@ -1,0 +1,115 @@
+{
+  "top": "Bitmap",
+  "spec_lock_version": "1.5.0",
+  "spec_lock_sha256": "8a017f1c5910b4b65ac9c09e99f6bdfada5a8853b8466a1cc129359a724f30b9",
+  "outcome": "counterexample",
+  "signoff": "blocked",
+  "native_counts": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 2,
+    "covered": 1,
+    "proven": 18,
+    "unresolved": 0
+  },
+  "ck_counts": {
+    "conflict": 15,
+    "counterexample": 1,
+    "partial": 1
+  },
+  "modeling_run": "existing locked project",
+  "spec": "reports/spec.md",
+  "config": "reports/module_config.json",
+  "lock": "reports/spec_lock.json",
+  "report": "reports/module_result.json",
+  "original_spec_lock_version": "1.5.0",
+  "original_spec_lock_sha256": "8a017f1c5910b4b65ac9c09e99f6bdfada5a8853b8466a1cc129359a724f30b9",
+  "format": "MMU source review v1",
+  "component": "bitmap",
+  "rtl_commit": "e716c765824900ff78816b92ac827fd4aa2cab35",
+  "review_date": "2026-12-22",
+  "default_group": "original",
+  "groups": {
+    "original": {
+      "scope": "full",
+      "top": "Bitmap",
+      "model": "model",
+      "evidence": "evidence",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 16,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/original.f",
+      "model_module": "Bitmap",
+      "goals": "evidence/LeanGoals.lean",
+      "result": "certificates/original/result_proof.json",
+      "original_result_sha256": "4f06b07212ff316de7a8f68ae8f156894c346bfc24cd6b6128b92c2d5b33f9a6",
+      "goal_origin": "locked"
+    },
+    "selection": {
+      "scope": "slice",
+      "top": "BitmapSelect",
+      "model": "model/selection",
+      "evidence": "evidence/selection",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "verified",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 0,
+        "covered": 0,
+        "proven": 2,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/selection.f",
+      "model_module": "BitmapSelect",
+      "goals": "evidence/selection/LeanGoals.lean",
+      "result": "certificates/selection/result_proof.json",
+      "original_result_sha256": "230a2c1fffbaaea00de7e8474f4ffebbe950130de1a2c81732927fd27cd629a4",
+      "goal_origin": "locked"
+    },
+    "monitor": {
+      "scope": "slice",
+      "top": "BitmapMonitor",
+      "model": "model/monitor",
+      "evidence": "evidence/monitor",
+      "defines": [
+        "SYNTHESIS"
+      ],
+      "clock": "clock",
+      "workflow_outcome": "counterexample",
+      "counts": {
+        "assumption": 0,
+        "bounded_proven": 0,
+        "counterexample": 2,
+        "covered": 1,
+        "proven": 0,
+        "unresolved": 0
+      },
+      "filelist": "sources/filelists/monitor.f",
+      "model_module": "BitmapMonitor",
+      "goals": "evidence/monitor/LeanGoals.lean",
+      "result": "certificates/monitor/result_proof.json",
+      "original_result_sha256": "84bc5387d46240db09140c93df76c916c42f2e63b6e12629fbd9b9d3db05cf5f",
+      "certificate": "certificates/monitor/Certificates.lean",
+      "goal_origin": "derived_rtl_index"
+    }
+  },
+  "final_review": "reports/final_review.json",
+  "formal_scope": "locked_release_rtl",
+  "candidate_lean_signoff": false,
+  "model_origin": "existing_locked_project",
+  "original_model_provider": null
+}

@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "workflow_version": "1.5.0",
+  "project": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/mon",
+  "plan": {
+    "path": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/plan_functions.md",
+    "sha256": "32016ca177891cae86e40d26cf96c5aa346caaf68bf603f73751972db1a7acc1"
+  },
+  "top": "EntryCheck",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "source_root": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry",
+  "sources": [
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwfilter_entry/inputs/PTWFilterEntry/PTWFilterEntry.sv",
+    "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv"
+  ],
+  "input_sha256": {
+    "@PROJECTS@/mmu-multi-ready-20261206-rtl2spec-output/batch_20261210_092618_MYG4/ptwfilter_entry/inputs/PTWFilterEntry/PTWFilterEntry.sv": "740dd28d91bde6b3393b85038b6e477c87717646b6664f6d1ead015dec100468",
+    "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv": "67213f2858c1b161812b8d3dc553a9c69fed749b081bfa41699cc9c26eeb086b"
+  },
+  "defines": [
+    "SYNTHESIS"
+  ],
+  "include_dirs": [],
+  "include_sha256": {},
+  "clocks": [
+    "clock"
+  ],
+  "properties": [
+    {
+      "id": "p0_env_response_mode",
+      "kind": "assume",
+      "label": "env_response_mode",
+      "statement": "env_response_mode: assume property ((!io_ptw_resp_valid || io_ptw_resp_bits_s2xlate!=3) && (!io_fastResp_valid || io_fastResp_bits_s2xlate!=3))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:87:1"
+    },
+    {
+      "id": "p1_goal_stall_hold",
+      "kind": "assert",
+      "label": "goal_stall_hold",
+      "statement": "goal_stall_hold: assert property (reset || io_flush || !stalled || (io_ptw_req_0_valid && saved==payload))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:89:1"
+    },
+    {
+      "id": "p2_goal_gpa_needs_hit",
+      "kind": "assert",
+      "label": "goal_gpa_needs_hit",
+      "statement": "goal_gpa_needs_hit: assert property (reset || !io_getGpa || io_refill)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:91:1"
+    },
+    {
+      "id": "p3_goal_fine_page_accept",
+      "kind": "assert",
+      "label": "goal_fine_page_accept",
+      "statement": "goal_fine_page_accept: assert property (reset || !fine || (io_ptw_req_0_valid && payload=={2'd1,38'd1}))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:93:1"
+    },
+    {
+      "id": "p4_goal_fine_page_hint",
+      "kind": "assert",
+      "label": "goal_fine_page_hint",
+      "statement": "goal_fine_page_hint: assert property (!fine_case || (!io_hint_req_0_full && io_hint_req_0_id==3))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:95:1"
+    },
+    {
+      "id": "p5_goal_no_stale_completion",
+      "kind": "assert",
+      "label": "goal_no_stale_completion",
+      "statement": "goal_no_stale_completion: assert property (!cleared || (empty_out && !io_getGpa))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:97:1"
+    },
+    {
+      "id": "p6_goal_fast_requires_previous",
+      "kind": "assert",
+      "label": "goal_fast_requires_previous",
+      "statement": "goal_fast_requires_previous: assert property (!past_valid || !io_fastHint_valid || (hadfast && !io_flush))",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:99:1"
+    },
+    {
+      "id": "p7_goal_covered_zero",
+      "kind": "assert",
+      "label": "goal_covered_zero",
+      "statement": "goal_covered_zero: assert property (reset || !suppress || !io_ptw_req_0_valid)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:101:1"
+    },
+    {
+      "id": "p8_goal_bank_full",
+      "kind": "cover",
+      "label": "goal_bank_full",
+      "statement": "goal_bank_full: cover property (!reset && !io_flush && !io_ptw_resp_valid && io_hint_req_0_full && valids[0])",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:103:1"
+    },
+    {
+      "id": "p9_goal_four_issue_candidates",
+      "kind": "cover",
+      "label": "goal_four_issue_candidates",
+      "statement": "goal_four_issue_candidates: cover property (!reset && !io_flush && clean && !io_ptw_resp_valid && valids==15 && io_tlb_req_0_bits_vpn==0 && io_tlb_req_1_bits_vpn==1 && io_tlb_req_2_bits_vpn==2 && io_tlb_req_3_bits_vpn==3 && io_hint_req_0_id==3 && io_hint_req_1_id==7 && io_hint_req_2_id==11)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:105:1"
+    },
+    {
+      "id": "p10_goal_multi",
+      "kind": "cover",
+      "label": "goal_multi",
+      "statement": "goal_multi: cover property (!reset && !io_flush && io_refill && io_hint_resp_bits_replay_all && io_hint_resp_bits_id==15)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:107:1"
+    },
+    {
+      "id": "p11_goal_suppressed",
+      "kind": "cover",
+      "label": "goal_suppressed",
+      "statement": "goal_suppressed: cover property (!reset && !io_flush && suppress && !io_ptw_req_0_valid)",
+      "source": "@PROJECTS@/rtl2lean-verify/ptwfilter_entry/checks/check_entry.sv:109:1"
+    }
+  ],
+  "model_sha256": {
+    "manifest.json": "54b55ca3b6ac5fd1c47cfc4e54baac723c37db2d9f048773605e522e3eaadb0f",
+    "model.ir.json": "775c4ba51172cee018124df0853a1735bdd1f789408498b5aba6b01b507a5e39",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "3af53d52090df436af3fe4e50135b5751a7d7941a60d22b80bc82fa8ee41ccb8",
+    "Runtime.lean": "d026e4953205b8164cd7ce71b9d951b9eb340737aa1c9e675243f0db4b07298a",
+    "Verification.lean": "3447cd89ad920330cac993cb27b4c8a98f8ccbbb6adefe95e87d34097c0bedb3",
+    "EntryCheck.lean": "b44dc0f32868038499abcbe1f0d27aca47a4518c41a5baaf8ef7f3bb53036e57",
+    "RTL2LeanGates_0.lean": "63fdb1602e0db1f9db9e0e51b0083624d68c152337acdb09487ca86c8759c2cc",
+    "RTL2LeanGates_1.lean": "e158170598d072fb406153d7fd69ff2a4160a6e8126406f2014066de9db33d52",
+    "RTL2LeanGates_2.lean": "77e6b3b30096a919ab2b0cf8a775878246e17cfa0ce55da9531769c19fae5f0f",
+    "RTL2LeanGates_3.lean": "987573a580aa74d129fc75ec98a0b96175ec75da698ddad5b240b47f25b5a2aa",
+    "RTL2LeanGates_4.lean": "c65b0389df80f8326a40abb8525bce031df9945565b56d21c5853d33b6d55432"
+  },
+  "tools_at_conversion": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "tools_at_lock": {
+    "native": "rtl2lean 0.1.0",
+    "native_source": "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40",
+    "native_launcher_sha256": "2c5f7d6150c537875eb1ed34b4c0aa99bfcd329b0b1350dc23d3dd6802f88065",
+    "native_start_sha256": "82e31ca1aecd9a83b492bbb25f93004afae44b1a73c7c293dfae91a39c6f4da3",
+    "release_sha256": "f97ace2b6f0db040f0b799a6a0ced6f5426ca6d2ed04dd61e3115111077c50a9",
+    "native_package_sha256": {
+      "__init__.py": "9ab478632185686eba3ff5429fc4314e760baf4f5106d0a78e9c5cea22a8005c",
+      "_native.abi3.so": "47d072a7e943893b95ce2c41f6e958b58767b3ec873200e9e73cb550404b4324",
+      "_native.pyi": "a0697e34774a112791db70fe8b4f9bd81b58c916bf470d23244f6c2ec5567d14",
+      "resources/skills/rtl2lean-ut/scripts/checkpoints.py": "7ba3740a1f9f6450b4d6eae7cb2749e78af42476577ed775e3d17234c5614ac4",
+      "resources/skills/rtl2lean-ut/scripts/ut.py": "ad4b2a2b002678b59603349209da7c104cb29fe83009c4dae6fc79b17ac616b5"
+    },
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)"
+  }
+}

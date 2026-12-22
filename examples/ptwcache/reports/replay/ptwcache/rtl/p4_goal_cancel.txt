@@ -1,0 +1,6 @@
+case t req ready take fence resp stalls
+p4_goal_cancel 0 0 1 0 0 0 00
+p4_goal_cancel 1 1 1 1 0 0 00
+p4_goal_cancel 2 0 1 1 0 0 00
+p4_goal_cancel 3 0 1 1 0 0 00
+p4_goal_cancel 4 0 1 1 1 1 00

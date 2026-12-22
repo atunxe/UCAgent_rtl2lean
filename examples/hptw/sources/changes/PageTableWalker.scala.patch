@@ -1,0 +1,11 @@
+--- a/src/main/scala/xiangshan/cache/mmu/PageTableWalker.scala
++++ b/src/main/scala/xiangshan/cache/mmu/PageTableWalker.scala
+@@ -1419,7 +1419,7 @@
+   val ppn_l2 = Mux(l2Hit, req_ppn, pte.ppn)
+   val ppn_l1 = Mux(l1Hit, req_ppn, pte.ppn)
+   val ppn = Wire(UInt(PAddrBits.W))
+-  val p_pte = MakeAddr(ppn, getVpnn(vpn, level))
++  val p_pte = MakeAddr(ppn, getVpnn(vpn, af_level))
+   val pg_base = Wire(UInt(PAddrBits.W))
+   val mem_addr = Wire(UInt(PAddrBits.W))
+   if (EnableSv48) {

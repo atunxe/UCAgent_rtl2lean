@@ -1,0 +1,20 @@
+{
+  "top":"PTWFilter", "clock":"clock", "defines":["SYNTHESIS"],
+  "spec":"PTWFilter_design_document_zh.md", "filelist":"inputs/PTWFilter/filelist.f",
+  "owners":{"CK-API-INPUT":"environment"},
+  "blockers":{
+    "CK-FLUSH":"生效沿与匹配返回重叠，下一拍出现残留响应",
+    "CK-ISSUE-VALID":"背压中的 valid 在 flush 后撤销，严格保持冲突",
+    "CK-INFLIGHT-COUNT":"flush 后旧返回引发下溢，需确认上游取消协议",
+    "CK-COVER-BOUNDARY":"满时同拍接受与 ready 定义冲突；另已覆盖到达满态",
+    "CK-ENQ-PAYLOAD":"连续第九笔接受后队列已满，需确认丢单及重新提交策略",
+    "CK-RESP-VALID":"匹配向量尚需独立全模式地址参考模型",
+    "CK-CFG-LIVE":"混合模式 VMID 来源及 CSR 高位语义待确认"
+  },
+  "batches":[
+    {"name":"original","scope":"full","lock":"full/model.lock.json","inventory":"full/inventory.json"},
+    {"name":"burst","scope":"slice","lock":"burst/model.lock.json","inventory":"burst/config_evidence.json"},
+    {"name":"monitor","scope":"slice","lock":"config_model_v2.lock.json","inventory":"config_evidence_all.json"},
+    {"name":"credit","scope":"cone","lock":"credit/model.lock.json","inventory":"credit/config_evidence.json"}
+  ]
+}

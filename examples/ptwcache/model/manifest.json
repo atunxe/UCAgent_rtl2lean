@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "top": "Control",
+  "model_module": "Control",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/PtwCache/ClockGate.sv",
+    "inputs/PtwCache/MbistPipePtwL0.sv",
+    "inputs/PtwCache/MbistPipePtwL1.sv",
+    "inputs/PtwCache/PtwCache.sv",
+    "inputs/PtwCache/SRAMTemplate_290.sv",
+    "inputs/PtwCache/SRAMTemplate_291.sv",
+    "inputs/PtwCache/SRAMTemplate_305.sv",
+    "inputs/PtwCache/SplittedSRAM_1.sv",
+    "inputs/PtwCache/SplittedSRAM_2.sv",
+    "inputs/PtwCache/array_4x786.sv",
+    "inputs/PtwCache/array_64x114.sv",
+    "inputs/PtwCache/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv",
+    "inputs/PtwCache/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv",
+    "checks/top_bound.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/ClockGate.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL0.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL1.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/PtwCache.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_290.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_291.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_305.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_1.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_2.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_4x786.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_64x114.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/ClockGate.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL0.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL1.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/PtwCache.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_290.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_291.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_305.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_1.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_2.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_4x786.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_64x114.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv": "627783917a6c040434cff42b3cce94ad16e7b863e20e278173762d97a0e72dca",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/ClockGate.sv": "da7f23bc71410e8f05f5a7d53585530c2cb6dfe16dde763b4844333f57d16e95",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL0.sv": "b9f3165b7f4519047738cca0a7c2e751f55e20e402efcad1389fc83d48d9ebb3",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/MbistPipePtwL1.sv": "4b95df90e1c3e09a33294fc8ab58b99429260b2b0ca6fa2f01934f113cd2f5df",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/PtwCache.sv": "4e315378e1da6bdcc735c76b8ef53a773a771dd1b4fb00d955f83f1b81c8912f",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_290.sv": "a7c6183c92966eb72216e869a525c648e08f3dd57dd7ac7e91a4fe2f401d7830",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_291.sv": "14bfc02acefa593f4a1730892ef022d04bb200eb25f388cb548913edbf8db71d",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SRAMTemplate_305.sv": "3798f79945d824cc4e1ef26fd332b9b82d96ba5890f7ea35c00f2607ad8c453c",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_1.sv": "2bbad83f1b08930ee196275c012bedeab04fbb41b2579343239dbd1fdd5a632f",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/SplittedSRAM_2.sv": "81f7f029a00614e902e12ae03aa606ea96c9d631eda6470bdcf1cc6cd272a712",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_4x786.sv": "f5c6c7862619da63bce1380d055ce052166e4e162fd7a7ed47bb3fd7cafd865a",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/array_64x114.sv": "be3a6246b42477d3277da8547df8279d37ef580cfecc6f749a8f2d8b44c25c90",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p4x786m131s1h0l1b_ptw_l1.sv": "eef78f6b8cf3322466507f229c3650bba62f8ee38f46086cd701c411e196a300",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/inputs/PtwCache/sram_array_1p64x114m57s1h0l1b_ptw_l0.sv": "fdd121a3ec18538969e61d12300cbe53764ce277e5bad44d8d8c21bc918bc6dc"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_conflict",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:225:5",
+      "end_line": 225,
+      "instance": "Control",
+      "label": "goal_conflict",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-BITMAP] Conflict rejects both transactions.",
+      "statement": "goal_conflict: assert (!(fill && wake && (awake || ready)))",
+      "lean": {
+        "statement": "Model.p0_goal_conflict_safe",
+        "frame_predicate": "Model.p0_goal_conflict_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_conflict",
+        "trace": "RTL2LeanProofs.p0_goal_conflict_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_conflict_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_conflict_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_block",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:227:5",
+      "end_line": 227,
+      "instance": "Control",
+      "label": "goal_block",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-REFILL] Refill blocks acceptance.",
+      "statement": "goal_block: assert (!(fill && req && ready))",
+      "lean": {
+        "statement": "Model.p1_goal_block_safe",
+        "frame_predicate": "Model.p1_goal_block_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_block",
+        "trace": "RTL2LeanProofs.p1_goal_block_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_block_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_block_bounded"
+      }
+    },
+    {
+      "id": "p2_goal_overlap",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:229:5",
+      "end_line": 229,
+      "instance": "Control",
+      "label": "goal_overlap",
+      "description": "[FG-API/FC-INPUT-CONTRACT/CK-API-REQ] Strict exclusion of concurrent response and admission.",
+      "statement": "goal_overlap: assert (!(started && !reset && req && ready && resp))",
+      "lean": {
+        "statement": "Model.p2_goal_overlap_safe",
+        "frame_predicate": "Model.p2_goal_overlap_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_overlap",
+        "trace": "RTL2LeanProofs.p2_goal_overlap_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_overlap_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_overlap_bounded"
+      }
+    },
+    {
+      "id": "p3_goal_reset",
+      "index": 3,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:231:5",
+      "end_line": 231,
+      "instance": "Control",
+      "label": "goal_reset",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-RESET-RECOVERY] Reset and release are quiet.",
+      "statement": "goal_reset: assert (!((reset || prevReset) && resp))",
+      "lean": {
+        "statement": "Model.p3_goal_reset_safe",
+        "frame_predicate": "Model.p3_goal_reset_holds",
+        "theorem": "RTL2LeanProofs.p3_goal_reset",
+        "trace": "RTL2LeanProofs.p3_goal_reset_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p3_goal_reset_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p3_goal_reset_bounded"
+      }
+    },
+    {
+      "id": "p4_goal_cancel",
+      "index": 4,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:233:5",
+      "end_line": 233,
+      "instance": "Control",
+      "label": "goal_cancel",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH-EFFECT] No response on fence.",
+      "statement": "goal_cancel: assert (!(started && !reset && fence && resp))",
+      "lean": {
+        "statement": "Model.p4_goal_cancel_safe",
+        "frame_predicate": "Model.p4_goal_cancel_holds",
+        "theorem": "RTL2LeanProofs.p4_goal_cancel",
+        "trace": "RTL2LeanProofs.p4_goal_cancel_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p4_goal_cancel_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p4_goal_cancel_bounded"
+      }
+    },
+    {
+      "id": "p5_goal_admit",
+      "index": 5,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:235:5",
+      "end_line": 235,
+      "instance": "Control",
+      "label": "goal_admit",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH-EFFECT] No admission on fence.",
+      "statement": "goal_admit: assert (!(started && !reset && fence && req && ready))",
+      "lean": {
+        "statement": "Model.p5_goal_admit_safe",
+        "frame_predicate": "Model.p5_goal_admit_holds",
+        "theorem": "RTL2LeanProofs.p5_goal_admit",
+        "trace": "RTL2LeanProofs.p5_goal_admit_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p5_goal_admit_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p5_goal_admit_bounded"
+      }
+    },
+    {
+      "id": "p6_goal_clear",
+      "index": 6,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:237:5",
+      "end_line": 237,
+      "instance": "Control",
+      "label": "goal_clear",
+      "description": "[FG-RECOVERY/FC-RECOVERY/CK-FLUSH-EFFECT] No residual response after fence.",
+      "statement": "goal_clear: assert (!(prevFence && resp))",
+      "lean": {
+        "statement": "Model.p6_goal_clear_safe",
+        "frame_predicate": "Model.p6_goal_clear_holds",
+        "theorem": "RTL2LeanProofs.p6_goal_clear",
+        "trace": "RTL2LeanProofs.p6_goal_clear_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p6_goal_clear_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p6_goal_clear_bounded"
+      }
+    },
+    {
+      "id": "p7_goal_count",
+      "index": 7,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:239:5",
+      "end_line": 239,
+      "instance": "Control",
+      "label": "goal_count",
+      "description": "[FG-OBSERVE/FC-OBSERVE/CK-PERF-COUNT] Ingress stall total after two edges.",
+      "statement": "goal_count: assert (!compare || reset || stalls == expected)",
+      "lean": {
+        "statement": "Model.p7_goal_count_safe",
+        "frame_predicate": "Model.p7_goal_count_holds",
+        "theorem": "RTL2LeanProofs.p7_goal_count",
+        "trace": "RTL2LeanProofs.p7_goal_count_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p7_goal_count_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p7_goal_count_bounded"
+      }
+    },
+    {
+      "id": "p8_goal_full",
+      "index": 8,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:241:5",
+      "end_line": 241,
+      "instance": "Control",
+      "label": "goal_full",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Full pipeline backpressure.",
+      "statement": "goal_full: cover (started && !reset && !fence && req && !fill && !wake && !ready && resp && !take)",
+      "lean": {
+        "statement": "Model.p8_goal_full_reachable",
+        "frame_predicate": "Model.p8_goal_full_hit",
+        "theorem": "RTL2LeanProofs.p8_goal_full",
+        "trace": "RTL2LeanProofs.p8_goal_full_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p9_goal_empty",
+      "index": 9,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:243:5",
+      "end_line": 243,
+      "instance": "Control",
+      "label": "goal_empty",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Empty pipeline blocked by refill.",
+      "statement": "goal_empty: cover (prevReset && !reset && !fence && req && fill && !wake && !ready)",
+      "lean": {
+        "statement": "Model.p9_goal_empty_reachable",
+        "frame_predicate": "Model.p9_goal_empty_hit",
+        "theorem": "RTL2LeanProofs.p9_goal_empty",
+        "trace": "RTL2LeanProofs.p9_goal_empty_witness",
+        "trace_type": "Verification.Trace"
+      }
+    },
+    {
+      "id": "p10_goal_wait",
+      "index": 10,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/ptwcache/attempt-scf9a9m5/checks/top_bound.sv:245:5",
+      "end_line": 245,
+      "instance": "Control",
+      "label": "goal_wait",
+      "description": "[FG-CORE/FC-BEHAVIOR/CK-COVER-BOUNDARY] Concurrent wakeup and refill waiting.",
+      "statement": "goal_wait: cover (started && !reset && !fence && req && wake && fill && !ready && !awake)",
+      "lean": {
+        "statement": "Model.p10_goal_wait_reachable",
+        "frame_predicate": "Model.p10_goal_wait_hit",
+        "theorem": "RTL2LeanProofs.p10_goal_wait",
+        "trace": "RTL2LeanProofs.p10_goal_wait_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

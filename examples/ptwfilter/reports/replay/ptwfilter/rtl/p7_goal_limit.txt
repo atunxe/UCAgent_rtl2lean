@@ -1,0 +1,12 @@
+case t io_ptw_req_0_valid io_ptw_req_0_ready io_ptw_resp_valid _flush_delay_io_out inflight_counter counter io_tlb_resp_valid
+p7_goal_limit 0 0 1 0 0 0 0 0
+p7_goal_limit 1 0 1 0 0 0 0 0
+p7_goal_limit 2 0 1 0 0 0 0 0
+p7_goal_limit 3 0 1 0 0 0 0 0
+p7_goal_limit 4 0 1 0 0 0 0 0
+p7_goal_limit 5 0 1 0 0 0 0 0
+p7_goal_limit 6 1 1 0 0 0 1 0
+p7_goal_limit 7 0 1 0 0 1 1 0
+p7_goal_limit 8 0 1 0 1 1 1 0
+p7_goal_limit 9 0 1 1 0 0 0 0
+p7_goal_limit 10 0 1 0 0 f 0 0

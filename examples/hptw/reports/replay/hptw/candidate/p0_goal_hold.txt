@@ -1,0 +1,7 @@
+case t io_mem_req_valid io_mem_req_ready io_mem_mask io_mem_req_bits_addr
+p0_goal_hold 0 0 0 0 000000000000
+p0_goal_hold 1 0 0 0 000000000000
+p0_goal_hold 2 0 0 0 000000000000
+p0_goal_hold 3 0 0 0 000000000000
+p0_goal_hold 4 1 0 0 000000000000
+p0_goal_hold 5 0 0 1 000000000000

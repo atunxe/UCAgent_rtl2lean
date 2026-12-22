@@ -1,0 +1,72 @@
+{
+  "component": "l2tlbwrapper",
+  "model_origin": "fresh",
+  "review_date": "2026-12-22",
+  "summary": "预取子模块重复发送见证已消失。父级 WFI 撤销与 BIST 无效编号应答仍复现。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "A08",
+    "A07"
+  ],
+  "disposition_ids": [
+    "X06"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "A08",
+      "component": "l2tlbwrapper",
+      "category": "open",
+      "check": "L2TLBWrapper / WFI",
+      "title": "延迟 WFI 门控撤销 A 通道请求",
+      "status": "候选版仍复现",
+      "observation": "两版 t38 请求仍有效，t39 延迟 WFI 生效，ready=0、flush=0 时 A.valid 降为 0，触发严格保持断言。",
+      "assessment": "L2TLB.scala 501、526、565 行将延迟 WFI 同时用于门控仲裁 ready 和出口 valid。另见 S05 的独立门控见证。 规定 WFI 前已有请求的保持与撤销边界，检查恢复后的进度和重复发送。",
+      "rtl": "L2TLBWrapper L2TLB:3079–3080,19758",
+      "scala": "L2TLB.scala",
+      "evidence": [
+        "reports/replay/wrapper/original/strict.txt",
+        "reports/replay/wrapper/candidate/strict.txt",
+        "reports/replay/wrapper/original/withdraw.txt",
+        "reports/replay/wrapper/candidate/withdraw.txt"
+      ]
+    },
+    {
+      "id": "A07",
+      "component": "l2tlbwrapper",
+      "category": "open",
+      "check": "L2TLBWrapper / BIST",
+      "title": "无效阵列编号也得到通道应答",
+      "status": "候选版仍复现",
+      "observation": "无效阵列编号为 0 时，三个通道分别请求，原版和候选版均在 t13 出现对应 ack，触发严格断言。该轨迹只能确认通道应答。",
+      "assessment": "三个 Mbist 管线的 ack 是通道级观测值，需另核对宏选择和写使能。原用例仅观察到通道应答。 确认 ack 表示通道接收还是选中宏应答，单独验证未选中宏写使能。",
+      "rtl": "L2TLBWrapper MbistBitmapCache:199 MbistPipePtwL0:375 MbistPipePtwL1:167",
+      "scala": "L2TLB.scala",
+      "evidence": [
+        "reports/replay/wrapper/original/invalid0.txt",
+        "reports/replay/wrapper/candidate/invalid0.txt",
+        "reports/replay/wrapper/original/invalid1.txt",
+        "reports/replay/wrapper/candidate/invalid1.txt",
+        "reports/replay/wrapper/original/invalid2.txt",
+        "reports/replay/wrapper/candidate/invalid2.txt"
+      ]
+    },
+    {
+      "id": "X06",
+      "component": "l2tlbwrapper",
+      "category": "disposition",
+      "check": "CK-PREFETCH-HISTORY",
+      "title": "CK-PREFETCH-HISTORY",
+      "status": "子模块候选通过",
+      "observation": "相同下一行重复发送由 8/8 降至 0/8。仍需父级连续输入验证。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    }
+  ]
+}

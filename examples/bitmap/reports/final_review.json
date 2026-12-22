@@ -1,0 +1,32 @@
+{
+  "component": "bitmap",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "唤醒受阻时 valid 撤销或载荷变化。需明确等待期间是否锁定选中槽，并核对消费次数。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "C01"
+  ],
+  "disposition_ids": [],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C01",
+      "component": "bitmap",
+      "category": "open",
+      "check": "CK-RESP-PAYLOAD",
+      "title": "唤醒受阻时撤销有效信号或更换响应",
+      "status": "同源复测",
+      "observation": "唤醒阻塞时 t4→5 的 valid 从 1 降到 0。另一条轨迹在 ready=0 时，t7→8 的响应 ID 从 6 换成 3。两例均无 SFENCE。",
+      "assessment": "BitmapCheck.scala 323–336 行用 wakeup_stall 门控响应有效位，并按当前 mem_ptr 选取载荷。两条见证分别覆盖撤回和换槽。 约定背压时能否撤销或重选。若须稳定，锁定选中槽至握手或取消。",
+      "rtl": "Bitmap:600,2924,2934",
+      "scala": "BitmapCheck.scala",
+      "evidence": [
+        "reports/replay/bitmap/original/0.txt",
+        "reports/replay/bitmap/original/1.txt"
+      ]
+    }
+  ]
+}

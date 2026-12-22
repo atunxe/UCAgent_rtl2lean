@@ -1,0 +1,42 @@
+[
+  {
+    "file": "evidence/proof_p0_goal_reset.lean",
+    "property": "p0_goal_reset",
+    "purpose": "Reset-prefixed directed sequence R W Q I R"
+  },
+  {
+    "file": "evidence/proof_p4_goal_zero.lean",
+    "property": "p4_goal_zero",
+    "purpose": "Reset-prefixed directed sequence R W Q I"
+  },
+  {
+    "file": "evidence/proof_p5_goal_last.lean",
+    "property": "p5_goal_last",
+    "purpose": "Reset-prefixed directed sequence R L G I"
+  },
+  {
+    "file": "evidence/proof_p6_goal_out.lean",
+    "property": "p6_goal_out",
+    "purpose": "Reset-prefixed directed sequence R W O Q I"
+  },
+  {
+    "file": "evidence/proof_p7_goal_merge.lean",
+    "property": "p7_goal_merge",
+    "purpose": "Reset-prefixed directed sequence R W B Q I"
+  },
+  {
+    "file": "evidence/proof_p8_goal_cross.lean",
+    "property": "p8_goal_cross",
+    "purpose": "Reset-prefixed directed sequence R W G I"
+  },
+  {
+    "file": "evidence/proof_p9_goal_collision.lean",
+    "property": "p9_goal_collision",
+    "purpose": "Reset-prefixed directed sequence R W Q F Q I"
+  },
+  {
+    "file": "evidence/proof_p10_goal_mask.lean",
+    "property": "p10_goal_mask",
+    "purpose": "Reset-prefixed directed sequence R W Q M I"
+  }
+]

@@ -1,0 +1,15 @@
+Verilator 5.048 2026-04-26 rev vUNKNOWN-built20261215
+original
+t=137 reset=0 flush=1 clear=0 fill=1 req=0 rr=1 gate=0 bcv=1 plru=101 valid=0 hit=0 cfs=30 order=29 ack=0
+t=139 reset=0 flush=0 clear=0 fill=0 req=0 rr=1 gate=0 bcv=1 plru=101 valid=1 hit=1 cfs=a5 order=2a ack=0
+STALE_HIT=1
+t=142 reset=0 flush=0 clear=0 fill=0 req=0 rr=1 gate=0 bcv=1 plru=101 valid=1 hit=0 cfs=30 order=2b ack=0
+t=161 reset=0 flush=0 clear=0 fill=0 req=0 rr=1 gate=0 bcv=1 plru=101 valid=1 hit=1 cfs=34 order=2e ack=0
+DONE cycles=200
+candidate
+t=137 reset=0 flush=1 clear=0 fill=1 req=0 rr=1 gate=0 bcv=0 plru=101 valid=0 hit=0 cfs=30 order=29 ack=0
+t=139 reset=0 flush=0 clear=0 fill=0 req=0 rr=1 gate=0 bcv=0 plru=101 valid=1 hit=0 cfs=30 order=2a ack=0
+STALE_HIT=0
+t=142 reset=0 flush=0 clear=0 fill=0 req=0 rr=1 gate=0 bcv=0 plru=101 valid=1 hit=0 cfs=30 order=2b ack=0
+t=161 reset=0 flush=0 clear=0 fill=0 req=0 rr=1 gate=0 bcv=1 plru=101 valid=1 hit=1 cfs=34 order=2e ack=0
+DONE cycles=200

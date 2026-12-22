@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "top": "Slice",
+  "clock": null,
+  "timebase": "global_timestep",
+  "inputs": [
+    {
+      "name": "entries_0_req_info_s2xlate",
+      "bits": [
+        4,
+        5
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "gStagePf",
+      "bits": [
+        7
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_csr_mbmc_BME",
+      "bits": [
+        2
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "io_csr_mbmc_CMODE",
+      "bits": [
+        3
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    },
+    {
+      "name": "vsStagePf",
+      "bits": [
+        6
+      ],
+      "signed": false,
+      "offset": 0,
+      "upto": false
+    }
+  ],
+  "outputs": [],
+  "registers": [],
+  "gates": [
+    {
+      "bit": 12,
+      "op": "not",
+      "args": [
+        "1"
+      ]
+    },
+    {
+      "bit": 13,
+      "op": "not",
+      "args": [
+        5
+      ]
+    },
+    {
+      "bit": 14,
+      "op": "not",
+      "args": [
+        4
+      ]
+    },
+    {
+      "bit": 20,
+      "op": "and",
+      "args": [
+        4,
+        5
+      ]
+    },
+    {
+      "bit": 24,
+      "op": "not",
+      "args": [
+        3
+      ]
+    },
+    {
+      "bit": 32,
+      "op": "not",
+      "args": [
+        6
+      ]
+    },
+    {
+      "bit": 35,
+      "op": "or",
+      "args": [
+        6,
+        7
+      ]
+    },
+    {
+      "bit": 25,
+      "op": "or",
+      "args": [
+        14,
+        13
+      ]
+    },
+    {
+      "bit": 15,
+      "op": "and",
+      "args": [
+        20,
+        7
+      ]
+    },
+    {
+      "bit": 21,
+      "op": "and",
+      "args": [
+        2,
+        24
+      ]
+    },
+    {
+      "bit": 18,
+      "op": "not",
+      "args": [
+        35
+      ]
+    },
+    {
+      "bit": 16,
+      "op": "or",
+      "args": [
+        6,
+        15
+      ]
+    },
+    {
+      "bit": 36,
+      "op": "and",
+      "args": [
+        21,
+        32
+      ]
+    },
+    {
+      "bit": 17,
+      "op": "and",
+      "args": [
+        20,
+        18
+      ]
+    },
+    {
+      "bit": 22,
+      "op": "not",
+      "args": [
+        16
+      ]
+    },
+    {
+      "bit": 19,
+      "op": "xor",
+      "args": [
+        17,
+        18
+      ]
+    },
+    {
+      "bit": 26,
+      "op": "or",
+      "args": [
+        17,
+        12
+      ]
+    },
+    {
+      "bit": 23,
+      "op": "and",
+      "args": [
+        21,
+        22
+      ]
+    },
+    {
+      "bit": 29,
+      "op": "or",
+      "args": [
+        19,
+        12
+      ]
+    },
+    {
+      "bit": 10,
+      "op": "mux",
+      "args": [
+        17,
+        "0",
+        23
+      ]
+    },
+    {
+      "bit": 38,
+      "op": "not",
+      "args": [
+        23
+      ]
+    },
+    {
+      "bit": 11,
+      "op": "not",
+      "args": [
+        10
+      ]
+    },
+    {
+      "bit": 8,
+      "op": "mux",
+      "args": [
+        17,
+        "1",
+        38
+      ]
+    },
+    {
+      "bit": 9,
+      "op": "not",
+      "args": [
+        8
+      ]
+    },
+    {
+      "bit": 27,
+      "op": "or",
+      "args": [
+        8,
+        11
+      ]
+    },
+    {
+      "bit": 30,
+      "op": "or",
+      "args": [
+        9,
+        10
+      ]
+    },
+    {
+      "bit": 28,
+      "op": "or",
+      "args": [
+        26,
+        27
+      ]
+    },
+    {
+      "bit": 31,
+      "op": "or",
+      "args": [
+        29,
+        30
+      ]
+    },
+    {
+      "bit": 37,
+      "op": "or",
+      "args": [
+        28,
+        36
+      ]
+    },
+    {
+      "bit": 33,
+      "op": "not",
+      "args": [
+        31
+      ]
+    },
+    {
+      "bit": 34,
+      "op": "or",
+      "args": [
+        25,
+        33
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "p0_goal_entry",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/config/checks/check_slice.sv:11:2",
+      "end_line": 11,
+      "instance": "Slice",
+      "label": "goal_entry",
+      "description": "[FG-CONFIG/FC-CONFIG/CK-BITMAP-CFG] Slot zero normal memory return cannot enter bitmap when disabled.",
+      "statement": "goal_entry: assert (_state_0_T_10 != 10 || (io_csr_mbmc_BME && !io_csr_mbmc_CMODE && !vsStagePf))",
+      "enable": "1",
+      "condition": 37
+    },
+    {
+      "id": "p1_goal_stage",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/llptw/config/checks/check_slice.sv:13:2",
+      "end_line": 13,
+      "instance": "Slice",
+      "label": "goal_stage",
+      "description": "[FG-CONFIG/FC-CONFIG/CK-CSR] Two-stage return takes last walk unless a page fault occurred.",
+      "statement": "goal_stage: assert (entries_0_req_info_s2xlate != 3 || _state_0_T_10 == ((vsStagePf || gStagePf) ? 6 : 7))",
+      "enable": "1",
+      "condition": 34
+    }
+  ]
+}

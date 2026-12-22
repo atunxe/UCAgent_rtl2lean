@@ -1,0 +1,109 @@
+{
+  "component": "ptwfilter_entry",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "等待载荷被抢占、无匹配及冲刷后的 getGpa 仍需确认。双阶段模式与提示 ID 判据需改。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [
+    "C12",
+    "C13",
+    "C15"
+  ],
+  "disposition_ids": [
+    "C11",
+    "C14"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C12",
+      "component": "ptwfilter_entry",
+      "category": "open",
+      "check": "CK-ISSUE",
+      "title": "高优先级请求抢占等待载荷",
+      "status": "候选版仍复现",
+      "observation": "候选版 t3→4 的 ready=0、valid=1，发射 VPN 由 5 换成 9。期间没有响应或冲刷。",
+      "assessment": "Repeater.scala 260–272 行每拍重新选择待发索引，直到握手才标记已发。 定义仲裁是否允许重选。若要求保持，阻塞时锁存发射索引和载荷。",
+      "rtl": "PTWFilterEntry:3125–3126",
+      "scala": "Repeater.scala",
+      "evidence": [
+        "reports/replay/entry/original/0.txt",
+        "reports/replay/entry/candidate/0.txt"
+      ]
+    },
+    {
+      "id": "C13",
+      "component": "ptwfilter_entry",
+      "category": "open",
+      "check": "CK-REFILL",
+      "title": "未匹配时 getGpa 仍为高",
+      "status": "候选版仍复现",
+      "observation": "无匹配的 t15，getGpa=1，同拍 refill=0 且 hint_valid=0。候选回填门控仍允许无效字段带值。",
+      "assessment": "Repeater.scala 175–182、275–279 行在响应到达时按匹配索引读 getGpa，匹配向量为空时索引可回到 0。 验证消费端是否按有效位屏蔽，单独检查跨组匹配。该轨迹未显示有效写回。",
+      "rtl": "PTWFilterEntry:1811,3137–3138",
+      "scala": "Repeater.scala",
+      "evidence": [
+        "reports/replay/entry/original/1.txt",
+        "reports/replay/entry/candidate/1.txt",
+        "reports/replay/mode/original/trace.txt",
+        "reports/replay/mode/candidate/trace.txt"
+      ]
+    },
+    {
+      "id": "C15",
+      "component": "ptwfilter_entry",
+      "category": "open",
+      "check": "CK-FLUSH",
+      "title": "冲刷后迟到响应暴露旧 getGpa",
+      "status": "候选版仍复现",
+      "observation": "t14 冲刷后，t15 迟到响应暴露 getGpa=1，但 refill 与 hint_valid 均为 0。",
+      "assessment": "Repeater.scala 275–283 行冲刷清槽有效位，未同步清除全部载荷。应单独看完成有效位。 检查迟到响应是否引发状态更新，核对消费端的有效位门控。",
+      "rtl": "PTWFilterEntry:1811,3137–3138",
+      "scala": "Repeater.scala",
+      "evidence": [
+        "reports/replay/entry/original/4.txt",
+        "reports/replay/entry/candidate/4.txt",
+        "reports/replay/mode/original/trace.txt",
+        "reports/replay/mode/candidate/trace.txt"
+      ]
+    },
+    {
+      "id": "C11",
+      "component": "ptwfilter_entry",
+      "category": "disposition",
+      "check": "CK-ACCEPT",
+      "title": "CK-ACCEPT",
+      "status": "判据待改",
+      "observation": "请求 VPN=1、返回 VPN=0，S1 页级 1、S2 页级 0。模式 01 仅检查 S1，下一拍无请求。双阶段 11 下下一拍 VPN=1 有效。",
+      "assessment": "修正模式表，恢复对合法 11 的 normal 和 fast 激励，重新生成断言。",
+      "rtl": "PTWFilterEntry:1811–1815,3125",
+      "scala": "MMUConst.scala | MMUBundle.scala | Repeater.scala",
+      "evidence": [
+        "reports/replay/entry/original/2.txt",
+        "reports/replay/entry/candidate/2.txt",
+        "reports/replay/mode/original/trace.txt",
+        "reports/replay/mode/candidate/trace.txt"
+      ]
+    },
+    {
+      "id": "C14",
+      "component": "ptwfilter_entry",
+      "category": "disposition",
+      "check": "CK-HINT",
+      "title": "CK-HINT",
+      "status": "判据待改",
+      "observation": "模式 01 时 full=1，已被返回覆盖。模式 11 时 full=0，空表分配 ID 3，已有旧请求时分配 ID 2。",
+      "assessment": "检查器需结合模式、页级和槽占用计算 full 和 ID，补齐双阶段向量。",
+      "rtl": "PTWFilterEntry:3129",
+      "scala": "MMUConst.scala | MMUBundle.scala | Repeater.scala",
+      "evidence": [
+        "reports/replay/entry/original/3.txt",
+        "reports/replay/entry/candidate/3.txt",
+        "reports/replay/mode/original/trace.txt",
+        "reports/replay/mode/candidate/trace.txt"
+      ]
+    }
+  ]
+}

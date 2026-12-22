@@ -1,0 +1,9 @@
+--binary --timing -DSYNTHESIS --assert -j 4 -Wno-fatal --top-module test_top --trace --trace-depth 1
+src/base/DelayN_3.sv
+src/base/DelayN_5.sv
+src/base/TLBFA_3.sv
+src/base/TLB_3.sv
+src/base/TlbAccessCheck.sv
+src/base/TlbRequestPrepare_1.sv
+src/base/TlbStorageWrapper_3.sv
+test/test_top.sv

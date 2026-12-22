@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "top": "Prefetch",
+  "model_module": "Prefetch",
+  "clock": "clock",
+  "timebase": "rising_edge",
+  "sources": [
+    "inputs/L2TLBWrapper/L2TlbPrefetch.sv",
+    "checks/prefetch.sv"
+  ],
+  "source_root": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n",
+  "input_files": [
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/prefetch.sv",
+    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TlbPrefetch.sv"
+  ],
+  "rtl_replay": {
+    "sources": [
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TlbPrefetch.sv",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/prefetch.sv"
+    ],
+    "includes": [],
+    "defines": [
+      "SYNTHESIS"
+    ],
+    "clocks": [
+      "clock"
+    ],
+    "digests": {
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/prefetch.sv": "0d8bda442e5e3bea9a916cb8fff9fb6b91e3e34bd610007e11d421628f8329a3",
+      "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/inputs/L2TLBWrapper/L2TlbPrefetch.sv": "4ce16aa49e26f7848ad3f7a700d86b067f485f637bb9e325f1a2175554a5887b"
+    }
+  },
+  "safety_scope": "finite_prefixes",
+  "tools": {
+    "lean": "leanprover/lean4:v4.19.0",
+    "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, GNU /usr/bin/c++ 15.2.0)",
+    "z3": "4.15.4"
+  },
+  "properties": [
+    {
+      "id": "p0_goal_unique",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/prefetch.sv:13:7",
+      "end_line": 13,
+      "instance": "Prefetch",
+      "label": "goal_unique",
+      "description": "[FG-RECOVERY/FC-CONFIG/CK-PREFETCH-HISTORY] Accepted line differs from the previous four transfers.",
+      "statement": "goal_unique: assert(!duplicate)",
+      "lean": {
+        "statement": "Model.p0_goal_unique_safe",
+        "frame_predicate": "Model.p0_goal_unique_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_unique",
+        "trace": "RTL2LeanProofs.p0_goal_unique_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_unique_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_unique_bounded"
+      }
+    },
+    {
+      "id": "p1_goal_fill",
+      "index": 1,
+      "kind": "cover",
+      "source": "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/checks/prefetch.sv:15:7",
+      "end_line": 15,
+      "instance": "Prefetch",
+      "label": "goal_fill",
+      "description": "[FG-RECOVERY/FC-CONFIG/CK-PREFETCH-HISTORY] Accept a fourth distinct line.",
+      "statement": "goal_fill: cover(used==7 && !duplicate && a!=b && b!=c && a!=c)",
+      "lean": {
+        "statement": "Model.p1_goal_fill_reachable",
+        "frame_predicate": "Model.p1_goal_fill_hit",
+        "theorem": "RTL2LeanProofs.p1_goal_fill",
+        "trace": "RTL2LeanProofs.p1_goal_fill_witness",
+        "trace_type": "Verification.Trace"
+      }
+    }
+  ]
+}

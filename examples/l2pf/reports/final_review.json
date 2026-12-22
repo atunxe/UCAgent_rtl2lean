@@ -1,0 +1,31 @@
+{
+  "component": "l2pf",
+  "model_origin": "existing_locked_project",
+  "review_date": "2026-12-22",
+  "summary": "候选预取器在五类冲刷下均未写历史表，重复发送由 8/8 降至 0/8。仍需定义等待时允许替换的条件。",
+  "candidate_lean_signoff": false,
+  "locked_lean_outcome": "counterexample",
+  "module_signoff": "blocked",
+  "open_ids": [],
+  "disposition_ids": [
+    "C05"
+  ],
+  "observation_ids": [],
+  "cases": [
+    {
+      "id": "C05",
+      "component": "l2pf",
+      "category": "disposition",
+      "check": "CK-FLUSH",
+      "title": "CK-FLUSH",
+      "status": "候选定向通过",
+      "observation": "五类冲刷写入从 5/5 降到 0/5。",
+      "assessment": "",
+      "rtl": "",
+      "scala": "",
+      "evidence": [
+        "reports/focused.txt"
+      ]
+    }
+  ]
+}

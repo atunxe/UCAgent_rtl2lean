@@ -1,0 +1,7 @@
+{
+  "inventory": "011c0fe5262edbee99d0e84ed43f0fe49261a71169a2506e79c23e98fbde9029",
+  "proofs": {
+    "@PROJECTS@/rtl2lean-verify/llptw/config/evidence/proof_goal_entry.lean": "a3bb84e3ad8aa79d1eb40785c0d64a38a8c152fa58f4dc3421e4aad8c16664db",
+    "@PROJECTS@/rtl2lean-verify/llptw/config/evidence/proof_goal_stage.lean": "12e4b78661ca74a6e192baf43eb9251a38a07f3c332740620ee2658cbc1643d6"
+  }
+}

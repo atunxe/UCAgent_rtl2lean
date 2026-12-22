@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "command": "prove",
+  "outcome": "verified",
+  "project": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model",
+  "top": "PortCheck",
+  "model_module": "PortCheck",
+  "toolchain_version": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\nLean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_files": [
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/support_eval.lean",
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/support_history.lean",
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_latency.lean",
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_clear.lean",
+    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_mirror.lean"
+  ],
+  "proof_sources": [
+    {
+      "module": "support_eval",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/support_eval.lean",
+      "sha256": "0790cd5a9d6e2a79d862b0bad62ae1d527c3206114f2964cc6fb8ae6ff9338de"
+    },
+    {
+      "module": "support_history",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/support_history.lean",
+      "sha256": "21b7512a0201abf06ba7ee44265e6722657784e62c8b592f1e94ad016b114bcf"
+    },
+    {
+      "module": "proof_latency",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_latency.lean",
+      "sha256": "a4318eab76dd855359e305b047cdf3e974ada1523a3ec47bf9b8dff6a12df181"
+    },
+    {
+      "module": "proof_clear",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_clear.lean",
+      "sha256": "68b7b82199e1f8d363bb54f52967cf13e31ab18ef3e9a60bc0fa4c626b78db76"
+    },
+    {
+      "module": "proof_mirror",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_mirror.lean",
+      "sha256": "5871cf92053a423bbda55f935ebd85f310e0e8c9bb82f022fa9aa218c0d2cc05"
+    }
+  ],
+  "proof_compilation": [
+    {
+      "module": "support_eval",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/support_eval.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "support_history",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/support_history.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 0
+    },
+    {
+      "module": "proof_latency",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_latency.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_clear",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_clear.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    },
+    {
+      "module": "proof_mirror",
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_mirror.lean",
+      "status": "compiled",
+      "reused": false,
+      "evidence_count": 1
+    }
+  ],
+  "selected_properties": null,
+  "timebase": "rising_edge",
+  "safety_scope": "finite_prefixes",
+  "summary": {
+    "assumption": 0,
+    "bounded_proven": 0,
+    "counterexample": 0,
+    "covered": 0,
+    "proven": 3,
+    "unresolved": 0
+  },
+  "properties": [
+    {
+      "id": "p0_goal_latency",
+      "index": 0,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv:168:3",
+      "end_line": 168,
+      "instance": "PortCheck",
+      "label": "goal_latency",
+      "description": "[FG-CORE/FC-RESP-CONTRACT/CK-RESP-VALID] Each lane returns exactly the preceding sampled request outside reset.",
+      "statement": "goal_latency: assert (!past || reset || was_reset || resp==req)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv",
+        "line": 168,
+        "column": 3,
+        "end_line": 168
+      },
+      "lean": {
+        "statement": "Model.p0_goal_latency_safe",
+        "frame_predicate": "Model.p0_goal_latency_holds",
+        "theorem": "RTL2LeanProofs.p0_goal_latency",
+        "trace": "RTL2LeanProofs.p0_goal_latency_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p0_goal_latency_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p0_goal_latency_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p0_goal_latency",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_latency.lean"
+        }
+      ]
+    },
+    {
+      "id": "p1_goal_clear",
+      "index": 1,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv:170:3",
+      "end_line": 170,
+      "instance": "PortCheck",
+      "label": "goal_clear",
+      "description": "[FG-CORE/FC-RESET/CK-RESET] Reset clears all response valid bits including the first released sample.",
+      "statement": "goal_clear: assert (!(reset || (past && was_reset)) || resp==0)",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv",
+        "line": 170,
+        "column": 3,
+        "end_line": 170
+      },
+      "lean": {
+        "statement": "Model.p1_goal_clear_safe",
+        "frame_predicate": "Model.p1_goal_clear_holds",
+        "theorem": "RTL2LeanProofs.p1_goal_clear",
+        "trace": "RTL2LeanProofs.p1_goal_clear_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p1_goal_clear_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p1_goal_clear_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p1_goal_clear",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_clear.lean"
+        }
+      ]
+    },
+    {
+      "id": "p2_goal_mirror",
+      "index": 2,
+      "kind": "assert",
+      "source": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv:172:3",
+      "end_line": 172,
+      "instance": "PortCheck",
+      "label": "goal_mirror",
+      "description": "[FG-CORE/FC-PMP/CK-PMP] PMP tracks all response addresses and valids and the two-edge delayed mode.",
+      "statement": "goal_mirror: assert (!warm || ((io_pmp_0_valid==resp[0] && io_pmp_0_bits_addr==io_requestor_0_resp_bits_paddr_0 && io_pmpMode_0==m2) && (io_pmp_1_valid==resp[1] && io_pmp_1_bits_addr==io_requestor_1_resp_bits_paddr_0 && io_pmpMode_1==m2) && (io_pmp_2_valid==resp[2] && io_pmp_2_bits_addr==io_requestor_2_resp_bits_paddr_0 && io_pmpMode_2==m2)))",
+      "origin": "rtl",
+      "location": {
+        "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv",
+        "line": 172,
+        "column": 3,
+        "end_line": 172
+      },
+      "lean": {
+        "statement": "Model.p2_goal_mirror_safe",
+        "frame_predicate": "Model.p2_goal_mirror_holds",
+        "theorem": "RTL2LeanProofs.p2_goal_mirror",
+        "trace": "RTL2LeanProofs.p2_goal_mirror_counterexample",
+        "trace_type": "Verification.Trace",
+        "bounded_statement": "Model.p2_goal_mirror_bounded",
+        "bounded_theorem": "RTL2LeanProofs.p2_goal_mirror_bounded"
+      },
+      "scope": "finite_prefixes",
+      "status": "proven",
+      "reason": "Lean checked the supplied theorem",
+      "evidence": [
+        {
+          "reason": null,
+          "name": "RTL2LeanProofs.p2_goal_mirror",
+          "axioms": [
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound",
+            "propext"
+          ],
+          "line": 3,
+          "kind": "theorem",
+          "accepted": true,
+          "cycles": null,
+          "column": 9,
+          "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/proof_mirror.lean"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "search": {
+    "enabled": false,
+    "cycles": 6,
+    "trace_limit": 1024,
+    "tested": 0,
+    "admissible": 0,
+    "exhaustive": false,
+    "goals": []
+  },
+  "exit_code": 0,
+  "cache": {
+    "result": "disabled"
+  },
+  "environment": [],
+  "model_fingerprint": "d53545f23be509be7454037a52a8aa6c8a711f925ec2e797a5972aef468f1773",
+  "model_sources": [
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/lakefile.toml",
+      "sha256": "dab185825b2b11aedb99f9c082010379e9dd731b5e9e87d46900f58d291deeec"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/manifest.json",
+      "sha256": "1560ecf86460b1e5c242f0803bb7821ad37f8f3451b0a47e7c19b40d18122cfa"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/model.ir.json",
+      "sha256": "c1717e8a5bc52f8bc29569e792be5d6f537b61ac68c3a46098d6c81e01ea6b6f"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/Runtime.lean",
+      "sha256": "a5e7471aeadbe46fb3abdac3edd284d5f1d6386d7a1c98af4d57d85bdde01e05"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/Verification.lean",
+      "sha256": "e78bb2ef3b29539d7b5fb36fe65f56917f2c32adbab0294d5da867359bc38687"
+    },
+    {
+      "file": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/model/PortCheck.lean",
+      "sha256": "9d3b60fbc83c583cef22f7479a6e74bed82ee1a71d48629e55447bffc128a089"
+    }
+  ],
+  "pytest_summary": {
+    "passed": 0,
+    "counterexamples": 0,
+    "missing": 3,
+    "required": 3
+  },
+  "property_links": {
+    "p0_goal_latency": {
+      "location": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv:168-168",
+      "description": "[FG-CORE/FC-RESP-CONTRACT/CK-RESP-VALID] Each lane returns exactly the preceding sampled request outside reset.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/0/evidence/0"
+        ],
+        "refs": [
+          "#/properties/0",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/0/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p1_goal_clear": {
+      "location": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv:170-170",
+      "description": "[FG-CORE/FC-RESET/CK-RESET] Reset clears all response valid bits including the first released sample.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/1/evidence/0"
+        ],
+        "refs": [
+          "#/properties/1",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/1/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    },
+    "p2_goal_mirror": {
+      "location": "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/ports/checks/top_ports.sv:172-172",
+      "description": "[FG-CORE/FC-PMP/CK-PMP] PMP tracks all response addresses and valids and the two-edge delayed mode.",
+      "status": "proven",
+      "coverage": [],
+      "test_cases": [],
+      "pytest": "missing",
+      "evidence": {
+        "kind": "safety_theorem",
+        "report": null,
+        "claim_refs": [
+          "#/properties/2/evidence/0"
+        ],
+        "refs": [
+          "#/properties/2",
+          "#/model_fingerprint",
+          "#/model_sources",
+          "#/toolchain_version",
+          "#/environment",
+          "#/properties/2/evidence/0",
+          "#/proof_sources"
+        ]
+      },
+      "pytest_reason": "pytest_not_requested",
+      "pytest_detail": "Run replay or prove with --pytest-out to generate and run its test.",
+      "pytest_expected": "passed",
+      "pytest_satisfied": false
+    }
+  }
+}
