@@ -110,7 +110,8 @@
           "model_module": "BitmapMonitor",
           "goals": null,
           "result": "certificates/bitmap/monitor/result_proof.json",
-          "original_result_sha256": "84bc5387d46240db09140c93df76c916c42f2e63b6e12629fbd9b9d3db05cf5f"
+          "original_result_sha256": "84bc5387d46240db09140c93df76c916c42f2e63b6e12629fbd9b9d3db05cf5f",
+          "certificate": "certificates/bitmap/monitor/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -314,7 +315,8 @@
           "model_module": "AccessCheck",
           "goals": null,
           "result": "certificates/dtlb_prefetch/access/result_proof.json",
-          "original_result_sha256": "ad87294efaf8c944985d5056a6ba210925921cbd68dc32b8c4805c7324a1cfcb"
+          "original_result_sha256": "ad87294efaf8c944985d5056a6ba210925921cbd68dc32b8c4805c7324a1cfcb",
+          "certificate": "certificates/dtlb_prefetch/access/Certificates.lean"
         },
         "reach": {
           "scope": "slice",
@@ -338,7 +340,8 @@
           "model_module": "Reach",
           "goals": null,
           "result": "certificates/dtlb_prefetch/reach/result_proof.json",
-          "original_result_sha256": "555670793bd0a6eb00c8f4dc502477930cb42b24578b32c6782bc49c6ec156be"
+          "original_result_sha256": "555670793bd0a6eb00c8f4dc502477930cb42b24578b32c6782bc49c6ec156be",
+          "certificate": "certificates/dtlb_prefetch/reach/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -414,7 +417,8 @@
           "model_module": "top_repro",
           "goals": null,
           "result": "certificates/dtlb_store/strict/result_proof.json",
-          "original_result_sha256": "edbd2623f99d91441e87b0624b809212fe5892161cc4e1746474767734084317"
+          "original_result_sha256": "edbd2623f99d91441e87b0624b809212fe5892161cc4e1746474767734084317",
+          "certificate": "certificates/dtlb_store/strict/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -488,7 +492,8 @@
           "model_module": "Stall",
           "goals": null,
           "result": "certificates/hptw/stall/result_proof.json",
-          "original_result_sha256": "191010ce4777ed83c2d0e51d7c82f529ec445bac960d1254e7bab6eb20e64b50"
+          "original_result_sha256": "191010ce4777ed83c2d0e51d7c82f529ec445bac960d1254e7bab6eb20e64b50",
+          "certificate": "certificates/hptw/stall/Certificates.lean"
         },
         "timing": {
           "scope": "slice",
@@ -512,7 +517,8 @@
           "model_module": "Observe",
           "goals": null,
           "result": "certificates/hptw/timing/result_proof.json",
-          "original_result_sha256": "0892c96baee8cdd9389ec2b61ba6369b289dc60cd4f65239177da95d3830e3b2"
+          "original_result_sha256": "0892c96baee8cdd9389ec2b61ba6369b289dc60cd4f65239177da95d3830e3b2",
+          "certificate": "certificates/hptw/timing/Certificates.lean"
         }
       },
       "modeling_run": "openai/gpt-6.3-astra",
@@ -563,7 +569,8 @@
           "model_module": "control",
           "goals": null,
           "result": "certificates/l2mq/boundary/result_proof.json",
-          "original_result_sha256": "51ffc5fea003be52e2dd85cbd4e38ed13f92aff4f0128eb26a7ed4e4aab1159c"
+          "original_result_sha256": "51ffc5fea003be52e2dd85cbd4e38ed13f92aff4f0128eb26a7ed4e4aab1159c",
+          "certificate": "certificates/l2mq/boundary/Certificates.lean"
         },
         "positions": {
           "scope": "cone",
@@ -686,7 +693,8 @@
           "model_module": "L2TlbPrefetch",
           "goals": null,
           "result": "certificates/l2pf/monitor/result_proof.json",
-          "original_result_sha256": "b4fb15df129c6307f3b46277ce489ab6bfc9cfcf97ee839bd15f3952adf59690"
+          "original_result_sha256": "b4fb15df129c6307f3b46277ce489ab6bfc9cfcf97ee839bd15f3952adf59690",
+          "certificate": "certificates/l2pf/monitor/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -739,7 +747,8 @@
           "model_module": "Gate",
           "goals": null,
           "result": "certificates/l2tlb/gate/result_proof.json",
-          "original_result_sha256": "1f7b9c393d816a72fc059f97128b12edb43cb0ff60219b21cfa1a75f3e9daae3"
+          "original_result_sha256": "1f7b9c393d816a72fc059f97128b12edb43cb0ff60219b21cfa1a75f3e9daae3",
+          "certificate": "certificates/l2tlb/gate/Certificates.lean"
         },
         "drain": {
           "scope": "slice",
@@ -761,7 +770,8 @@
           "model_module": "Drain",
           "goals": null,
           "result": "certificates/l2tlb/drain/result_proof.json",
-          "original_result_sha256": "35dcafd5aec50e46101af799b9722ede095654b2d5e4b1295ba077c4a5c1f949"
+          "original_result_sha256": "35dcafd5aec50e46101af799b9722ede095654b2d5e4b1295ba077c4a5c1f949",
+          "certificate": "certificates/l2tlb/drain/Certificates.lean"
         }
       },
       "modeling_run": "openai/gpt-6.3-astra",
@@ -812,7 +822,8 @@
           "model_module": "Control",
           "goals": null,
           "result": "certificates/l2tlbwrapper/control/result_proof.json",
-          "original_result_sha256": "7f2fa40f907a68b8571ed6e1a9f7f5cb67326f563b819f05fb3f4f2e822c38f2"
+          "original_result_sha256": "7f2fa40f907a68b8571ed6e1a9f7f5cb67326f563b819f05fb3f4f2e822c38f2",
+          "certificate": "certificates/l2tlbwrapper/control/Certificates.lean"
         },
         "pipeline": {
           "scope": "slice",
@@ -860,7 +871,8 @@
           "model_module": "Prefetch",
           "goals": null,
           "result": "certificates/l2tlbwrapper/prefetch/result_proof.json",
-          "original_result_sha256": "9317410629e61795d303d6354ef09a9c33bbd7568eb09dee92cfa8c4e0ea6fd1"
+          "original_result_sha256": "9317410629e61795d303d6354ef09a9c33bbd7568eb09dee92cfa8c4e0ea6fd1",
+          "certificate": "certificates/l2tlbwrapper/prefetch/Certificates.lean"
         }
       },
       "modeling_run": "openai/gpt-6.3-astra",
@@ -1042,7 +1054,8 @@
           "model_module": "Slice",
           "goals": null,
           "result": "certificates/llptw/events/result_proof.json",
-          "original_result_sha256": "898badefeea71353f7209651090062666d8cd3ac334c095f3216325b71cc5732"
+          "original_result_sha256": "898badefeea71353f7209651090062666d8cd3ac334c095f3216325b71cc5732",
+          "certificate": "certificates/llptw/events/Certificates.lean"
         },
         "conflict": {
           "scope": "slice",
@@ -1064,7 +1077,8 @@
           "model_module": "Slice",
           "goals": null,
           "result": "certificates/llptw/conflict/result_proof.json",
-          "original_result_sha256": "ebd5eada76c4496c3e255c71e8d5671bbdd13abc00e53327489021bf15d2b8a0"
+          "original_result_sha256": "ebd5eada76c4496c3e255c71e8d5671bbdd13abc00e53327489021bf15d2b8a0",
+          "certificate": "certificates/llptw/conflict/Certificates.lean"
         },
         "observed": {
           "scope": "slice",
@@ -1086,7 +1100,8 @@
           "model_module": "Slice",
           "goals": null,
           "result": "certificates/llptw/observed/result_proof.json",
-          "original_result_sha256": "dcaa8a93b955f9acf1e699a5dd1880ff4103021f99aa979d6d54277aa8a53180"
+          "original_result_sha256": "dcaa8a93b955f9acf1e699a5dd1880ff4103021f99aa979d6d54277aa8a53180",
+          "certificate": "certificates/llptw/observed/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -1137,7 +1152,8 @@
           "model_module": "Pack",
           "goals": "evidence/pmp/packed/LeanGoals.lean",
           "result": "certificates/pmp/packed/result_proof.json",
-          "original_result_sha256": "395aab4f6623732b31d1d190dcc0e9e0be15dbcb758ff3335d3a1db1e1332573"
+          "original_result_sha256": "395aab4f6623732b31d1d190dcc0e9e0be15dbcb758ff3335d3a1db1e1332573",
+          "certificate": "certificates/pmp/packed/Certificates.lean"
         },
         "byte": {
           "scope": "cone",
@@ -1211,7 +1227,8 @@
           "model_module": "Monitor",
           "goals": null,
           "result": "certificates/pmp_checker/vectors/result_proof.json",
-          "original_result_sha256": "6c67baadb24627785b33bf25e1e5930cbb74f7bb3680b15e7b55f9d7084a5506"
+          "original_result_sha256": "6c67baadb24627785b33bf25e1e5930cbb74f7bb3680b15e7b55f9d7084a5506",
+          "certificate": "certificates/pmp_checker/vectors/Certificates.lean"
         },
         "permissions": {
           "scope": "slice",
@@ -1352,7 +1369,8 @@
           "model_module": "PackedWalk",
           "goals": null,
           "result": "certificates/ptw/transactions/result_proof.json",
-          "original_result_sha256": "292ab423a3ee26fd32d7731113ac28c28406170040acf8074e1122c9e4b8199f"
+          "original_result_sha256": "292ab423a3ee26fd32d7731113ac28c28406170040acf8074e1122c9e4b8199f",
+          "certificate": "certificates/ptw/transactions/Certificates.lean"
         },
         "directed": {
           "scope": "slice",
@@ -1376,7 +1394,8 @@
           "model_module": "Directed",
           "goals": null,
           "result": "certificates/ptw/directed/result_proof.json",
-          "original_result_sha256": "c08f0684521e0bada03b679d3b9bbf1b6af9976c2f5ba4fa18c5c4242d01a157"
+          "original_result_sha256": "c08f0684521e0bada03b679d3b9bbf1b6af9976c2f5ba4fa18c5c4242d01a157",
+          "certificate": "certificates/ptw/directed/Certificates.lean"
         },
         "control": {
           "scope": "cone",
@@ -1400,7 +1419,8 @@
           "model_module": "Packed",
           "goals": null,
           "result": "certificates/ptw/control/result_proof.json",
-          "original_result_sha256": "22856c4f19499734f04d5968b95cbb8663dd860b4e0b2681be3e3bf062601584"
+          "original_result_sha256": "22856c4f19499734f04d5968b95cbb8663dd860b4e0b2681be3e3bf062601584",
+          "certificate": "certificates/ptw/control/Certificates.lean"
         }
       },
       "modeling_run": "openai/gpt-6.3-astra",
@@ -1451,7 +1471,8 @@
           "model_module": "Control",
           "goals": null,
           "result": "certificates/ptwcache/control/result_proof.json",
-          "original_result_sha256": "2fa1b2e7bd710ff5b80f40ca468769ef24ff523bf8253beb0e6846610a03c8e4"
+          "original_result_sha256": "2fa1b2e7bd710ff5b80f40ca468769ef24ff523bf8253beb0e6846610a03c8e4",
+          "certificate": "certificates/ptwcache/control/Certificates.lean"
         }
       },
       "modeling_run": "openai/gpt-6.3-astra",
@@ -1527,7 +1548,8 @@
           "model_module": "PTWFilter",
           "goals": null,
           "result": "certificates/ptwfilter/burst/result_proof.json",
-          "original_result_sha256": "577600074b326b345f563112a1673a52ee582dc6419dbd49aea66314a6e4c54b"
+          "original_result_sha256": "577600074b326b345f563112a1673a52ee582dc6419dbd49aea66314a6e4c54b",
+          "certificate": "certificates/ptwfilter/burst/Certificates.lean"
         },
         "monitor": {
           "scope": "slice",
@@ -1551,7 +1573,8 @@
           "model_module": "PTWFilter",
           "goals": null,
           "result": "certificates/ptwfilter/monitor/result_proof.json",
-          "original_result_sha256": "657f5bfa29d112c09a3784e799e31108a0fb2d39be4b9923bdf6d594361e109f"
+          "original_result_sha256": "657f5bfa29d112c09a3784e799e31108a0fb2d39be4b9923bdf6d594361e109f",
+          "certificate": "certificates/ptwfilter/monitor/Certificates.lean"
         },
         "credit": {
           "scope": "cone",
@@ -1648,7 +1671,8 @@
           "model_module": "EntryCheck",
           "goals": null,
           "result": "certificates/ptwfilter_entry/monitor/result_proof.json",
-          "original_result_sha256": "4b48fe2cd899291e0c6027d419c10382dd0e6fde7eebfeaf986857b6582fce68"
+          "original_result_sha256": "4b48fe2cd899291e0c6027d419c10382dd0e6fde7eebfeaf986857b6582fce68",
+          "certificate": "certificates/ptwfilter_entry/monitor/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -1723,7 +1747,8 @@
           "model_module": "Protocol",
           "goals": null,
           "result": "certificates/ptwrepeater/api/result_proof.json",
-          "original_result_sha256": "6200b9e104e564bea03073d5a2a8109c16efa6bc080c2339120e4574b18f6ff9"
+          "original_result_sha256": "6200b9e104e564bea03073d5a2a8109c16efa6bc080c2339120e4574b18f6ff9",
+          "certificate": "certificates/ptwrepeater/api/Certificates.lean"
         },
         "race": {
           "scope": "slice",
@@ -1747,7 +1772,8 @@
           "model_module": "Race",
           "goals": null,
           "result": "certificates/ptwrepeater/race/result_proof.json",
-          "original_result_sha256": "a03dbeba956e64e8a56651e3ae6ab329c677605d36e6c1607d601f380307e83b"
+          "original_result_sha256": "a03dbeba956e64e8a56651e3ae6ab329c677605d36e6c1607d601f380307e83b",
+          "certificate": "certificates/ptwrepeater/race/Certificates.lean"
         }
       },
       "modeling_run": "existing locked project",
@@ -1821,7 +1847,8 @@
           "model_module": "FenceCase",
           "goals": null,
           "result": "certificates/tlb/fence/result_proof.json",
-          "original_result_sha256": "4751115a018d561d9ea0ad97429c1bc65ce94b8f7f09e1b9fe25e0600697f2d3"
+          "original_result_sha256": "4751115a018d561d9ea0ad97429c1bc65ce94b8f7f09e1b9fe25e0600697f2d3",
+          "certificate": "certificates/tlb/fence/Certificates.lean"
         },
         "access": {
           "scope": "slice",
@@ -1920,7 +1947,8 @@
           "model_module": "Check",
           "goals": null,
           "result": "certificates/tlbfa/transactions/result_proof.json",
-          "original_result_sha256": "fb992bd3d19dd9019b63d5f0ec74cf19656bd6f695d855fe846567b9d51fdc6a"
+          "original_result_sha256": "fb992bd3d19dd9019b63d5f0ec74cf19656bd6f695d855fe846567b9d51fdc6a",
+          "certificate": "certificates/tlbfa/transactions/Certificates.lean"
         },
         "vectors": {
           "scope": "full",

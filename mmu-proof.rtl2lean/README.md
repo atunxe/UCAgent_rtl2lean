@@ -15,7 +15,7 @@
 |sources/rtl、monitors、filelists|原始 RTL、监视器及派生切片、各批输入清单。分批清单从本目录解析，宏定义见 bundle.json|
 |model/组件/批次|原始顶层、门级模块、Runtime.lean、Verification.lean、manifest.json、model.ir.json 及 Lake 配置。Model.lean 是导入原始顶层的便捷入口|
 |evidence/组件/批次|按清单保留的证明、辅助文件及 LeanGoals.lean。只有提供自定义命题的 21 批含 LeanGoals.lean，其余批次的性质来自 RTL|
-|certificates/组件/批次|原生 result_proof.json、证明文件指纹及输入锁。含工具记录的核验证书和见证信息，不额外生成独立证明证书|
+|certificates/组件/批次|原生 result_proof.json、证明文件指纹及输入锁。28 批含证书源码，按原生结果的 certificate_source 原样提取为 Certificates.lean，SHA-256 与 certificate_sha256 逐项一致|
 |reports/组件|锁定规格、配置、规格锁、时钟检查、审计报告、各批计划及诊断|
 |SHA256SUMS|包内所有文件的 SHA-256，清单自身除外|
 
@@ -26,5 +26,5 @@
 在仓库根目录安装好 README 指定的原生工具后运行以下命令。脚本在临时目录恢复模型依赖，按清单调用 native prove，禁用缓存和搜索，核对退出码、性质 ID、种类、逐项状态和统计。该命令只复查选定的原生批次，完整规格审计另见 reports。
 
 ```bash
-python3 recheck_mmu.py bitmap monitor
+RTL2LEAN_BUILD=4b138ea python3 recheck_mmu.py bitmap monitor
 ```

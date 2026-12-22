@@ -27,7 +27,7 @@
 
 ## control · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/l2tlbwrapper/control/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/l2tlbwrapper/control/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlbwrapper/control.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlbwrapper/control/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/l2tlbwrapper/control/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/l2tlbwrapper/control/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/l2tlbwrapper/control/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlbwrapper/control.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlbwrapper/control/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 
 ## prefetch · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/l2tlbwrapper/prefetch/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/l2tlbwrapper/prefetch/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlbwrapper/prefetch.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlbwrapper/prefetch/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/l2tlbwrapper/prefetch/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/l2tlbwrapper/prefetch/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/l2tlbwrapper/prefetch/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlbwrapper/prefetch.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlbwrapper/prefetch/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|

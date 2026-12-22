@@ -44,7 +44,7 @@
 
 ## stall · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/hptw/stall/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/hptw/stall/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/hptw/stall.f) · [验证计划](../mmu-proof.rtl2lean/reports/hptw/stall/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/hptw/stall/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/hptw/stall/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/hptw/stall/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/hptw/stall.f) · [验证计划](../mmu-proof.rtl2lean/reports/hptw/stall/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|
@@ -53,7 +53,7 @@
 
 ## timing · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/hptw/timing/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/hptw/timing/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/hptw/timing.f) · [验证计划](../mmu-proof.rtl2lean/reports/hptw/timing/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/hptw/timing/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/hptw/timing/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/hptw/timing/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/hptw/timing.f) · [验证计划](../mmu-proof.rtl2lean/reports/hptw/timing/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|

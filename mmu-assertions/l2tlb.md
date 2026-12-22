@@ -25,7 +25,7 @@
 
 ## gate · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/l2tlb/gate/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/l2tlb/gate/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlb/gate.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlb/gate/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/l2tlb/gate/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/l2tlb/gate/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/l2tlb/gate/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlb/gate.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlb/gate/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|
@@ -37,7 +37,7 @@
 
 ## drain · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/l2tlb/drain/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/l2tlb/drain/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlb/drain.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlb/drain/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/l2tlb/drain/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/l2tlb/drain/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/l2tlb/drain/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/l2tlb/drain.f) · [验证计划](../mmu-proof.rtl2lean/reports/l2tlb/drain/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|

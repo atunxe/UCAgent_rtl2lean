@@ -33,7 +33,7 @@
 
 ## access · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/dtlb_prefetch/access/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/dtlb_prefetch/access/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/dtlb_prefetch/access.f) · [验证计划](../mmu-proof.rtl2lean/reports/dtlb_prefetch/access/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/dtlb_prefetch/access/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/dtlb_prefetch/access/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/dtlb_prefetch/access/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/dtlb_prefetch/access.f) · [验证计划](../mmu-proof.rtl2lean/reports/dtlb_prefetch/access/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|
@@ -42,7 +42,7 @@
 
 ## reach · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/dtlb_prefetch/reach/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/dtlb_prefetch/reach/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/dtlb_prefetch/reach.f) · [验证计划](../mmu-proof.rtl2lean/reports/dtlb_prefetch/reach/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/dtlb_prefetch/reach/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/dtlb_prefetch/reach/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/dtlb_prefetch/reach/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/dtlb_prefetch/reach.f) · [验证计划](../mmu-proof.rtl2lean/reports/dtlb_prefetch/reach/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|

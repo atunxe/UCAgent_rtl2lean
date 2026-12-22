@@ -32,7 +32,7 @@
 
 ## strict · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/dtlb_store/strict/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/dtlb_store/strict/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/dtlb_store/strict.f) · [验证计划](../mmu-proof.rtl2lean/reports/dtlb_store/strict/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/dtlb_store/strict/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/dtlb_store/strict/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/dtlb_store/strict/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/dtlb_store/strict.f) · [验证计划](../mmu-proof.rtl2lean/reports/dtlb_store/strict/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|

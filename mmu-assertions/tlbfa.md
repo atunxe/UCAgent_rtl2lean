@@ -15,7 +15,7 @@
 
 ## transactions · slice
 
-[原生结果](../mmu-proof.rtl2lean/certificates/tlbfa/transactions/result_proof.json) · [模型入口](../mmu-proof.rtl2lean/model/tlbfa/transactions/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/tlbfa/transactions.f) · [验证计划](../mmu-proof.rtl2lean/reports/tlbfa/transactions/plan.md)
+[原生结果](../mmu-proof.rtl2lean/certificates/tlbfa/transactions/result_proof.json) · [证书源码](../mmu-proof.rtl2lean/certificates/tlbfa/transactions/Certificates.lean) · [模型入口](../mmu-proof.rtl2lean/model/tlbfa/transactions/Model.lean) · [文件清单](../mmu-proof.rtl2lean/sources/filelists/tlbfa/transactions.f) · [验证计划](../mmu-proof.rtl2lean/reports/tlbfa/transactions/plan.md)
 
 |检查项|性质与类型|断言或命题|结果|证明或见证|
 |---|---|---|---|---|
