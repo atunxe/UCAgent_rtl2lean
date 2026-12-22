@@ -1,12 +1,10 @@
-# TLB_2 · 源码对照与修复复验
+# TLB_2 · 源码复核后保留的断言
 
-**S1 取消应对应前一拍接收的请求。热复位拍仍可看到旧性能事件，下一拍清零。**
-
-待处理 1 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，1 条反例。** 整模签核仍为 `blocked`。
 
 沿用工程 · 原建模模型未确认，初始规格锁 1.4.0。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -32,17 +30,7 @@ RTL [TLB_2:1673](sources/rtl/TLB_2.sv#L1673)–1676,2545 · Scala TLB.scala
 
 [记录 1](reports/replay/perf/original/trace.txt)
 
-### C03
-
-**CK-MISS-PTW · 判据待改**
-
-t6 发请求。无取消或 t6 拉高 req_kill 时 t7 的 PTW 均为 1。将取消对齐 t7 的 S1，PTW 为 0，响应仍有效。 把取消绑定上拍 fire。补测连续 A、B 仅取消 A 及重放，保留原向量作对照。
-
-RTL [TLB_2:1050](sources/rtl/TLB_2.sv#L1050),2527 · Scala TLB.scala \| NewStoreUnit.scala
-
-[记录 1](reports/replay/store/original/6.txt) · [记录 2](reports/replay/store/original/7.txt) · [记录 3](reports/replay/store/original/99.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 5 条已证、2 条反例、0 条未决、0 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `outputs`，其余检查组按名称单独保存。
 
@@ -51,11 +39,10 @@ RTL [TLB_2:1050](sources/rtl/TLB_2.sv#L1050),2527 · Scala TLB.scala \| NewStore
 |[outputs](reports/outputs/plan.md)|cone|top_store|[模型](model/Model.lean) · [目标索引](evidence/LeanGoals.lean)|[证明](evidence/proofs/) · [结果](certificates/outputs/result_proof.json) · [复查](reports/outputs/native_recheck.txt)|
 |[strict](reports/strict/plan.md)|slice|top_repro|[模型](model/strict/Model.lean) · [目标索引](evidence/strict/LeanGoals.lean)|[证明](evidence/strict/proofs/) · [结果](certificates/strict/result_proof.json) · [复查](reports/strict/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
-|strict|[p0_goal_kill](certificates/strict/result_proof.json)|[Lean](evidence/strict/proofs/witness_kill.lean)|[C03 判据待改](#c03)|
 |strict|[p1_goal_clear](certificates/strict/result_proof.json)|[Lean](evidence/strict/proofs/witness_clear.lean)|[C04 同源复测](#c04)|
 
 ## 复查

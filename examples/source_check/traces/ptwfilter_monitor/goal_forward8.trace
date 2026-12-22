@@ -1,0 +1,9 @@
+cycle ok assume counter io_tlb_req_0_valid io_tlb_req_0_ready do_enq io_ptw_resp_valid hits flushNow d2 cancelled io_tlb_resp_valid
+0 1 1 0 0 1 0 1 00 0 0 0 0
+1 1 1 0 1 1 0 1 00 0 0 0 0
+2 1 1 0 1 1 1 0 00 0 0 0 0
+3 1 1 1 1 1 1 1 01 1 1 0 0
+4 0 1 0 0 1 1 1 00 0 0 1 0
+5 1 1 1 1 1 0 1 01 0 0 0 0
+6 1 1 1 0 1 0 0 00 0 0 0 1
+7 1 1 0 0 1 0 1 00 0 0 0 0

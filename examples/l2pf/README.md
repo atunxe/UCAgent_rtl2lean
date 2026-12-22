@@ -1,12 +1,10 @@
-# L2TlbPrefetch · 源码对照与修复复验
+# L2TlbPrefetch · 源码复核后保留的断言
 
-**候选预取器在五类冲刷下均未写历史表，重复发送由 8/8 降至 0/8。仍需定义等待时允许替换的条件。**
-
-待处理 0 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，0 条反例。** 整模签核仍为 `blocked`。
 
 沿用工程 · 原建模模型未确认，初始规格锁 1.5.0。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -25,15 +23,7 @@ python3 sources/replay/test/run.py "$(mktemp -d)"
 bash sources/focused/run.sh
 ```
 
-### C05
-
-**CK-FLUSH · 候选定向通过**
-
-五类冲刷写入从 5/5 降到 0/5。
-
-[记录 1](reports/focused.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 10 条已证、2 条反例、0 条未决、4 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `full`，其余检查组按名称单独保存。
 
@@ -41,13 +31,6 @@ bash sources/focused/run.sh
 |---|---|---|---|---|
 |[full](reports/full/plan.md)|full|L2TlbPrefetch|[模型](model/Model.lean) · [自定义目标](evidence/LeanGoals.lean)|[证明](evidence/proofs/) · [结果](certificates/full/result_proof.json) · [复查](reports/full/native_recheck.txt)|
 |[monitor](reports/monitor/plan.md)|slice|L2TlbPrefetch|[模型](model/monitor/Model.lean) · [目标索引](evidence/monitor/LeanGoals.lean)|[证明](evidence/monitor/proofs/) · [结果](certificates/monitor/result_proof.json) · [复查](reports/monitor/native_recheck.txt)|
-
-### 原反例与复验的对应关系
-
-|检查组|性质|原反例见证|复核条目|
-|---|---|---|---|
-|monitor|[p4_goal_flush_pointer](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_flush_pointer.lean)|[C05 候选定向通过](#c05)|
-|monitor|[p5_goal_flush_storage](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_flush_storage.lean)|[C05 候选定向通过](#c05)|
 
 ## 复查
 

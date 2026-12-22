@@ -1,12 +1,32 @@
-# PTWFilter · 源码对照与修复复验
+# PTWFilter · 源码复核后保留的断言
 
-**候选消除了旧回填及第九笔丢失。冲刷后迟到返回仍令计数从 0 变为 15，等待请求仍可被撤销。**
-
-待处理 2 项，修复或判据处置 2 项，关联观察 0 项。整模签核仍为 `blocked`。
+**19 条 open，3 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
+
+|检查组|未决断言|本次结果|
+|---|---|---|
+|monitor|[p1_goal_credit](sources/monitors/monitor/PTWFilter_checked.sv#L1807)|原判据已过时，修订判据仍待证明，12 拍|
+|monitor|[p2_goal_payload](sources/monitors/monitor/PTWFilter_checked.sv#L1809)|有界内未发现违反，8 拍|
+|monitor|[p3_goal_no_duplicate](sources/monitors/monitor/PTWFilter_checked.sv#L1811)|有界内未发现违反，8 拍|
+|monitor|[p4_goal_head](sources/monitors/monitor/PTWFilter_checked.sv#L1813)|有界内未发现违反，8 拍|
+|monitor|[p8_goal_forward](sources/monitors/monitor/PTWFilter_checked.sv#L1821)|原判据已过时，修订判据仍待证明，8 拍|
+|monitor|[p9_goal_data](sources/monitors/monitor/PTWFilter_checked.sv#L1823)|有界内未发现违反，8 拍|
+|monitor|[p10_goal_clear](sources/monitors/monitor/PTWFilter_checked.sv#L1825)|有界内未发现违反，8 拍|
+|monitor|[p11_goal_priority](sources/monitors/monitor/PTWFilter_checked.sv#L1827)|有界内未发现违反，8 拍|
+|monitor|[p12_goal_timing](sources/monitors/monitor/PTWFilter_checked.sv#L1829)|有界内未发现违反，8 拍|
+|monitor|[p13_goal_purge](sources/monitors/monitor/PTWFilter_checked.sv#L1831)|有界内未发现违反，8 拍|
+|monitor|[p15_goal_reset_state](sources/monitors/monitor/PTWFilter_checked.sv#L1835)|有界内未发现违反，8 拍|
+|monitor|[p16_goal_context0](sources/monitors/monitor/PTWFilter_checked.sv#L1837)|有界内未发现违反，12 拍|
+|monitor|[p17_goal_context1](sources/monitors/monitor/PTWFilter_checked.sv#L1842)|有界内未发现违反，12 拍|
+|monitor|[p18_goal_context2](sources/monitors/monitor/PTWFilter_checked.sv#L1847)|有界内未发现违反，12 拍|
+|monitor|[p19_goal_context3](sources/monitors/monitor/PTWFilter_checked.sv#L1852)|有界内未发现违反，12 拍|
+|monitor|[p20_goal_context4](sources/monitors/monitor/PTWFilter_checked.sv#L1857)|有界内未发现违反，12 拍|
+|monitor|[p21_goal_context5](sources/monitors/monitor/PTWFilter_checked.sv#L1862)|有界内未发现违反，12 拍|
+|monitor|[p22_goal_context6](sources/monitors/monitor/PTWFilter_checked.sv#L1867)|有界内未发现违反，12 拍|
+|monitor|[p23_goal_context7](sources/monitors/monitor/PTWFilter_checked.sv#L1872)|有界内未发现违反，12 拍|
 
 ## 源码和回放
 
@@ -47,23 +67,7 @@ RTL [PTWFilter:1057](sources/rtl/PTWFilter.sv#L1057),1343-1350,1765 · Scala [Re
 
 [记录 1](reports/replay/ptwfilter/rtl/p5_goal_strict_wait.txt) · [记录 2](reports/replay/ptwfilter/candidate/p5_goal_strict_wait.txt)
 
-### X04
-
-**CK-ENQ-PAYLOAD · 候选定向通过**
-
-原来接收 9 发出 8，预留槽位后接收 9 发出 9。
-
-[记录 1](reports/focused.txt)
-
-### X05
-
-**CK-FLUSH · 候选定向通过**
-
-冲刷沿匹配的旧返回在 t9 不再产生有效回填。
-
-[记录 1](reports/replay/ptwfilter/candidate/p14_goal_no_stale.txt) · [记录 2](reports/remap.csv) · [记录 3](reports/combined.csv)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 2 条已证、5 条反例、20 条未决、16 条覆盖见证和 1 条假设。候选回放没有改写这些证明。默认入口为 `original`，其余检查组按名称单独保存。
 
@@ -74,15 +78,13 @@ RTL [PTWFilter:1057](sources/rtl/PTWFilter.sv#L1057),1343-1350,1765 · Scala [Re
 |[monitor](reports/monitor/plan.md)|slice|PTWFilter|[模型](model/monitor/Model.lean) · [目标索引](evidence/monitor/LeanGoals.lean)|[证明](evidence/monitor/proofs/) · [结果](certificates/monitor/result_proof.json) · [复查](reports/monitor/native_recheck.txt)|
 |[credit](reports/credit/plan.md)|cone|Credit|[模型](model/credit/Model.lean) · [目标索引](evidence/credit/LeanGoals.lean)|[证明](evidence/credit/proofs/) · [结果](certificates/credit/result_proof.json) · [复查](reports/credit/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
-|burst|[p0_goal_ninth](certificates/burst/result_proof.json)|[Lean](evidence/burst/proofs/proof_p0_goal_ninth_counterexample.lean)|[X04 候选定向通过](#x04)|
 |monitor|[p5_goal_strict_wait](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_strict_wait.lean)|[N02 候选仍复现](#n02)|
 |monitor|[p6_goal_balance](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_balance.lean)|[N01 候选仍复现](#n01)|
 |monitor|[p7_goal_limit](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_limit.lean)|[N01 候选仍复现](#n01)|
-|monitor|[p14_goal_no_stale](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_no_stale.lean)|[X05 候选定向通过](#x05)|
 
 ## 复查
 

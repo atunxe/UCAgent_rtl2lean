@@ -1,22 +1,22 @@
-﻿component,top,model_source,original_lock,review_lock,locked_lean,signoff,groups,requirements,assumption,bounded_proven,counterexample,covered,proven,unresolved,open_ids,disposition_ids,observations,final_review,details
-bitmap,Bitmap,沿用工程,1.5.0,1.5.0,counterexample,blocked,3,17,0,0,2,1,18,0,C01,—,—,唤醒受阻时 valid 撤销或载荷变化。需明确等待期间是否锁定选中槽，并核对消费次数。,bitmap/reports/final_review.json
-bitmapcache,BitmapCache,沿用工程,1.5.0,1.5.0,incomplete,blocked,1,10,0,0,0,0,8,0,A04,—,—,冲刷与回填同拍的旧命中由 1 次降至 0 次。MBIST 写入仍改变活跃行，退出协议待确认。,bitmapcache/reports/final_review.json
-dtlb_load,TLB_1,沿用工程,1.4.0,1.4.0,incomplete,blocked,2,11,0,0,0,0,4,0,—,—,S01、S02,同键 GPA 请求重复发出，PF 与 GPF 并发的优先级待定。尚未证明下游发生重复遍历。,dtlb_load/reports/final_review.json
-dtlb_prefetch,TLB_3,沿用工程,1.4.0,1.4.0,counterexample,blocked,3,14,0,0,1,6,4,0,—,C02,—,修正 VS 与 G 阶段属性选择顺序后，局部 SAT 检查通过。原规格与 Lean 检查器仍需同步重锁。,dtlb_prefetch/reports/final_review.json
-dtlb_store,TLB_2,沿用工程,1.4.0,1.4.0,counterexample,blocked,2,11,0,0,2,0,5,0,C04,C03,—,S1 取消应对应前一拍接收的请求。热复位拍仍可看到旧性能事件，下一拍清零。,dtlb_store/reports/final_review.json
-hptw,HPTW,GPT 新建,1.5.0,1.5.0,counterexample,blocked,3,13,0,0,2,3,15,0,N03,X01,—,PMP 地址不一致由 24/32 降至 0/32。背压期间 mask 拉高时，请求仍被撤销。,hptw/reports/final_review.json
-l2mq,L2TlbMissQueue,GPT 新建,1.5.0,1.5.0,incomplete,blocked,3,7,1,0,0,1,9,1,—,—,—,未发现已核验反例。深度 40 的队列仍需证明地址 40–63 不可达、任意历史下的 FIFO 顺序及单次消费。,l2mq/reports/final_review.json
-l2pf,L2TlbPrefetch,沿用工程,1.5.0,1.5.0,counterexample,blocked,2,8,0,0,2,4,10,0,—,C05,—,候选预取器在五类冲刷下均未写历史表，重复发送由 8/8 降至 0/8。仍需定义等待时允许替换的条件。,l2pf/reports/final_review.json
-l2tlb,L2TLB,GPT 新建,1.5.0,1.5.0,counterexample,blocked,2,16,0,0,1,4,3,0,A05、A06,—,S05,候选组合中仍出现等待期间响应标签变化，阻塞事件 10 仍为零。WFI 撤销请求的保持要求待确认。,l2tlb/reports/final_review.json
-l2tlbwrapper,L2TLBWrapper,GPT 新建,1.5.0,1.5.0,counterexample,blocked,3,18,0,0,2,3,5,0,A08、A07,X06,—,预取子模块重复发送见证已消失。父级 WFI 撤销与 BIST 无效编号应答仍复现。,l2tlbwrapper/reports/final_review.json
-llptw,LLPTW,沿用工程,1.4.0,1.5.0,counterexample,blocked,9,14,0,0,8,6,11,0,C06、C07、C08,C09,—,增加 SYNTHESIS 后时钟预检通过。候选仲裁依次发出 VPN 9 和 a，输出保持、冲刷及位图配置仍待处理。,llptw/reports/final_review.json
-pmp,PMP,GPT 新建,1.5.0,1.5.0,incomplete,blocked,2,13,0,0,0,1,18,11,—,—,—,原锁记录 11 条未决性质。TOR 掩码规则存在规格分歧，需确认 CSR 锁定与更新时序。未登记核验反例。,pmp/reports/final_review.json
-pmp_checker,PMPChecker,沿用工程,1.4.0,1.4.0,counterexample,blocked,4,13,0,0,2,10,18,0,C10,—,—,原始模式与掩码期望仍有分歧。应区分任意组合输入与正常 CSR 写入后可达的配置。,pmp_checker/reports/final_review.json
-ptw,PTW,GPT 新建,1.5.0,1.5.0,counterexample,blocked,4,13,2,0,6,31,3,21,N04、N05,X02,—,旁路 VPN 已从 0x10 改为 0x8。无效拍改变 PTE 时仍影响 PPN 和权限，保持数据后现象消失。,ptw/reports/final_review.json
-ptwcache,PtwCache,GPT 新建,1.5.0,1.5.0,counterexample,blocked,1,12,0,0,4,3,4,0,N06、N07、N08,X03,—,候选已屏蔽冲刷同拍的旧响应。入口握手、相邻事务重叠和事件计数仍需确认。,ptwcache/reports/final_review.json
-ptwfilter,PTWFilter,GPT 新建,1.5.0,1.5.0,counterexample,blocked,4,16,1,0,5,16,2,20,N01、N02,X04、X05,—,候选消除了旧回填及第九笔丢失。冲刷后迟到返回仍令计数从 0 变为 15，等待请求仍可被撤销。,ptwfilter/reports/final_review.json
-ptwfilter_entry,PTWFilterEntry,沿用工程,1.4.0,1.4.0,counterexample,blocked,2,9,1,0,5,4,9,0,C12、C13、C15,C11、C14,—,等待载荷被抢占、无匹配及冲刷后的 getGpa 仍需确认。双阶段模式与提示 ID 判据需改。,ptwfilter_entry/reports/final_review.json
-ptwrepeater,PTWRepeaterNB,沿用工程,1.4.0,1.4.0,counterexample,blocked,3,10,2,0,3,29,7,0,—,C16、C17、C18,—,清零拍暂停接收后，三组重试均仅转发一次。短复位四态 X 与旧事务能否重试仍需核实。,ptwrepeater/reports/final_review.json
-tlb,TLB,GPT 新建,1.5.0,1.5.0,counterexample,blocked,4,12,0,0,1,1,14,0,N09,—,—,全 ASID 冲刷清除全局项的见证在发布版复现。应区分指定 ASID 与全 ASID 的规则。,tlb/reports/final_review.json
-tlbfa,TLBFA,GPT 新建,1.5.0,1.5.0,counterexample,blocked,2,6,0,0,1,7,3,3,—,R01,—,候选在原热复位向量上将 hit/PPN 从 1/9 清至 0/0。其余变体和父级待验证。,tlbfa/reports/final_review.json
-wrapper,TlbStorageWrapper,沿用工程,1.4.0,1.4.0,incomplete,blocked,2,9,0,0,0,0,12,0,—,—,S03、S04,连续写 48 次只覆盖 24 路，空闲复位保留旧命中。子模块修正尚未在此顶层回放。,wrapper/reports/final_review.json
+﻿component,top,model_source,original_lock,review_lock,signoff,open,counterexample,review_ids,assertions
+bitmap,Bitmap,沿用工程,1.5.0,1.5.0,blocked,0,2,C01,bitmap/reports/assertions.csv
+bitmapcache,BitmapCache,沿用工程,1.5.0,1.5.0,blocked,0,0,,bitmapcache/reports/assertions.csv
+dtlb_load,TLB_1,沿用工程,1.4.0,1.4.0,blocked,0,0,,dtlb_load/reports/assertions.csv
+dtlb_prefetch,TLB_3,沿用工程,1.4.0,1.4.0,blocked,0,0,,dtlb_prefetch/reports/assertions.csv
+dtlb_store,TLB_2,沿用工程,1.4.0,1.4.0,blocked,0,1,C04,dtlb_store/reports/assertions.csv
+hptw,HPTW,GPT 新建,1.5.0,1.5.0,blocked,0,1,N03,hptw/reports/assertions.csv
+l2mq,L2TlbMissQueue,GPT 新建,1.5.0,1.5.0,blocked,1,0,,l2mq/reports/assertions.csv
+l2pf,L2TlbPrefetch,沿用工程,1.5.0,1.5.0,blocked,0,0,,l2pf/reports/assertions.csv
+l2tlb,L2TLB,GPT 新建,1.5.0,1.5.0,blocked,0,1,S05,l2tlb/reports/assertions.csv
+l2tlbwrapper,L2TLBWrapper,GPT 新建,1.5.0,1.5.0,blocked,0,1,A08,l2tlbwrapper/reports/assertions.csv
+llptw,LLPTW,沿用工程,1.4.0,1.5.0,blocked,0,6,C06 C07 C08,llptw/reports/assertions.csv
+pmp,PMP,GPT 新建,1.5.0,1.5.0,blocked,11,0,,pmp/reports/assertions.csv
+pmp_checker,PMPChecker,沿用工程,1.4.0,1.4.0,blocked,0,2,C10,pmp_checker/reports/assertions.csv
+ptw,PTW,GPT 新建,1.5.0,1.5.0,blocked,21,4,N04 N05,ptw/reports/assertions.csv
+ptwcache,PtwCache,GPT 新建,1.5.0,1.5.0,blocked,0,3,N06 N07 N08,ptwcache/reports/assertions.csv
+ptwfilter,PTWFilter,GPT 新建,1.5.0,1.5.0,blocked,19,3,N01 N02,ptwfilter/reports/assertions.csv
+ptwfilter_entry,PTWFilterEntry,沿用工程,1.4.0,1.4.0,blocked,0,3,C12 C13 C15,ptwfilter_entry/reports/assertions.csv
+ptwrepeater,PTWRepeaterNB,沿用工程,1.4.0,1.4.0,blocked,0,0,,ptwrepeater/reports/assertions.csv
+tlb,TLB,GPT 新建,1.5.0,1.5.0,blocked,0,1,N09,tlb/reports/assertions.csv
+tlbfa,TLBFA,GPT 新建,1.5.0,1.5.0,blocked,3,0,,tlbfa/reports/assertions.csv
+wrapper,TlbStorageWrapper,沿用工程,1.4.0,1.4.0,blocked,0,0,,wrapper/reports/assertions.csv

@@ -1,12 +1,10 @@
-# HPTW · 源码对照与修复复验
+# HPTW · 源码复核后保留的断言
 
-**PMP 地址不一致由 24/32 降至 0/32。背压期间 mask 拉高时，请求仍被撤销。**
-
-待处理 1 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，1 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -37,15 +35,7 @@ RTL [HPTW:222](sources/rtl/HPTW.sv#L222)-223,456 · Scala [PageTableWalker:1527]
 
 [记录 1](reports/replay/hptw/rtl/p0_goal_hold.txt) · [记录 2](reports/replay/hptw/candidate/p0_goal_hold.txt)
 
-### X01
-
-**CK-PMP-FAULT · 候选定向通过**
-
-允许路径地址不符由 24/32 降至 0/32。
-
-[记录 1](reports/focused.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 15 条已证、2 条反例、0 条未决、3 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `original`，其余检查组按名称单独保存。
 
@@ -55,12 +45,11 @@ RTL [HPTW:222](sources/rtl/HPTW.sv#L222)-223,456 · Scala [PageTableWalker:1527]
 |[stall](reports/stall/plan.md)|slice|Stall|[模型](model/stall/Model.lean) · [目标索引](evidence/stall/LeanGoals.lean)|[证明](evidence/stall/proofs/) · [结果](certificates/stall/result_proof.json) · [复查](reports/stall/native_recheck.txt)|
 |[timing](reports/timing/plan.md)|slice|Observe|[模型](model/timing/Model.lean) · [目标索引](evidence/timing/LeanGoals.lean)|[证明](evidence/timing/proofs/) · [结果](certificates/timing/result_proof.json) · [复查](reports/timing/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
 |stall|[p0_goal_hold](certificates/stall/result_proof.json)|[Lean](evidence/stall/proofs/aligned_hold.lean)|[N03 候选仍复现](#n03)|
-|timing|[p0_goal_pmp_address](certificates/timing/result_proof.json)|[Lean](evidence/timing/proofs/proof_pmp_address.lean)|[X01 候选定向通过](#x01)|
 
 ## 复查
 

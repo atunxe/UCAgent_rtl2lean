@@ -1,12 +1,34 @@
-# PTW · 源码对照与修复复验
+# PTW · 源码复核后保留的断言
 
-**旁路 VPN 已从 0x10 改为 0x8。无效拍改变 PTE 时仍影响 PPN 和权限，保持数据后现象消失。**
-
-待处理 2 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**21 条 open，4 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
+
+|检查组|未决断言|本次结果|
+|---|---|---|
+|transactions|[p1_goal_owner](sources/monitors/transactions/check_packed_walk.sv#L478)|模块触发，上层可达性待查，12 拍|
+|transactions|[p3_goal_entries](sources/monitors/transactions/check_packed_walk.sv#L482)|有界内未发现违反，5 拍|
+|transactions|[p5_goal_guest](sources/monitors/transactions/check_packed_walk.sv#L486)|模块触发，上层可达性待查，12 拍|
+|transactions|[p6_goal_lower](sources/monitors/transactions/check_packed_walk.sv#L488)|模块触发，上层可达性待查，12 拍|
+|transactions|[p7_goal_bitmap](sources/monitors/transactions/check_packed_walk.sv#L490)|模块触发，上层可达性待查，12 拍|
+|transactions|[p8_goal_denied](sources/monitors/transactions/check_packed_walk.sv#L492)|模块触发，上层可达性待查，12 拍|
+|transactions|[p10_goal_recover](sources/monitors/transactions/check_packed_walk.sv#L496)|有界内未发现违反，12 拍|
+|directed|[p1_goal_owner](sources/monitors/directed/check_directed.sv#L463)|模块触发，上层可达性待查，12 拍|
+|directed|[p3_goal_entries](sources/monitors/directed/check_directed.sv#L467)|有界内未发现违反，8 拍|
+|directed|[p5_goal_guest](sources/monitors/directed/check_directed.sv#L471)|模块触发，上层可达性待查，12 拍|
+|directed|[p6_goal_lower](sources/monitors/directed/check_directed.sv#L473)|模块触发，上层可达性待查，12 拍|
+|directed|[p7_goal_bitmap](sources/monitors/directed/check_directed.sv#L475)|模块触发，上层可达性待查，12 拍|
+|directed|[p8_goal_denied](sources/monitors/directed/check_directed.sv#L477)|模块触发，上层可达性待查，12 拍|
+|directed|[p10_goal_recover](sources/monitors/directed/check_directed.sv#L481)|有界内未发现违反，12 拍|
+|control|[p0_goal_owner](sources/monitors/control/check_packed.sv#L473)|模块触发，上层可达性待查，12 拍|
+|control|[p2_goal_entries](sources/monitors/control/check_packed.sv#L477)|有界内未发现违反，8 拍|
+|control|[p4_goal_guest](sources/monitors/control/check_packed.sv#L481)|模块触发，上层可达性待查，12 拍|
+|control|[p6_goal_lower](sources/monitors/control/check_packed.sv#L485)|模块触发，上层可达性待查，12 拍|
+|control|[p8_goal_bitmap](sources/monitors/control/check_packed.sv#L489)|模块触发，上层可达性待查，12 拍|
+|control|[p10_goal_denied](sources/monitors/control/check_packed.sv#L493)|模块触发，上层可达性待查，12 拍|
+|control|[p12_goal_recover](sources/monitors/control/check_packed.sv#L497)|有界内未发现违反，12 拍|
 
 ## 源码和回放
 
@@ -42,15 +64,7 @@ RTL [PTW:509](sources/rtl/PTW.sv#L509)-510,1622-1625 · Scala [PageTableWalker:1
 
 [记录 1](reports/replay/ptw/rtl/p9_goal_hold.txt) · [记录 2](reports/replay/ptw/candidate/p9_goal_hold.txt) · [记录 3](reports/replay/ptw/rtl/p9_goal_hold_hold_data.txt) · [记录 4](reports/replay/ptw/candidate/p9_goal_hold_hold_data.txt) · [记录 5](reports/pte_control.txt)
 
-### X02
-
-**CK-REFILL · 候选定向通过**
-
-旁路输出 VPN 从旧值 0x10 改为本笔 0x8。
-
-[记录 1](reports/replay/ptw/candidate/p2_goal_context.txt) · [记录 2](reports/pte_control.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 3 条已证、6 条反例、21 条未决、31 条覆盖见证和 2 条假设。候选回放没有改写这些证明。默认入口为 `interfaces`，其余检查组按名称单独保存。
 
@@ -61,14 +75,12 @@ RTL [PTW:509](sources/rtl/PTW.sv#L509)-510,1622-1625 · Scala [PageTableWalker:1
 |[directed](reports/directed/plan.md)|slice|Directed|[模型](model/directed/Model.lean) · [目标索引](evidence/directed/LeanGoals.lean)|[证明](evidence/directed/proofs/) · [结果](certificates/directed/result_proof.json) · [复查](reports/directed/native_recheck.txt)|
 |[control](reports/control/plan.md)|cone|Packed|[模型](model/control/Model.lean) · [目标索引](evidence/control/LeanGoals.lean)|[证明](evidence/control/proofs/) · [结果](certificates/control/result_proof.json) · [复查](reports/control/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
-|transactions|[p2_goal_context](certificates/transactions/result_proof.json)|[Lean](evidence/transactions/proofs/proof_goal_context.lean)|[X02 候选定向通过](#x02)|
 |transactions|[p4_goal_leaf](certificates/transactions/result_proof.json)|[Lean](evidence/transactions/proofs/proof_goal_leaf.lean)|[N04 候选仍复现](#n04)|
 |transactions|[p9_goal_hold](certificates/transactions/result_proof.json)|[Lean](evidence/transactions/proofs/proof_goal_hold.lean)|[N05 候选仍复现](#n05)|
-|directed|[p2_goal_context](certificates/directed/result_proof.json)|[Lean](evidence/directed/proofs/proof_goal_context.lean)|[X02 候选定向通过](#x02)|
 |directed|[p4_goal_leaf](certificates/directed/result_proof.json)|[Lean](evidence/directed/proofs/proof_goal_leaf.lean)|[N04 候选仍复现](#n04)|
 |directed|[p9_goal_hold](certificates/directed/result_proof.json)|[Lean](evidence/directed/proofs/proof_goal_hold.lean)|[N05 候选仍复现](#n05)|
 

@@ -1,12 +1,10 @@
-# BitmapCache · 源码对照与修复复验
+# BitmapCache · 源码复核后保留的断言
 
-**冲刷与回填同拍的旧命中由 1 次降至 0 次。MBIST 写入仍改变活跃行，退出协议待确认。**
-
-待处理 1 项，修复或判据处置 0 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，0 条反例。** 整模签核仍为 `blocked`。
 
 沿用工程 · 原建模模型未确认，初始规格锁 1.5.0。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -22,17 +20,7 @@
 python3 sources/replay/test/run.py "$(mktemp -d)"
 ```
 
-### A04
-
-**BitmapCache / MBIST · 候选仍复现**
-
-两版均在 t150 读到 0x88，MBIST 写入后 t161 同一活跃行命中 0x34。 BitmapCheck.scala 418–421 行接入 MBIST。阵列被测试写入后原行仍有效，是否允许直接返回功能模式取决于恢复协议。 明确测试模式是否要求破坏性写入后的失效、恢复或重建，增加退出流程检查。
-
-RTL [BitmapCache:794](sources/rtl/BitmapCache.sv#L794) MbistBitmapCache · Scala BitmapCheck.scala
-
-[记录 1](reports/replay/bitmapcache/original/trace.txt) · [记录 2](reports/replay/bitmapcache/candidate/trace.txt) · [记录 3](reports/bitmap_refill.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 8 条已证、0 条反例、0 条未决、0 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `control`，其余检查组按名称单独保存。
 

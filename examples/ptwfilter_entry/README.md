@@ -1,12 +1,10 @@
-# PTWFilterEntry · 源码对照与修复复验
+# PTWFilterEntry · 源码复核后保留的断言
 
-**等待载荷被抢占、无匹配及冲刷后的 getGpa 仍需确认。双阶段模式与提示 ID 判据需改。**
-
-待处理 3 项，修复或判据处置 2 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，3 条反例。** 整模签核仍为 `blocked`。
 
 沿用工程 · 原建模模型未确认，初始规格锁 1.4.0。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -52,27 +50,7 @@ RTL [PTWFilterEntry:1811](sources/rtl/PTWFilterEntry.sv#L1811),3137–3138 · Sc
 
 [记录 1](reports/replay/entry/original/4.txt) · [记录 2](reports/replay/entry/candidate/4.txt) · [记录 3](reports/replay/mode/original/trace.txt) · [记录 4](reports/replay/mode/candidate/trace.txt)
 
-### C11
-
-**CK-ACCEPT · 判据待改**
-
-请求 VPN=1、返回 VPN=0，S1 页级 1、S2 页级 0。模式 01 仅检查 S1，下一拍无请求。双阶段 11 下下一拍 VPN=1 有效。 修正模式表，恢复对合法 11 的 normal 和 fast 激励，重新生成断言。
-
-RTL [PTWFilterEntry:1811](sources/rtl/PTWFilterEntry.sv#L1811)–1815,3125 · Scala MMUConst.scala \| MMUBundle.scala \| Repeater.scala
-
-[记录 1](reports/replay/entry/original/2.txt) · [记录 2](reports/replay/entry/candidate/2.txt) · [记录 3](reports/replay/mode/original/trace.txt) · [记录 4](reports/replay/mode/candidate/trace.txt)
-
-### C14
-
-**CK-HINT · 判据待改**
-
-模式 01 时 full=1，已被返回覆盖。模式 11 时 full=0，空表分配 ID 3，已有旧请求时分配 ID 2。 检查器需结合模式、页级和槽占用计算 full 和 ID，补齐双阶段向量。
-
-RTL [PTWFilterEntry:3129](sources/rtl/PTWFilterEntry.sv#L3129) · Scala MMUConst.scala \| MMUBundle.scala \| Repeater.scala
-
-[记录 1](reports/replay/entry/original/3.txt) · [记录 2](reports/replay/entry/candidate/3.txt) · [记录 3](reports/replay/mode/original/trace.txt) · [记录 4](reports/replay/mode/candidate/trace.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 9 条已证、5 条反例、0 条未决、4 条覆盖见证和 1 条假设。候选回放没有改写这些证明。默认入口为 `original`，其余检查组按名称单独保存。
 
@@ -81,14 +59,12 @@ RTL [PTWFilterEntry:3129](sources/rtl/PTWFilterEntry.sv#L3129) · Scala MMUConst
 |[original](reports/original/plan.md)|full|PTWFilterEntry|[模型](model/Model.lean) · [自定义目标](evidence/LeanGoals.lean)|[证明](evidence/proofs/) · [结果](certificates/original/result_proof.json) · [复查](reports/original/native_recheck.txt)|
 |[monitor](reports/monitor/plan.md)|slice|EntryCheck|[模型](model/monitor/Model.lean) · [目标索引](evidence/monitor/LeanGoals.lean)|[证明](evidence/monitor/proofs/) · [结果](certificates/monitor/result_proof.json) · [复查](reports/monitor/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
 |monitor|[p1_goal_stall_hold](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_goal_stall_hold.lean)|[C12 候选仍复现](#c12)|
 |monitor|[p2_goal_gpa_needs_hit](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_goal_gpa_needs_hit.lean)|[C13 候选仍复现](#c13)|
-|monitor|[p3_goal_fine_page_accept](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_goal_fine_page_accept.lean)|[C11 判据待改](#c11)|
-|monitor|[p4_goal_fine_page_hint](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_goal_fine_page_hint.lean)|[C14 判据待改](#c14)|
 |monitor|[p5_goal_no_stale_completion](certificates/monitor/result_proof.json)|[Lean](evidence/monitor/proofs/proof_goal_no_stale_completion.lean)|[C15 候选仍复现](#c15)|
 
 ## 复查

@@ -1,0 +1,3 @@
+PMP/PMA output wiring and packing checked for 64 entries
+L2MQ 6401 cycles, max pointer 39 mismatches 0
+PMP 7168 cycles x 64 entries, mismatches 0

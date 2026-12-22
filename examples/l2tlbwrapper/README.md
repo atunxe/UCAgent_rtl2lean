@@ -1,12 +1,10 @@
-# L2TLBWrapper · 源码对照与修复复验
+# L2TLBWrapper · 源码复核后保留的断言
 
-**预取子模块重复发送见证已消失。父级 WFI 撤销与 BIST 无效编号应答仍复现。**
-
-待处理 2 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，1 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -14,7 +12,7 @@ GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流
 
 [候选修改](sources/changes/)按实验分开保存。各项结论只适用于对应的输入、监视器和修改范围。
 
-建模外层进程遇到目录权限错误。保留下来的 audit.lock.json 经独立复验得到 2 条反例。两条 wrapper_a 轨迹均解析到 0 个样本，退出码 3，不能用于判定通过。X06 单独修改预取子模块，父级回放使用另一组替换文件。
+建模外层进程遇到目录权限错误。保留下来的 audit.lock.json 经独立复验得到 2 条反例。两条 wrapper_a 轨迹均解析到 0 个样本，退出码 3，不能用于判定通过。父级回放使用独立替换文件。
 
 [测试台](sources/replay/test/run.py) · [输入与替换文件](sources/replay/src/) · [逐拍记录](reports/replay/) · [回放比对](reports/replay_comparison.csv)
 
@@ -37,25 +35,7 @@ RTL L2TLBWrapper [L2TLB:3079](sources/rtl/L2TLB.sv#L3079)–3080,19758 · Scala 
 
 [记录 1](reports/replay/wrapper/original/strict.txt) · [记录 2](reports/replay/wrapper/candidate/strict.txt) · [记录 3](reports/replay/wrapper/original/withdraw.txt) · [记录 4](reports/replay/wrapper/candidate/withdraw.txt)
 
-### A07
-
-**L2TLBWrapper / BIST · 候选仍复现**
-
-无效阵列编号为 0 时，三个通道分别请求，原版和候选版均在 t13 出现对应 ack，触发严格断言。该轨迹只能确认通道应答。 三个 Mbist 管线的 ack 是通道级观测值，需另核对宏选择和写使能。原用例仅观察到通道应答。 确认 ack 表示通道接收还是选中宏应答，单独验证未选中宏写使能。
-
-RTL L2TLBWrapper [MbistBitmapCache:199](sources/rtl/MbistBitmapCache.sv#L199) [MbistPipePtwL0:375](sources/rtl/MbistPipePtwL0.sv#L375) [MbistPipePtwL1:167](sources/rtl/MbistPipePtwL1.sv#L167) · Scala L2TLB.scala
-
-[记录 1](reports/replay/wrapper/original/invalid0.txt) · [记录 2](reports/replay/wrapper/candidate/invalid0.txt) · [记录 3](reports/replay/wrapper/original/invalid1.txt) · [记录 4](reports/replay/wrapper/candidate/invalid1.txt) · [记录 5](reports/replay/wrapper/original/invalid2.txt) · [记录 6](reports/replay/wrapper/candidate/invalid2.txt)
-
-### X06
-
-**CK-PREFETCH-HISTORY · 子模块候选通过**
-
-相同下一行重复发送由 8/8 降至 0/8。仍需父级连续输入验证。
-
-[记录 1](reports/focused.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 5 条已证、2 条反例、0 条未决、3 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `control`，其余检查组按名称单独保存。
 
@@ -65,12 +45,11 @@ RTL L2TLBWrapper [MbistBitmapCache:199](sources/rtl/MbistBitmapCache.sv#L199) [M
 |[pipeline](reports/pipeline/plan.md)|slice|Pipeline|[模型](model/pipeline/Model.lean) · [自定义目标](evidence/pipeline/LeanGoals.lean)|[证明](evidence/pipeline/proofs/) · [结果](certificates/pipeline/result_proof.json) · [复查](reports/pipeline/native_recheck.txt)|
 |[prefetch](reports/prefetch/plan.md)|slice|Prefetch|[模型](model/prefetch/Model.lean) · [目标索引](evidence/prefetch/LeanGoals.lean)|[证明](evidence/prefetch/proofs/) · [结果](certificates/prefetch/result_proof.json) · [复查](reports/prefetch/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
 |control|[p4_goal_hold](certificates/control/result_proof.json)|[Lean](evidence/proofs/proof_hold.lean)|[A08 候选仍复现](#a08)|
-|prefetch|[p0_goal_unique](certificates/prefetch/result_proof.json)|[Lean](evidence/prefetch/proofs/proof_unique.lean)|[X06 子模块候选通过](#x06)|
 
 ## 复查
 

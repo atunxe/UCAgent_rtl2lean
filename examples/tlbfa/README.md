@@ -1,12 +1,16 @@
-# TLBFA · 源码对照与修复复验
+# TLBFA · 源码复核后保留的断言
 
-**候选在原热复位向量上将 hit/PPN 从 1/9 清至 0/0。其余变体和父级待验证。**
-
-待处理 0 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**3 条 open，0 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
+
+|检查组|未决断言|本次结果|
+|---|---|---|
+|transactions|[p1_goal_result](sources/monitors/transactions/top.sv#L152)|有界内未发现违反，4 拍|
+|transactions|[p2_goal_write](sources/monitors/transactions/top.sv#L154)|有界内未发现违反，4 拍|
+|transactions|[p3_goal_clear](sources/monitors/transactions/top.sv#L156)|有界内未发现违反，6 拍|
 
 ## 源码和回放
 
@@ -22,15 +26,7 @@ GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流
 python3 sources/replay/test/run.py "$(mktemp -d)"
 ```
 
-### R01
-
-**CK-RESET · 候选定向通过**
-
-重放原见证，t4 热复位时 hit/PPN 由 1/9 变为 0/0。未外推至所有变体。
-
-[记录 1](reports/replay/tlbfa/candidate/p0_goal_reset.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 3 条已证、1 条反例、3 条未决、7 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `vectors`，其余检查组按名称单独保存。
 
@@ -38,12 +34,6 @@ python3 sources/replay/test/run.py "$(mktemp -d)"
 |---|---|---|---|---|
 |[transactions](reports/transactions/plan.md)|slice|Check|[模型](model/transactions/Model.lean) · [目标索引](evidence/transactions/LeanGoals.lean)|[证明](evidence/transactions/proofs/) · [结果](certificates/transactions/result_proof.json) · [复查](reports/transactions/native_recheck.txt)|
 |[vectors](reports/vectors/plan.md)|full|TLBFA|[模型](model/Model.lean) · [自定义目标](evidence/LeanGoals.lean)|[证明](evidence/proofs/) · [结果](certificates/vectors/result_proof.json) · [复查](reports/vectors/native_recheck.txt)|
-
-### 原反例与复验的对应关系
-
-|检查组|性质|原反例见证|复核条目|
-|---|---|---|---|
-|transactions|[p0_goal_reset](certificates/transactions/result_proof.json)|[Lean](evidence/transactions/proofs/proof_p0_goal_reset.lean)|[R01 候选定向通过](#r01)|
 
 ## 复查
 

@@ -1,12 +1,14 @@
-# L2TlbMissQueue · 源码对照与修复复验
+# L2TlbMissQueue · 源码复核后保留的断言
 
-**未发现已核验反例。深度 40 的队列仍需证明地址 40–63 不可达、任意历史下的 FIFO 顺序及单次消费。**
-
-待处理 0 项，修复或判据处置 0 项，关联观察 0 项。整模签核仍为 `blocked`。
+**1 条 open，0 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
+
+|检查组|未决断言|本次结果|
+|---|---|---|
+|data|[lean_goal_all_histories](evidence/data/LeanGoals.lean#L52)|逐拍对照无差异，6401 拍|
 
 ## 源码和回放
 
@@ -14,7 +16,7 @@ GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流
 
 [原顶层转换诊断](reports/conversion.txt)记录了未定义位独立性检查失败。
 
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 9 条已证、0 条反例、1 条未决、1 条覆盖见证和 1 条假设。候选回放没有改写这些证明。默认入口为 `boundary`，其余检查组按名称单独保存。
 

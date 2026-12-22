@@ -1,12 +1,10 @@
-# TLB · 源码对照与修复复验
+# TLB · 源码复核后保留的断言
 
-**全 ASID 冲刷清除全局项的见证在发布版复现。应区分指定 ASID 与全 ASID 的规则。**
-
-待处理 1 项，修复或判据处置 0 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，1 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -30,7 +28,7 @@ RTL [TLBFA:4879](sources/rtl/TLBFA.sv#L4879)-4884,7487 · Scala [Fence:70](sourc
 
 [记录 1](reports/replay/tlb/rtl/p0_goal_global.txt) · [记录 2](reports/replay/tlb/rtl/no_hfence.txt)
 
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 14 条已证、1 条反例、0 条未决、1 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `full`，其余检查组按名称单独保存。
 
@@ -41,7 +39,7 @@ RTL [TLBFA:4879](sources/rtl/TLBFA.sv#L4879)-4884,7487 · Scala [Fence:70](sourc
 |[access](reports/access/plan.md)|slice|TlbAccessCheck|[模型](model/access/Model.lean) · [自定义目标](evidence/access/LeanGoals.lean)|[证明](evidence/access/proofs/) · [结果](certificates/access/result_proof.json) · [复查](reports/access/native_recheck.txt)|
 |[prepare](reports/prepare/plan.md)|slice|TlbRequestPrepare|[模型](model/prepare/Model.lean) · [自定义目标](evidence/prepare/LeanGoals.lean)|[证明](evidence/prepare/proofs/) · [结果](certificates/prepare/result_proof.json) · [复查](reports/prepare/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|

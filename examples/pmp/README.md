@@ -1,18 +1,30 @@
-# PMP · 源码对照与修复复验
+# PMP · 源码复核后保留的断言
 
-**原锁记录 11 条未决性质。TOR 掩码规则存在规格分歧，需确认 CSR 锁定与更新时序。未登记核验反例。**
-
-待处理 0 项，修复或判据处置 0 项，关联观察 0 项。整模签核仍为 `blocked`。
+**11 条 open，0 条反例。** 整模签核仍为 `blocked`。
 
 GPT 新建 · openai/gpt-6.3-astra，运行 20261221-194438-29neofac。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
+
+|检查组|未决断言|本次结果|
+|---|---|---|
+|packed|[lean_goal_csr_capture_all](evidence/LeanGoals.lean#L466)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_output_map_all](evidence/LeanGoals.lean#L472)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_no_effect_all](evidence/LeanGoals.lean#L478)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_reset_all](evidence/LeanGoals.lean#L484)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pmp_lock_all](evidence/LeanGoals.lean#L490)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pmp_cfg_all](evidence/LeanGoals.lean#L496)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pmp_addr_all](evidence/LeanGoals.lean#L502)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pmp_mask_all](evidence/LeanGoals.lean#L508)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pma_cfg_all](evidence/LeanGoals.lean#L514)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pma_addr_all](evidence/LeanGoals.lean#L520)|逐拍对照无差异，7168 拍|
+|packed|[lean_goal_pma_mask_all](evidence/LeanGoals.lean#L526)|逐拍对照无差异，7168 拍|
 
 ## 源码和回放
 
 [发布 RTL](sources/rtl/PMP.sv) · [PMP.scala](sources/scala/PMP.scala) · [许可证](sources/LICENSE-MulanPSL2.txt)
 
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 18 条已证、0 条反例、11 条未决、1 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `packed`，其余检查组按名称单独保存。
 

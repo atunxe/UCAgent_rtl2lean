@@ -1,12 +1,10 @@
-# LLPTW · 源码对照与修复复验
+# LLPTW · 源码复核后保留的断言
 
-**增加 SYNTHESIS 后时钟预检通过。候选仲裁依次发出 VPN 9 和 a，输出保持、冲刷及位图配置仍待处理。**
-
-待处理 3 项，修复或判据处置 1 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，6 条反例。** 整模签核仍为 `blocked`。
 
 沿用工程 · 原建模模型未确认，初始规格锁 1.4.0。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -54,15 +52,7 @@ RTL [LLPTW:4489](sources/rtl/LLPTW.sv#L4489) · Scala PageTableWalker.scala
 
 [记录 1](reports/replay/llptw/original/trace.txt) · [记录 2](reports/replay/llptw/candidate/trace.txt)
 
-### C09
-
-**CK-CACHE · 候选定向通过**
-
-多槽不再合并为错误 VPN，顺序发出 9 和 a。
-
-[记录 1](reports/related/llptw-summary.txt)
-
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 11 条已证、8 条反例、0 条未决、6 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `dispatch`，其余检查组按名称单独保存。
 
@@ -78,16 +68,14 @@ RTL [LLPTW:4489](sources/rtl/LLPTW.sv#L4489) · Scala PageTableWalker.scala
 |[conflict](reports/conflict/plan.md)|slice|Slice|[模型](model/conflict/Model.lean) · [目标索引](evidence/conflict/LeanGoals.lean)|[证明](evidence/conflict/proofs/) · [结果](certificates/conflict/result_proof.json) · [复查](reports/conflict/native_recheck.txt)|
 |[observed](reports/observed/plan.md)|slice|Slice|[模型](model/observed/Model.lean) · [目标索引](evidence/observed/LeanGoals.lean)|[证明](evidence/observed/proofs/) · [结果](certificates/observed/result_proof.json) · [复查](reports/observed/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
 |conflict|[p0_goal_stable_id](certificates/conflict/result_proof.json)|[Lean](evidence/conflict/proofs/proof_p0_goal_stable_id.lean)|[C06 候选仍复现](#c06)|
-|conflict|[p1_goal_stable_cache](certificates/conflict/result_proof.json)|[Lean](evidence/conflict/proofs/proof_p1_goal_stable_cache.lean)|[C09 候选定向通过](#c09)|
 |conflict|[p2_goal_immediate](certificates/conflict/result_proof.json)|[Lean](evidence/conflict/proofs/proof_p2_goal_immediate.lean)|[C07 候选仍复现](#c07)|
 |conflict|[p3_goal_live](certificates/conflict/result_proof.json)|[Lean](evidence/conflict/proofs/proof_p3_goal_live.lean)|[C08 候选仍复现](#c08)|
 |observed|[p0_goal_stable_id](certificates/observed/result_proof.json)|[Lean](evidence/observed/proofs/proof_p0_goal_stable_id.lean)|[C06 候选仍复现](#c06)|
-|observed|[p1_goal_stable_cache](certificates/observed/result_proof.json)|[Lean](evidence/observed/proofs/proof_p1_goal_stable_cache.lean)|[C09 候选定向通过](#c09)|
 |observed|[p2_goal_immediate](certificates/observed/result_proof.json)|[Lean](evidence/observed/proofs/proof_p2_goal_immediate.lean)|[C07 候选仍复现](#c07)|
 |observed|[p3_goal_live](certificates/observed/result_proof.json)|[Lean](evidence/observed/proofs/proof_p3_goal_live.lean)|[C08 候选仍复现](#c08)|
 

@@ -1,0 +1,13 @@
+cycle ok assume active fire io_resp_valid io_resp_ready io_llptw_valid io_llptw_ready io_mem_req_valid io_hptw_req_valid io_bitmap_req_valid io_req_bits_bitmapCheck_jmp_bitmap_check io_req_bits_stage1Hit io_req_bits_req_info_s2xlate io_refill_level io_hptw_resp_valid io_hptw_resp_bits_h_resp_gpf gfail io_resp_bits_h_resp_gpf io_bitmap_resp_valid io_bitmap_resp_ready cfseen io_resp_bits_resp_entry_0_cf deny io_resp_bits_resp_entry_0_af io_pmp_resp_ld io_pmp_resp_mmio dut.sent_to_pmp io_mem_resp_bits cancel io_hptw_req_ready io_bitmap_req_ready io_mem_req_ready io_mem_resp_valid dut.w_hptw_resp dut.w_last_hptw_resp dut.mem_addr_update io_hptw_resp_bits_h_resp_gaf
+0 1 1 0 1 0 1 0 0 0 0 0 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0000000000000001 1 0 0 0 0 1 1 0 1
+1 1 1 0 1 0 1 0 0 0 0 0 1 0 1 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0000000000000003 1 0 0 0 1 1 1 0 1
+2 1 1 0 1 0 1 0 0 0 0 0 1 0 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0000000000000000 1 0 0 0 1 1 1 0 1
+3 1 1 0 1 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0000000000000001 1 0 1 0 1 1 1 0 1
+4 1 1 0 1 0 0 0 0 0 0 0 1 0 2 2 0 0 0 0 1 0 0 0 0 0 0 0 0 0000000000000003 1 0 0 0 1 1 1 0 1
+5 1 1 0 1 0 1 0 0 0 0 0 1 0 3 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0000000000000001 0 0 0 0 0 1 1 0 1
+6 1 1 1 0 0 1 0 1 0 0 1 0 0 0 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0000000000000000 0 0 1 1 0 1 1 0 1
+7 1 1 1 0 1 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 0 0000000000000000 0 0 1 0 1 1 1 1 1
+8 1 1 0 1 0 1 0 1 0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 0 0000000000000000 0 0 1 0 0 1 1 0 1
+9 1 1 1 0 0 1 0 1 0 0 0 0 0 0 3 0 0 0 0 1 1 0 0 0 0 1 0 1 0000000000000003 0 0 1 1 0 1 1 0 1
+10 1 1 1 0 1 0 0 1 0 0 0 1 1 2 3 0 0 0 0 1 0 1 1 1 1 0 0 0 0000000000000003 0 0 0 0 0 1 1 1 1
+11 0 1 1 0 1 1 0 0 0 0 0 1 1 2 3 0 0 0 0 0 0 1 0 1 1 0 0 0 0000000000000001 0 0 0 0 0 1 1 1 1

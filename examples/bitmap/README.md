@@ -1,12 +1,10 @@
-# Bitmap · 源码对照与修复复验
+# Bitmap · 源码复核后保留的断言
 
-**唤醒受阻时 valid 撤销或载荷变化。需明确等待期间是否锁定选中槽，并核对消费次数。**
-
-待处理 1 项，修复或判据处置 0 项，关联观察 0 项。整模签核仍为 `blocked`。
+**0 条 open，2 条反例。** 整模签核仍为 `blocked`。
 
 沿用工程 · 原建模模型未确认，初始规格锁 1.5.0。工作流 1.5.0，原生工具 0.1.0+4b138ea。
 
-[复验结论 JSON](reports/final_review.json) · [断言及证明](reports/assertions.csv) · [全部性质](reports/properties.csv) · [规格检查项](reports/module_report_zh.md) · [包索引](bundle.json)
+[本组件剩余断言](reports/assertions.csv) · [源码检查方法](../source_check/README.md) · [原锁全部性质](reports/properties.csv) · [历史复核记录](reports/final_review.json) · [包索引](bundle.json)
 
 ## 源码和回放
 
@@ -30,7 +28,7 @@ RTL [Bitmap:600](sources/rtl/Bitmap.sv#L600),2924,2934 · Scala BitmapCheck.scal
 
 [记录 1](reports/replay/bitmap/original/0.txt) · [记录 2](reports/replay/bitmap/original/1.txt)
 
-## 锁定模型与证明
+## 原锁模型与证明归档
 
 发布版原生结果为 18 条已证、2 条反例、0 条未决、1 条覆盖见证和 0 条假设。候选回放没有改写这些证明。默认入口为 `original`，其余检查组按名称单独保存。
 
@@ -40,7 +38,7 @@ RTL [Bitmap:600](sources/rtl/Bitmap.sv#L600),2924,2934 · Scala BitmapCheck.scal
 |[selection](reports/selection/plan.md)|slice|BitmapSelect|[模型](model/selection/Model.lean) · [自定义目标](evidence/selection/LeanGoals.lean)|[证明](evidence/selection/proofs/) · [结果](certificates/selection/result_proof.json) · [复查](reports/selection/native_recheck.txt)|
 |[monitor](reports/monitor/plan.md)|slice|BitmapMonitor|[模型](model/monitor/Model.lean) · [目标索引](evidence/monitor/LeanGoals.lean)|[证明](evidence/monitor/proofs/) · [结果](certificates/monitor/result_proof.json) · [复查](reports/monitor/native_recheck.txt)|
 
-### 原反例与复验的对应关系
+### 保留反例与原锁见证
 
 |检查组|性质|原反例见证|复核条目|
 |---|---|---|---|
