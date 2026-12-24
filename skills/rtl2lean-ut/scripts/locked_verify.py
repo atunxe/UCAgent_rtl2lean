@@ -1,7 +1,7 @@
 """Repeat a Lean verification against a recorded RTL and model contract."""
 
 import argparse
-import hashlib
+import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -11,20 +11,17 @@ import sys
 import tomllib
 
 import rtl2lean
+from native_release import NATIVE_VERSION, SOURCE, TOOLCHAIN, sha, validate_release
 
 NATIVE_ROOT = Path(rtl2lean.__file__).resolve().parent
 SCRIPTS = NATIVE_ROOT / "resources/skills/rtl2lean-ut/scripts"
 sys.path.insert(0, str(SCRIPTS))
-import checkpoints as ck
-import ut
+# Load the helpers from the selected distribution, even when a skill is assembled locally.
+ck = importlib.import_module("checkpoints")
+ut = importlib.import_module("ut")
 
-VERSION = "1.5.0"
+VERSION = "1.5.2"
 INCLUDE = re.compile(r"\x60include\b\s*(?:\"([^\"\r\n]+)\")?")
-
-
-def sha(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def read(path):
@@ -74,11 +71,25 @@ def dep_files(sources, includes):
     return result
 
 
+def native_release(native):
+    if importlib.metadata.version("rtl2lean") != NATIVE_VERSION:
+        raise ValueError(f"expected rtl2lean {NATIVE_VERSION} in the selected Python environment")
+    return validate_release(native.parent.parent, NATIVE_ROOT)
+
+
+def check_toolchain(project, manifest):
+    selected = (project / "lean-toolchain").read_text().strip()
+    if selected != TOOLCHAIN or manifest["tools"]["lean"] != TOOLCHAIN:
+        raise ValueError(f"model requires {selected}, expected {TOOLCHAIN}. "
+                         "Use the original workflow for archived runs, or run migrate-model in a new directory.")
+
+
 def model_snapshot(project, plan, native):
     manifest_path = project / "manifest.json"
     manifest = read(manifest_path)
     if manifest["version"] != 1:
         raise ValueError("unsupported generated model manifest version")
+    check_toolchain(project, manifest)
     replay = manifest["rtl_replay"]
     root = Path(manifest["source_root"])
     sources = [root / p for p in replay["sources"]]
@@ -113,15 +124,19 @@ def model_snapshot(project, plan, native):
         if Path(name).name != name:
             raise ValueError(f"invalid model filename {name!r}")
     native_dist = native.parent.parent
-    release = read(native_dist / "packages/rtl2lean-release.json")
-    if release["source"] != "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40":
-        raise ValueError("unexpected rtl2lean native release")
+    release = native_release(native)
+    if version([native, "--version"]) != "rtl2lean " + NATIVE_VERSION:
+        raise ValueError("unexpected rtl2lean command on PATH")
     pkg_files = list(NATIVE_ROOT.rglob("*.so"))
+    pkg_files.extend((NATIVE_ROOT / "_pdr").rglob("*.py"))
     pkg_files.extend(SCRIPTS / n for n in ("ut.py", "checkpoints.py"))
     # Pin the installed package files that provide the executable as well as its release metadata.
     pkg_files.extend(p for p in NATIVE_ROOT.iterdir() if p.is_file() and p.name != "py.typed")
     lake = os.environ.get("LAKE", "lake")
     yosys = os.environ.get("YOSYS", "yosys")
+    lean = version([lake, "env", "lean", "--version"], cwd=project)
+    if not lean.startswith("Lean (version 4.36.0,"):
+        raise ValueError(f"expected Lean 4.36.0, found {lean}")
     return {
         "schema": 1,
         "workflow_version": VERSION,
@@ -136,27 +151,32 @@ def model_snapshot(project, plan, native):
         "model_sha256": {n: sha(local_file(project / n)) for n in model_files},
         "tools_at_conversion": manifest["tools"],
         "tools_at_lock": {
-            "native": version([native, "--version"]),
+            "native": "rtl2lean " + NATIVE_VERSION,
+            "native_cli_sha256": sha(native_dist / ".venv/bin/rtl2lean"),
             "native_source": release["source"],
             "native_launcher_sha256": sha(native),
             "native_start_sha256": sha(native_dist / "start.sh"),
             "release_sha256": sha(native_dist / "packages/rtl2lean-release.json"),
             "native_package_sha256": {str(p.relative_to(NATIVE_ROOT)): sha(p)
                                       for p in sorted(set(pkg_files))},
-            "lean": version([lake, "env", "lean", "--version"], cwd=project),
+            "lean": lean,
             "yosys": version([yosys, "-V"]),
         },
     }
 
 
 def require_fixed(expected, actual):
-    changed = [k for k in sorted(expected.keys() | actual.keys()) if expected.get(k) != actual.get(k)]
+    def differences(left, right):
+        return sorted((left.keys() ^ right.keys()) |
+                      {k for k in left.keys() & right.keys() if left[k] != right[k]})
+
+    changed = differences(expected, actual)
     if changed:
         details = []
         for key in changed:
             left, right = expected.get(key), actual.get(key)
             if isinstance(left, dict) and isinstance(right, dict):
-                diff = [x for x in sorted(left.keys() | right.keys()) if left.get(x) != right.get(x)]
+                diff = differences(left, right)
                 details.append(f"{key} ({', '.join(diff)})")
             else:
                 details.append(key)
@@ -168,14 +188,14 @@ def checked_paths(args):
 
 
 def check_snapshot(expected, actual):
-    # Previous schema-1 locks differ only in the workflow version.
-    if expected.get("workflow_version") in ("1.2.0", "1.3.0", "1.4.0") and expected.get("schema") == 1:
+    # Normalize only the schema-1 workflow tag. Native and model hashes must still match.
+    if expected.get("workflow_version") in ("1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.5.1") and expected.get("schema") == 1:
         expected = dict(expected, workflow_version=VERSION)
     require_fixed(expected, actual)
 
 
 def workflow_result(report, outcome, code, output, detail=None):
-    result = {"workflow_version": VERSION, "outcome": outcome, "exit_code": code,
+    result = {"workflow_version": VERSION, "native_source": SOURCE, "outcome": outcome, "exit_code": code,
               "scope": "local_plan", "module_signoff": "not_evaluated",
               "native_exit_code": report["exit_code"] if report else None,
               "native_summary": report["summary"] if report else None}
@@ -184,6 +204,33 @@ def workflow_result(report, outcome, code, output, detail=None):
     ut.write_json(output / "workflow_result.json", result)
     print(f"local plan only · {outcome} (exit {code}) · {output}", file=sys.stderr if code == 2 else sys.stdout)
     return code
+
+
+def proof_inputs(project, inventory, snapshot):
+    """3617499 automatically loads LeanGoals.lean from the converted model."""
+    declaration = project / "LeanGoals.lean"
+    expected = snapshot["model_sha256"].get(declaration.name)
+    proofs = []
+    for entry in inventory:
+        path = Path(entry["file"])
+        if path.name == declaration.name:
+            if (entry["property_id"] is not None or not expected
+                    or sha(path) != expected or sha(declaration) != expected):
+                raise ValueError("LeanGoals.lean must be a non-proof declaration identical to the locked model")
+        else:
+            proofs.append(entry)
+    if not proofs:
+        raise ValueError("inventory has no proof files other than the goal definitions")
+    return proofs, declaration if expected else None
+
+
+def evidence_snapshot(path, inventory, project, snapshot):
+    proofs, declaration = proof_inputs(project, inventory, snapshot)
+    files = {e["file"]: sha(Path(e["file"])) for e in proofs}
+    if declaration:
+        files[str(declaration)] = sha(declaration)
+    return {"inventory": sha(path), "proofs": files,
+            "listed_inputs": {e["file"]: sha(Path(e["file"])) for e in inventory}}
 
 
 def verify(args, native):
@@ -207,22 +254,21 @@ def verify(args, native):
             inventory = ut.read_inventory(args.inventory.resolve(strict=True), contract["properties"])
             if not inventory:
                 raise ValueError("the Lean evidence inventory is empty")
-            evidence = {"inventory": sha(args.inventory),
-                        "proofs": {e["file"]: sha(Path(e["file"])) for e in inventory}}
+            proof_files, _ = proof_inputs(project, inventory, before)
+            evidence = evidence_snapshot(args.inventory, inventory, project, before)
             ut.write_json(output / "evidence_sha256.json", evidence)
             state = "verification_error"
             cmd = ["prove", str(project), "--summary-only", "--verbose",
                    "--json", "-", "--no-search", "--timeout", str(args.timeout)]
             if not args.use_cache:
                 cmd.append("--no-cache")
-            for entry in inventory:
+            for entry in proof_files:
                 cmd.extend(["--proof", entry["file"]])
             report = ut.invoke([str(native)], cmd, log, output / "result_proof.json", sys.stdout)
         state = "input_lock_failed"
         require_fixed(before, model_snapshot(project, plan, native))
         state = "evidence_changed"
-        require_fixed(evidence, {"inventory": sha(args.inventory),
-                                 "proofs": {e["file"]: sha(Path(e["file"])) for e in inventory}})
+        require_fixed(evidence, evidence_snapshot(args.inventory, inventory, project, before))
         state = "verification_error"
         ut.check_project(contract, report)
         from workflow_audit import audit, render, summarize
@@ -254,9 +300,15 @@ def verify(args, native):
 
 
 def main(native, argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, epilog="Other commands: native (pinned rtl2lean); example, doctor, verify, report (legacy workflow).")
+    parser = argparse.ArgumentParser(prog="rtl2lean-locked", description=__doc__,
+        epilog="Also: demo (full + slice), --check (dependencies), native <command>, "
+               "doctor, example, verify and report (separate 1.5.2 installation).")
+    try:
+        native_release(native)
+    except (OSError, ValueError, KeyError, TypeError, importlib.metadata.PackageNotFoundError) as error:
+        parser.error(str(error))
     parser.add_argument("--version", action="version",
-                        version=f"rtl2lean-workflow {VERSION} (native rtl2lean 0.1.0+4b138ea)")
+                        version=f"rtl2lean-workflow {VERSION} (native rtl2lean {NATIVE_VERSION}, Lean 4.36.0)")
     sub = parser.add_subparsers(dest="command", required=True)
     for name, help_text in (
         ("lock-model", "record RTL paths, conversion settings, tool versions, and Lean model hashes"),
@@ -278,6 +330,8 @@ def main(native, argv=None):
     p.add_argument("--signal", required=True, action="append", help="exact RTL register alias, or alias[bit]")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--timeout", type=int, default=300)
+    from migrate import add_command
+    add_command(sub)
     from spec_audit import add_commands
     add_commands(sub)
     from report_html import add_arguments, run_report
@@ -295,6 +349,7 @@ def main(native, argv=None):
         if args.command == "verify-locked":
             return verify(args, native)
         if args.command == "register-bridge":
+            check_toolchain(args.model, read(args.model / "manifest.json"))
             from register_bridge import build
             return build(args)
         snapshot = model_snapshot(*checked_paths(args), native)
