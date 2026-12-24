@@ -143,6 +143,11 @@ def render(folder, out, notes_path=None):
         path = resolve_input(path)
         if not (locked or path.is_relative_to(root)) or not path.is_file():
             return ""
+        # WSL files and Windows drives have different roots in Windows browsers.
+        distro = os.environ.get("WSL_DISTRO_NAME", "")
+        if distro and re.match(r"^/mnt/[a-z]/", out.as_posix()) and not re.match(r"^/mnt/[a-z]/", path.as_posix()):
+            url = "file://wsl.localhost/" + quote(distro, safe="") + quote(path.as_posix())
+            return f'<a href="{url}" target="_blank" rel="noopener">{esc(label)} ↗</a>'
         if path.drive != out.drive:
             return f'<a href="{esc(path.as_uri())}" target="_blank" rel="noopener">{esc(label)} ↗</a>'
         url = quote(os.path.relpath(path, out.parent).replace(os.sep, "/"))
@@ -232,7 +237,7 @@ def render(folder, out, notes_path=None):
         add(f'<p>仿真复核　{esc(sim["profile"])} · 退出码 {esc(sim["exit_code"])} · '
             f'异常拍 {esc(sim["cycles"])}　{link(folder / sim["report"], "记录")}</p>')
 
-    add(f"""<section id="props"><h2>Lean 性质 <small>点击条目查看断言和证据</small></h2>
+    add("""<section id="props"><h2>Lean 性质 <small>点击条目查看断言和证据</small></h2>
 <div class="tools"><input id="q" type="search" placeholder="查找 CK、性质名、信号或定理" aria-label="搜索性质">""")
     for control, label, values in [("status", "状态", dict.fromkeys(p["status"] for p in items.values())),
                                    ("batch", "批次", batches)]:

@@ -309,8 +309,8 @@ def render(result):
 
 
 def check_spec_lock(data, current):
-    # 1.5 adds presentation only. Keep the original lock and compare every other field.
-    if data.get("schema") == 1 and data.get("workflow_version") == "1.4.0":
+    # Compare all schema-1 fields, including the hashes of the batch locks.
+    if data.get("schema") == 1 and data.get("workflow_version") in ("1.4.0", "1.5.0", "1.5.1"):
         data = dict(data, workflow_version=lv.VERSION)
     lv.require_fixed(data, current)
 
@@ -324,7 +324,7 @@ def write_results(out, result):
         export(out)
     except Exception as err:
         # Optional presentation must never mask a checked counterexample or an audit error.
-        print(f"HTML export failed: {err}. Retry with rtl2lean-workflow report-html {out!s}", file=sys.stderr)
+        print(f"HTML export failed: {err}. Retry with scripts/rtl2lean-locked report-html {out!s}", file=sys.stderr)
     return result["exit_code"]
 
 

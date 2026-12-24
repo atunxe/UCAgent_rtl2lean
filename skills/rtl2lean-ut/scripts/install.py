@@ -1,15 +1,15 @@
 """Assemble a local rtl2lean-ut skill with resources from the pinned native installation."""
 
 import argparse
-import json
 import os
 from pathlib import Path
 import shutil
 import tempfile
 
+from native_release import validate_release
+
 SOURCE = Path(__file__).resolve().parents[1]
-REVISION = "4b138ea04918f0b3741b63cc1b4ff2f4e0cc6e40"
-DEFAULT_ROOT = Path.home() / "rtl2lean-20261217-4b138ea"
+DEFAULT_ROOT = Path.home() / "rtl2lean-20261224-3617499"
 
 
 def assemble(root: Path, parent: Path) -> Path:
@@ -18,22 +18,20 @@ def assemble(root: Path, parent: Path) -> Path:
         raise FileExistsError(f"Destination already exists: {target}")
     if SOURCE in target.parents:
         raise ValueError("Choose a destination outside the source skill directory")
-    release = root / "packages/rtl2lean-release.json"
-    if json.loads(release.read_text(encoding="utf-8")).get("source") != REVISION:
-        raise ValueError(f"Expected rtl2lean native revision {REVISION}")
     candidates = list((root / ".venv/lib").glob("python*/site-packages/rtl2lean/resources"))
     if len(candidates) != 1:
         raise ValueError(f"Expected one installed rtl2lean resource directory under {root}")
     resources = candidates[0]
+    validate_release(root, resources.parent)
     native = resources / "skills/rtl2lean-ut"
     parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=parent, prefix=".rtl2lean-ut-") as tmp:
         dest = Path(tmp) / SOURCE.name
         for name in ("agents", "assets", "references", "scripts"):
             shutil.copytree(SOURCE / name, dest / name,
-                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "install.py"))
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "install.py", "tests"))
         shutil.copyfile(SOURCE / "SKILL.md", dest / "SKILL.md")
-        for name in ("ut.py", "checkpoints.py", "final_report.py"):
+        for name in ("ut.py", "checkpoints.py", "final_report.py", "proof_repair.py"):
             shutil.copy(native / "scripts" / name, dest / "scripts" / name)
         for name in ("code-coverage", "evidence", "final-report", "first-verification",
                      "functional-plan", "layout", "read-only-rtl", "rtl-patterns", "simulator-replay"):
@@ -73,5 +71,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(assemble(args.native_root.expanduser().resolve(), args.parent.expanduser().resolve()))
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, TypeError, KeyError) as exc:
         parser.exit(2, f"Cannot assemble rtl2lean-ut: {exc}\n")

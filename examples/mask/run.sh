@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 src=$(cd -- "$(dirname -- "$0")" && pwd -P)
-wf="$src/../../workflow/rtl2lean-locked"
+wf="$src/../../skills/rtl2lean-ut/scripts/rtl2lean-locked"
 work=$(mktemp -d "${TMPDIR:-/tmp}/rtl2lean-mask.XXXXXXXX")
 printf 'Example results: %s\n' "$work"
 cp -- "$src"/{Example.sv,filelist.f,plan.md,spec.md,module.json,evidence.json,proof.lean} "$work/"

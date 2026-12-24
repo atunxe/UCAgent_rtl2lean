@@ -57,18 +57,26 @@ if __name__ == "__main__":
     home = Path.home()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    p.add_argument("--wf", type=Path, default=home / ".local/bin/rtl2lean-workflow")
+    p.add_argument("--wf", type=Path, default=Path(__file__).resolve().with_name("rtl2lean-locked"))
     p.add_argument("--projects", type=Path, default=home / "projects/rtl2lean-verify")
     p.add_argument("--specs", type=Path, required=True, help="RTL2Spec batch containing l2tlb/ and l2tlbwrapper/")
+    p.add_argument("--top", choices=["L2TLB", "L2TLBWrapper"], help="run one of the two audits")
     args = p.parse_args()
     args.projects = args.projects.resolve(strict=True)
     args.specs = args.specs.resolve(strict=True)
     args.wf = args.wf.absolute()
     for top, count, proofs in (("L2TLB", 16, 48), ("L2TLBWrapper", 18, 12)):
-        dest = args.out / top
+        if args.top and args.top != top:
+            continue
+        dest = args.out.resolve() / top
         dest.mkdir(parents=True)
         cfg, lock = dest / "config.json", dest / "spec.lock.json"
-        cfg.write_text(json.dumps(make_config(args.projects, args.specs, top), indent=2, ensure_ascii=False))
+        config = make_config(args.projects, args.specs, top)
+        for batch in config["batches"]:
+            migrated = dest / "models" / batch["name"]
+            subprocess.run([args.wf, "migrate-model", "--lock", batch["lock"], "--out", migrated], check=True)
+            batch["lock"] = str(migrated / "model.lock.json")
+        cfg.write_text(json.dumps(config, indent=2, ensure_ascii=False))
         subprocess.run([args.wf, "lock-spec", "--config", cfg, "--lock", lock], check=True)
         rc = subprocess.run([args.wf, "verify-spec", "--lock", lock, "--out", dest / "audit"]).returncode
         result = json.loads((dest / "audit/module_result.json").read_text())

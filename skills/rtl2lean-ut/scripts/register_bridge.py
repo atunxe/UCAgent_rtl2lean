@@ -39,12 +39,22 @@ def unpack(model, manifest, ir):
     if (not width or manifest["timebase"] != "rising_edge"
             or not re.search(rf"(?m)^  regs : BitVec {width}$", code)):
         raise ValueError("expected a rising-edge model with packed registers")
-    nxt = re.search(r"let next : State := \{ regs := if clockEdge then BitVec.ofNat _ \(RTL2Lean.pack \[(.*?)\]\)", code, re.S)
+    # 3617499 may implement selected next-state bits as dedicated projections.
+    # Parse only the clock-edge base, never the separate asynchronous settle path.
+    projected = "then (RTL2Lean.stateBits " in code
+    if projected:
+        prefix = rf"private def baseRegs \(wires : Array Bool\) : BitVec {width} := BitVec.ofNat {width} "
+        if ("private theorem nextValue_get " not in code or
+                f"then (RTL2Lean.stateBits {width} (nextValue state input wires (baseRegs wires))).val" not in code):
+            raise ValueError("unsupported stateBits projection scheme")
+    else:
+        prefix = r"let next : State := \{ regs := if clockEdge then BitVec.ofNat _ "
+    nxt = re.search(prefix + r"\(RTL2Lean.pack \[(.*?)\]\)", code, re.S)
     chunks = []
     if nxt:
         packed = comma_list(nxt[1], PACKED, "next-state bits")
     else:
-        order = re.search(r"let next : State := \{ regs := if clockEdge then BitVec.ofNat _ \(RTL2Lean.packChunks \[(.*?)\]\)", code, re.S)
+        order = re.search(prefix + r"\(RTL2Lean.packChunks \[(.*?)\]\)", code, re.S)
         if order:
             definitions = dict(re.findall(r"private def (packChunk_\d+) \(wires : Array Bool\) : List Bool :=\s*\[(.*?)\]$", code, re.M | re.S))
             for item in comma_list(order[1], re.compile(r"packChunk_\d+ wires"), "chunk order"):
@@ -158,7 +168,7 @@ def select(ir, queries, packed, seed):
     return list(rows.values())
 
 
-def lean_text(module, bits, rows, chunks=()):
+def lean_text(module, bits, rows, chunks=(), state_bits=False):
     width = len(bits)
     header = f"""import Verification
 
@@ -191,6 +201,8 @@ private theorem packBit (bs : List Bool) (i : Nat) : (pack bs).testBit i = bs.ge
       rfl
 
 """
+    if state_bits:
+        return header + projected_text(width, bits, chunks, rows)
     if chunks:
         return header + chunked_text(width, chunks, rows)
     header += f"""
@@ -223,7 +235,55 @@ theorem next_{i} (s : State) (u : Inputs) :
     return header + "".join(body) + "\nend RTL2LeanRegisterBridge\n"
 
 
-def chunked_text(width, chunks, rows):
+def projected_text(width, bits, chunks, rows):
+    """Use the native nextBit theorem where available and prove base packing otherwise."""
+    result = """
+abbrev baseRegsFn := bridgeModelFn% "baseRegs"
+"""
+    unique = {row["state_bit"]:row for row in rows}
+    for i, row in sorted(unique.items()):
+        if row["projection"] == "native":
+            result += f"""
+def current_{i} (s : State) : Bool := s.regs.getLsbD {i}
+theorem next_{i} (s : State) (u : Inputs) :
+    current_{i} (step s u).1 = Model.nextBit_{i} s u :=
+  Model.nextBit_{i}_eq s u
+"""
+        else:
+            result += f"""
+private theorem base_{i} (s : State) (u : Inputs) :
+    (step s u).1.regs.getLsbD {i} = (baseRegsFn (wires s u)).getLsbD {i} :=
+  (bridgeModelFn% "nextValue_get") s u {i} (by decide)
+"""
+    normal = [r for r in rows if r["projection"] == "base"]
+    if not normal:
+        return result + "\nend RTL2LeanRegisterBridge\n"
+    if chunks:
+        return result + chunked_text(width, chunks, normal, state_bits=True)
+    result += f"""
+def nextBits (w : Array Bool) : List Bool := [{", ".join(e.replace("wires[", "w[") for e in bits)}]
+private theorem basePacked (w : Array Bool) :
+    baseRegsFn w = BitVec.ofNat {width} (pack (nextBits w)) := by
+  with_unfolding_all rfl
+"""
+    for i, expr in sorted({r["state_bit"]:r["next_expr"] for r in normal}.items()):
+        rhs = expr.replace("wires[", "(wires s u)[")
+        wexpr = expr.replace("wires[", "w[")
+        result += f"""
+def current_{i} (s : State) : Bool := s.regs.getLsbD {i}
+private theorem packed_{i} (w : Array Bool) :
+    (baseRegsFn w).getLsbD {i} = {wexpr} := by
+  rw [basePacked, BitVec.getLsbD_ofNat, packBit, decide_eq_true (by decide : {i} < {width}), Bool.true_and]
+  rfl
+
+theorem next_{i} (s : State) (u : Inputs) :
+    current_{i} (step s u).1 = {rhs} :=
+  (base_{i} s u).trans (packed_{i} (wires s u))
+"""
+    return result + "\nend RTL2LeanRegisterBridge\n"
+
+
+def chunked_text(width, chunks, rows, state_bits=False):
     """Prove a projection by stepping over whole chunks, then reducing just one chunk."""
     text = """
 private theorem low (bs : List Bool) (cs : List (List Bool)) (i : Nat) (h : i < bs.length) :
@@ -234,7 +294,7 @@ private theorem low (bs : List Bool) (cs : List (List Bool)) (i : Nat) (h : i < 
 private theorem high (bs : List Bool) (cs : List (List Bool)) (i : Nat) (h : bs.length ≤ i) :
     (packChunks (bs :: cs)).testBit i = (packChunks cs).testBit (i - bs.length) := by
   change ((packChunks cs <<< bs.length) ||| pack bs).testBit i = _
-  simp [Nat.testBit_shiftLeft, h, packBit, List.getD, List.getElem?_eq_none h]
+  simp [Nat.testBit_shiftLeft, h, packBit, List.getD]
 """
     for k, (name, terms) in enumerate(chunks):
         text += f'''
@@ -242,7 +302,15 @@ abbrev block{k} := bridgeModelFn% "{name}"
 private theorem size{k} (w : Array Bool) : (block{k} w).length = {len(terms)} := by rfl
 '''
     exprs = ", ".join(f"block{k} (wires s u)" for k in range(len(chunks)))
-    text += f"""
+    if state_bits:
+        exprs = exprs.replace("(wires s u)", "w")
+        text += f"""
+private theorem basePacked (w : Array Bool) :
+    baseRegsFn w = BitVec.ofNat {width} (packChunks [{exprs}]) := by
+  with_unfolding_all rfl
+"""
+    else:
+        text += f"""
 private theorem nextPacked (s : State) (u : Inputs) :
     (step s u).1.regs = BitVec.ofNat {width} (packChunks [{exprs}]) := by
   with_unfolding_all rfl
@@ -263,6 +331,7 @@ private theorem nextPacked (s : State) (u : Inputs) :
                          f"  change (packChunks [{', '.join(params[k+1:])}]).testBit {bit} = _")
         proofs = " ".join(f"(size{j} w)" for j in range(k+1))
         wire_expr = expr.replace("wires[", "w[")
+        rule = f"base_{i}, basePacked" if state_bits else "nextPacked"
         text += f"""
 private theorem skip_{i} ({" ".join(params)} : List Bool) {" ".join(sizes)} :
     (packChunks [{", ".join(params)}]).testBit {i} = c{k}.getD {bit} false := by
@@ -279,7 +348,7 @@ def current_{i} (s : State) : Bool := s.regs.getLsbD {i}
 theorem next_{i} (s : State) (u : Inputs) :
     current_{i} (step s u).1 = {rhs} := by
   unfold current_{i}
-  rw [nextPacked, BitVec.getLsbD_ofNat, decide_eq_true (by decide : {i} < {width}), Bool.true_and]
+  rw [{rule}, BitVec.getLsbD_ofNat, decide_eq_true (by decide : {i} < {width}), Bool.true_and]
   exact packed_{i} (wires s u)
 """
     return text + "\nend RTL2LeanRegisterBridge\n"
@@ -295,9 +364,19 @@ def build(args):
     ir = load(model / "model.ir.json")
     packed, seed, chunks = unpack(model, manifest, ir)
     rows = select(ir, args.signal, packed, seed)
+    code = (model / (manifest["model_module"] + ".lean")).read_text()
+    state_bits = "then (RTL2Lean.stateBits " in code
+    if state_bits:
+        native_bits = set(map(int, re.findall(r"(?m)^theorem nextBit_(\d+)_eq ", code)))
+        for row in rows:
+            i = row["state_bit"]
+            row["projection"] = "native" if i in native_bits else "base"
+            if i in native_bits:
+                row["base_expr"] = row["next_expr"]
+                row["next_expr"] = f"Model.nextBit_{i} s u"
     output.mkdir(parents=True, exist_ok=False)
     bridge = output / "RTL2LeanRegisterBridge.lean"
-    bridge.write_text(lean_text(manifest["model_module"], packed, rows, chunks), encoding="utf-8")
+    bridge.write_text(lean_text(manifest["model_module"], packed, rows, chunks, state_bits), encoding="utf-8")
     lake = os.environ.get("LAKE", "lake")
     # Compile from source without trusting previous .olean files or changing the source model.
     names = ["lakefile.toml", "lean-toolchain", "Runtime.lean", "Verification.lean",

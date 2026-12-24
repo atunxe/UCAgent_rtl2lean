@@ -1,4 +1,4 @@
-# rtl2lean-workflow 1.5.0 使用说明
+# rtl2lean-workflow 1.5.2 使用说明
 
 ## 选择工具链
 
@@ -10,11 +10,12 @@ wf="$SKILL/scripts/rtl2lean-locked"
 # 通过网页上传或解压后，如果脚本缺少执行权限，可在自己的副本中执行下一行
 test -x "$wf" || chmod +x "$wf"
 "$wf" --version
+"$wf" --check
 ```
 
-工作流版本为 `1.5.0`，配套原生版本为 `0.1.0+4b138ea`。启动器默认查找 `~/rtl2lean-20261217-4b138ea`。如另有安装位置，先将 `RTL2LEAN_NATIVE_ROOT` 设为对应的绝对路径。该目录应包含可执行的 `start.sh`、`.venv/bin/python`、`opencode-bin/rtl2lean` 和原始发布元数据 `packages/rtl2lean-release.json`。模型锁会校验原生版本和工具文件。
+工作流版本为 `1.5.2`，配套原生版本为 `0.1.0+g36174997237a`。启动器默认查找 `~/rtl2lean-20261224-3617499`。如另有安装位置，先将 `RTL2LEAN_NATIVE_ROOT` 设为对应的绝对路径。该目录应包含可执行的 `start.sh`、`.venv/bin/python`、`opencode-bin/rtl2lean` 和原始发布元数据 `packages/rtl2lean-release.json`。原生包和命令行需来自同一个 Python 3.12 虚拟环境。仅支持 Linux x86_64 构建。启动时核对发行元数据、扩展和留存的 wheel。模型锁同时核对工具文件、模型声明和实际运行的 Lean 4.36.0。
 
-可先运行 `bash "$SKILL/assets/mask/run.sh"` 检查工具链。示例把配置和输入复制到临时目录，验证同一条 Lean 证明在整模及切片下的审计结论。整模应为 `ready_for_review`，切片应为 `incomplete`。两次输出均含 HTML 报告。
+可先运行 `"$wf" demo` 检查工具链。示例把配置和输入复制到临时目录，验证同一条 Lean 证明在整模及切片下的审计结论。整模应为 `ready_for_review`，切片应为 `incomplete`。两次输出均含 HTML 报告。
 
 在已加载 `rtl2lean-ut` 的会话中，可以这样提出请求。
 
@@ -23,6 +24,35 @@ test -x "$wf" || chmod +x "$wf"
 ```
 
 已有项目可明确指定模型、计划和证据清单。新项目需能找到真实 RTL、依赖文件、top、时钟复位及规格。若只提供 RTL2Spec 目录，先检查目录内的 inputs、filelist 和设计文档，缺失依赖时再定位源码仓。不要猜测缺失的环境协议。
+
+## 迁移已有工程
+
+从 1.5.0 的 `4b138ea` 或 1.5.1 的 `de21997` 切换时，请先阅读[更新说明](CHANGELOG.md)。保留原工程、旧锁和配套工具。旧锁使用绝对路径，原始 RTL、include、计划、旧模型、证据与已登记的仿真数据须能按原路径读取。每次选择不存在的输出目录，放在所有旧模型之外。
+
+在同一个终端进入旧项目。优先按规格锁迁移整个模块。以下命令假设规格锁名为 `spec.lock.json`。
+
+```bash
+run=$(mktemp -d)
+"$wf" migrate-spec --lock spec.lock.json --out "$run/module" --verify
+```
+
+先读 `$run/module/migration.json`，再查看 `$run/module/audit/module_result.json` 和 `$run/module/audit/report/report_final.html`。命令会重建各批模型，保留原始 CK、批次范围、映射、阻断项与仿真配置。省略 `--verify` 只生成新锁，之后可用下面的命令另行复验。
+
+```bash
+"$wf" verify-spec --lock "$run/module/spec.lock.json" --out "$run/recheck"
+```
+
+只有单批模型锁时，按实际文件名选择原证据清单。省略 `--inventory` 只重建模型。单批锁不冻结清单和证明源文件，须另行确认它们对应待复验的版本。
+
+```bash
+run=$(mktemp -d)
+"$wf" migrate-model --lock config_model.lock.json \
+  --inventory config_evidence.json --out "$run/batch"
+```
+
+目标目录含 `model/`、`model.lock.json`、`conversion.json` 和 `migration.json`。复验时再读 `results/workflow_result.json` 与 `results/result_map.md`。新版自动读取模型的 `LeanGoals.lean`。旧清单中无目标归属且与模型声明摘要相同的同名文件只核对一次声明来源，实际证明文件仍需逐项登记。
+
+若迁移报错，先检查原文件摘要、转换日志与 IR 差异。新版允许附加 `word_ir`，旧 IR 字段必须一致。失败目录可保留排查，重试时换新目录。新锁仍会引用原输入，不能删除旧工程。回退时使用原版本启动器、原生环境和原锁。仅需浏览旧审计时直接运行 `python3 "$SKILL/scripts/report_html.py" 审计目录`，无需重建或启动原生工具。
 
 ## 模块请求的必经检查
 
@@ -68,7 +98,7 @@ lock-spec 冻结规格、RTL、映射、模型锁、计划、Lean 文件及可�
 
 ## HTML 报告
 
-每次 verify-spec 保存 module_result.json 后，会在同一输出目录内生成 `report/report_final.html`。包括反例、未完成和有汇总文件的审计错误。优先给出本次报告的绝对路径。若验证在写出汇总前停止，请说明错误，不要引用旧报告。单批 verify-locked 仍使用 result_map.md 和 diagnosis_zh.md。1.4.0 的 schema 1 锁可以直接使用，其他字段仍须一致。
+每次 verify-spec 保存 module_result.json 后，会在同一输出目录内生成 `report/report_final.html`。包括反例、未完成和有汇总文件的审计错误。优先给出本次报告的绝对路径。若验证在写出汇总前停止，请说明错误，不要引用旧报告。单批 verify-locked 仍使用 result_map.md 和 diagnosis_zh.md。历史审计可独立导出，跨原生构建复验请先迁移旧锁。
 
 用以下命令重新导出保存的模块审计，无须重跑 Lean。导出状态只表示报告数据是否可读取，验证结论以 module_result.json 为准。
 
@@ -79,7 +109,7 @@ lock-spec 冻结规格、RTL、映射、模型锁、计划、Lean 文件及可�
 
 报告按批次累加证明目标，分母为 assert、live、custom，分子为其中的 proven。反例、有界和未决保留在分母，覆盖见证与假设独立计数。没有证明目标时显示横线。核对原始 CK 缺口、未处置反例、时钟和仿真结果。禁止用局部 Proven 率推断整模通过。
 
-反例表来自已记录的 Lean 见证，最多显示截至失败拍的 16 拍、24 个信号。未导出的内部信号需单独回放 RTL 核对。页面可内嵌已核对摘要的短 Lean 文件，外部原件链接需保留原目录结构。
+反例表来自已记录的 Lean 见证，最多显示截至失败拍的 16 拍、24 个信号。未导出的内部信号需单独回放 RTL 核对。页面可内嵌已核对摘要的短 Lean 文件，外部原件链接需保留原目录结构。在 WSL 中将 HTML 输出到 Windows 盘时，指向 Linux 文件的链接会使用 `file://wsl.localhost/` 和对应发行版名称，浏览器需要允许访问本机文件。
 
 ## MMU 事务对照
 
@@ -89,7 +119,7 @@ check-trace 支持本项目 L2TLB monitor 的 ports.json 和逐拍 [t, inputs, o
 "$wf" check-trace --ports system/ports.json --require-pair --trace system/run03/normal0.jsonl.gz --trace system/run03/io_sfence_valid8.jsonl.gz --out "$run/trace"
 ```
 
-在 module.json 可选添加 `"simulations": [{"profile":"l2tlb","ports":"system/ports.json","traces":["system/run03/normal0.jsonl.gz","system/run03/io_sfence_valid8.jsonl.gz"]}]`。Wrapper 可选 `{"profile":"wrapper_a","traces":["output/extended/v5/withdraw.log"]}`，只检查连续打印窗口的 A.valid 与地址，不推断完整事务身份。仿真退出 1 表示观测到冲突，3 表示未完成或缺少对照，均阻止进入复核。此回归需要额外的项目数据。将 `projects` 设置为含 l2tlb 和 l2tlbwrapper 验证工程的目录，将 `spec_batch` 设置为包含 l2tlb 和 l2tlbwrapper 的 RTL2Spec 批次目录。两项目回归脚本 `python3 "$SKILL/scripts/regress-l2.py" "$run/regression" --wf "$wf" --projects "$projects" --specs "$spec_batch"` 会创建新结果，只有两个预期反例与相应仿真失败仍被识别才通过。
+在 module.json 可选添加 `"simulations": [{"profile":"l2tlb","ports":"system/ports.json","traces":["system/run03/normal0.jsonl.gz","system/run03/io_sfence_valid8.jsonl.gz"]}]`。Wrapper 可选 `{"profile":"wrapper_a","traces":["output/extended/v5/withdraw.log"]}`，只检查连续打印窗口的 A.valid 与地址，不推断完整事务身份。仿真退出 1 表示观测到冲突，3 表示未完成或缺少对照，均阻止进入复核。此回归需要额外的项目数据。将 `projects` 设置为含 l2tlb 和 l2tlbwrapper 验证工程的目录，将 `spec_batch` 设置为包含 l2tlb 和 l2tlbwrapper 的 RTL2Spec 批次目录。两项目回归脚本 `python3 "$SKILL/scripts/regress-l2.py" "$run/regression" --wf "$wf" --projects "$projects" --specs "$spec_batch"` 会先逐批迁移旧模型，再核对两个预期反例与相应仿真失败。只检查某个模块时可追加 `--top L2TLB` 或 `--top L2TLBWrapper`。
 
 ## 单批锁定与复验
 
@@ -98,14 +128,14 @@ check-trace 支持本项目 L2TLB monitor 的 ports.json 和逐拍 [t, inputs, o
 ```bash
 wf="$SKILL/scripts/rtl2lean-locked"
 "$wf" --version
-# 仅在新模型上创建一次。已有锁时直接复验。
+# 仅在新模型上创建一次。同构建、同工具链的已有锁可以直接复验。
 "$wf" lock-model --model build/formal/model --plan plan_functions.md --lock config_model.lock.json
 run=$(mktemp -d "$PWD/run.XXXXXXXX")
 "$wf" verify-locked --model build/formal/model --plan plan_functions.md \
   --lock config_model.lock.json --inventory config_evidence.json --out "$run/results"
 ```
 
-按实际项目调整路径。PTWFilter 修复目录的完整清单是 `config_evidence_all.json`。1.2.0 和 1.3.0 的模型锁只允许版本标记升级，所有模型、源代码、计划、工具和参数仍须相符。新增或改动 LeanGoals.lean 也要审查并重新锁定。小模型省略 gate_modules 时无需改 manifest。保留旧锁和旧结果，发现漂移先解释差异。
+按实际项目调整路径。直接复验要求模型、源代码、计划、工具和参数相符。新增或改动 LeanGoals.lean 也要审查并重新锁定。小模型省略 gate_modules 时无需改 manifest。保留旧锁和旧结果，发现漂移先解释差异。
 
 ## 每次排查的顺序
 
@@ -125,4 +155,4 @@ run=$(mktemp -d "$PWD/run.XXXXXXXX")
   --signal inflight_counter --out "$run/bridge"
 ```
 
-工具核对门连接、初始线序和寄存器打包顺序，按实际 pack 或 packChunks 生成 Lean 引理，从源文件重新构建后检查。register_map.json 的 lean_checked 表示映射引理检查成功，模块性质仍需独立证明。原生 rtl2lean 版本保持为 0.1.0+4b138ea。
+工具核对门连接、初始线序和寄存器打包顺序，按实际 pack 或 packChunks 生成 Lean 引理，从源文件重新构建后检查。register_map.json 的 lean_checked 表示映射引理检查成功，模块性质仍需独立证明。对于 `stateBits` 模型，优先检查 `nextBit_*_eq`，其余位核对 `baseRegs`。输出的 `projection` 字段分别为 `native` 或 `base`。
