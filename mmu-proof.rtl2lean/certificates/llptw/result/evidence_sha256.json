@@ -1,6 +1,0 @@
-{
-  "inventory": "50e3062b15cc9512f003a7137b616a5673c9df8d78bc20dcfaca270b0bb31870",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/llptw/result/evidence/proof_goal_af.lean": "0c44eb7af414e163c9e02abfe6483c57d8c90404374c8c75ed241917cd5011a3"
-  }
-}

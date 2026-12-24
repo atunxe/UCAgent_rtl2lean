@@ -1,7 +1,0 @@
-{
-  "inventory": "18e7cb3f6bfae93e69200479713193387aa8b4d2c559c6bc9b73e1ebeae3909e",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/model/LeanGoals.lean": "2db37de4d06924fce07e15c8f03f0cc82f35d97bd43a42538efdf149a632297d",
-    "@PROJECTS@/rtl2lean-verify/pmp_checker/packed/proof_lean_goal_history.lean": "300751b4f046ed828ce4795cfbe8b3372338df604b7aa21ca069d7bef1b1a5cd"
-  }
-}

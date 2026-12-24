@@ -1,7 +1,0 @@
-{
-  "inventory": "8769020987852e20f7fe383c120a62df7fb5e89915c9cbc6c5f9c3f5466892e1",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/wrapper/cone/model/LeanGoals.lean": "29bf44f343c2730a8de29feca35c9cbee23cc1d98a4f9fe12e5af7964c4cea92",
-    "@PROJECTS@/rtl2lean-verify/wrapper/cone/proof_range.lean": "66844e787eeed9fd04e94828a6aa520c9953d4695339d8fd7b943f4815c7e273"
-  }
-}

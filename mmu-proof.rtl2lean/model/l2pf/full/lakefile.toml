@@ -1,6 +1,0 @@
-name = "rtlmodel"
-defaultTargets = ["Model"]
-
-[[lean_lib]]
-name = "Model"
-globs = ["L2TlbPrefetch", "Runtime", "Verification"]

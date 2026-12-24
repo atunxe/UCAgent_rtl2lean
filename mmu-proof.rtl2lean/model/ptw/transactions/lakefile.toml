@@ -1,6 +1,0 @@
-name = "rtlmodel"
-defaultTargets = ["Model"]
-
-[[lean_lib]]
-name = "Model"
-globs = ["PackedWalk", "Runtime", "Verification", "RTL2LeanGates_0", "RTL2LeanGates_1", "RTL2LeanGates_2", "RTL2LeanGates_3", "RTL2LeanGates_4", "RTL2LeanGates_5", "RTL2LeanGates_6"]

@@ -1,4 +1,0 @@
-[
- {"file":"proof_unique.lean","property":"goal_unique","purpose":"相邻输入指向同一下一行"},
- {"file":"proof_fill.lean","property":"goal_fill","purpose":"四个不同下一行"}
-]

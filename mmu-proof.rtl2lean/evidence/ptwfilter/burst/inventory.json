@@ -1,4 +1,0 @@
-[
- {"file":"proof_p0_goal_ninth_counterexample.lean","property":"p0_goal_ninth","purpose":"Check ninth accepted VPN 8 at cycle 14"},
- {"file":"proof_p1_goal_nine_witness.lean","property":"p1_goal_nine","purpose":"Reach the nine accept guard at cycle 14"}
-]

@@ -1,7 +1,0 @@
-{
-  "inventory": "85d80c65443d45fa408c92aefc9fac8f4511b0239b7369ac2eeae3ca4f10f213",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/witness_kill.lean": "47d030d04f3cee4dd4a0880a6daa218add075ce797892a0516ab6b297decc230",
-    "@PROJECTS@/rtl2lean-verify/dtlb_store/checks/witness_clear.lean": "f593d7c9160d403d97872085ae5feb8e3d63464fbc8aa3d0d4a6b98ddccdfdec"
-  }
-}

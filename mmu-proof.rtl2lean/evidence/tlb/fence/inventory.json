@@ -1,4 +1,0 @@
-[
-  {"property":"p0_goal_global","file":"proof_goal_global.lean","purpose":"Test retention of a global VS translation across hfencev."},
-  {"property":"p1_goal_control","file":"proof_goal_control.lean","purpose":"Repeat without invalidation."}
-]

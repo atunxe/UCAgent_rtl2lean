@@ -1,6 +1,0 @@
-[
-  {"file":"build/full/LeanGoals.lean","property":null,"purpose":"Staged custom propositions and shared transaction definitions"},
-  {"file":"evidence/proof_modes.lean","property":"lean_goal_modes","purpose":"Four modes plus diagnostic reset continuation"},
-  {"file":"evidence/proof_selectors.lean","property":"lean_goal_selectors","purpose":"64 selector directed sweep"},
-  {"file":"evidence/proof_fences.lean","property":"lean_goal_fences","purpose":"Six directed fence sequences"}
-]

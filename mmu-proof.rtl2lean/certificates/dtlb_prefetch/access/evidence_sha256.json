@@ -1,7 +1,0 @@
-{
-  "inventory": "c5c6a4c5abc4e5451351626e30e7167dbb3d0bcf8e34c81efc5b82f97b9b1cd5",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/access/proof_pbmt.lean": "fa4b0025e8c578a284b1225307b83ae846989c9ad8701cf6a6f41b67ec578b59",
-    "@PROJECTS@/rtl2lean-verify/dtlb_prefetch/access/proof_fault.lean": "10f00be032c3f3a72b4bc0d09e278ef879dbf59943241768ab2d3f3fc5a57389"
-  }
-}

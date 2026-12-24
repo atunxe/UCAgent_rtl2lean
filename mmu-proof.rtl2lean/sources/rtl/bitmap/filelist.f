@@ -1,3 +1,0 @@
-Arbiter8_bitmapCacheReqBundle.sv
-Bitmap.sv
-RRArbiterInit.sv

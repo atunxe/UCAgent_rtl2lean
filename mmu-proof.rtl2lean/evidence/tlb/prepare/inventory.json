@@ -1,8 +1,0 @@
-[
-  {"file":"../../build/prepare/LeanGoals.lean","property":null,"purpose":"Model-specific custom proposition definitions"},
-  {
-    "file": "proof_goal_range.lean",
-    "property": "lean_goal_range",
-    "purpose": "[FG-CORE/FC-LOOKUP/CK-PREFAULT] Classify full virtual address by signed canonicality or unsigned guest/physical range."
-  }
-]

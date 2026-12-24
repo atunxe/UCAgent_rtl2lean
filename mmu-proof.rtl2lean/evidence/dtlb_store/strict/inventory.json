@@ -1,4 +1,0 @@
-[
- {"file":"checks/witness_kill.lean","property":"goal_kill","purpose":"Request-cycle kill pulse then release on response"},
- {"file":"checks/witness_clear.lean","property":"goal_clear","purpose":"Warm reset with two in-flight event samples"}
-]

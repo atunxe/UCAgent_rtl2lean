@@ -1,8 +1,0 @@
-{
-  "inventory": "1650ba41ecd9734eca7514096fb15b67e0b4f73bafe0b8e25002f73585a4ee72",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/Bridge.lean": "faf21a81193d2f335cbcef5054ff358242807dcd48141a38d5b0e8a018c34a87",
-    "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/p0_goal_slots.lean": "f4fe40c6487c695deae8a3fa7ef5000dc8f966ec5ac477456369b01303bc9607",
-    "@PROJECTS@/rtl2lean-verify/dtlb_load/load/checks/p1_goal_reset.lean": "46b04c89207928b0b3e5a947360ae1e441bc412bb0c063dfe4a4c5523e101120"
-  }
-}

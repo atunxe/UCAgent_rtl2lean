@@ -1,6 +1,0 @@
-[
- {"file":"build/full/LeanGoals.lean","property":null,"purpose":"自定义契约定义，原生 proof_sources 首项"},
- {"file":"evidence/proof_address.lean","property":"lean_goal_address","purpose":"PMP 与内存地址一致"},
- {"file":"evidence/proof_identity.lean","property":"lean_goal_identity","purpose":"响应与 refill 身份一致"},
- {"file":"evidence/proof_handoff.lean","property":"lean_goal_handoff","purpose":"交接与 refill 身份一致"}
-]

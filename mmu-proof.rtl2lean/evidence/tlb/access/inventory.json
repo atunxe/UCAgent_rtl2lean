@@ -1,8 +1,0 @@
-[
-  {"file":"../../build/access/LeanGoals.lean","property":null,"purpose":"Model-specific custom proposition definitions"},
-  {
-    "file": "proof_goal_fetch.lean",
-    "property": "lean_goal_fetch",
-    "purpose": "[FG-CORE/FC-FAULT/CK-FAULT] Arbitrary instruction fetch: stage eligibility, AF priority, U/S, execute and accessed permissions, fake and nonleaf PTEs."
-  }
-]

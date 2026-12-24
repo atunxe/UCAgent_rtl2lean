@@ -1,9 +1,0 @@
-{
-  "inventory": "e4e2891ea47bc7b98bd6aa1d40dd6dc8b5a4bee093563f4b16829806c3e2bcd4",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/build/pipe/LeanGoals.lean": "fa6bf6e24803324efd7f0107b9b447fa18fae860a081b6a1771a99dcf2f513ce",
-    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/Support.lean": "fa18c244d52d34c84a31ee25a1b9e8dbd02bdd71c0eb3b9bd63e44ad5a520e95",
-    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/proof_perf.lean": "84668b0034cd85d04cefa1ea49f4aed226ff3f38b760d9cb0659884beed46051",
-    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/pipeline/proof_safe.lean": "9a5417609769ab42d577dae14a3e63acb74f6aa8c6ff66931cf6e8da24859486"
-  }
-}

@@ -1,8 +1,0 @@
-[
- {"file":"evidence/proof_format.lean","property":"goal_format","purpose":"Alignment and ID projection"},
- {"file":"evidence/support_frames.lean","property":null,"purpose":"Reset, idle, PTW stall, WFI, resume"},
- {"file":"evidence/proof_hold.lean","property":"goal_hold","purpose":"Strict stall failure"},
- {"file":"evidence/proof_resume.lean","property":"goal_resume","purpose":"Reissue after withdrawal"},
- {"file":"evidence/proof_idle.lean","property":"goal_idle","purpose":"Safe after empty WFI"},
- {"file":"evidence/proof_safe.lean","property":"goal_safe","purpose":"Two history implications by induction"}
-]

@@ -1,7 +1,0 @@
-{
-  "inventory": "2c50e71b2326942e13fd3a64ba53d4d959a0b86d1c25be5c2109f62b51c33d57",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_handshake.lean": "1c718f0e31ea956b0dd23bb321f63cf8efbf8be2753a358a46d952a6ed2b553c",
-    "@PROJECTS@/rtl2lean-verify/llptw/dispatch/evidence/proof_goal_cancel.lean": "ebab02c3cb418cb34ad81afbf1b4a147ac36da0316a52daa777f950bd9b36844"
-  }
-}

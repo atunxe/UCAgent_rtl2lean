@@ -1,4 +1,0 @@
-[
- {"file":"model/LeanGoals.lean","property":null,"purpose":"Range statement"},
- {"file":"proof_range.lean","property":"lean_goal_range","purpose":"All tree states"}
-]

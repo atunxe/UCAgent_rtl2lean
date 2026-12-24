@@ -1,7 +1,0 @@
-{
-  "inventory": "ace62ebd392a14177b87171bc5e9b16517f97b369d70896262a92d7c8fad9e96",
-  "proofs": {
-    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/proof_unique.lean": "4ccd2c2aab69ea48463bfa3d6aafa755bb356be8e34eaefdc70efce25b1a8147",
-    "@PROJECTS@/rtl2lean-retest-runs/20261221-194438-29neofac/l2tlbwrapper/attempt-507i_34n/prefetch/proof_fill.lean": "d709322b63a449ce1f46e3ca9b7ce864a5223a40561e6a5b46c56a17aa81796d"
-  }
-}
