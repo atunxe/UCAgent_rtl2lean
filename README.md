@@ -2,6 +2,12 @@
 
 用于 RTL 模块验证的 **rtl2lean-workflow 1.5.0**。模块审计自动生成离线 HTML，支持直接导出历史结果。原生 rtl2lean 固定为 `0.1.0+4b138ea`，需另行安装。
 
+## rtl2lean-ut 技能
+
+[技能目录](skills/rtl2lean-ut/) · [本机安装与示例](skills/README.md) · [锁定验证指南](skills/rtl2lean-ut/references/WORKFLOW_ZH.md)
+
+在 Linux 或 WSL 中，可直接运行 `bash skills/rtl2lean-ut/assets/mask/run.sh` 检查整模和切片的审计结果。需要完整技能时，使用安装脚本从本机已授权的 `4b138ea` 发行环境补齐原生脚本、模板和示例。已有同名技能将保留。
+
 ## MMU 源码复核后剩余的断言
 
 [按组件查看](examples/README.md) · [55 条 open](examples/open.csv) · [28 条反例](examples/counterexamples.csv) · [83 条合并表](examples/assertions.csv) · [复查方法](examples/source_check/README.md)

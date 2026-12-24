@@ -1,0 +1,4 @@
+interface:
+  display_name: "RTL2Lean 工作流 1.5.0"
+  short_description: "按原始规格复验 RTL 与 Lean 证据，定位反例并生成模块报告"
+  default_prompt: "使用 $rtl2lean-ut 从原始规格和 RTL 文件清单出发，锁定模型并复验 Lean 证据，报告未覆盖的检查点、反例和 HTML 路径。"
