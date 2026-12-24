@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+workflow=$(dirname -- "$(readlink -f -- "$0")")
+native_root="${RTL2LEAN_NATIVE_ROOT:-$HOME/rtl2lean-20261217-4b138ea}"
+native="$native_root/opencode-bin/rtl2lean"
+case "${1:-}" in
+    example|doctor|verify|report)
+        legacy="${RTL2LEAN_LEGACY_WORKFLOW:-$HOME/UCEnterprise-main/rtl2lean-ai/rtl2lean-workflow}"
+        if [[ ! -x "$legacy" ]]; then
+            printf 'Legacy command %s requires the separate RTL2LEAN_LEGACY_WORKFLOW executable.\n' "$1" >&2
+            exit 2
+        fi
+        exec "$legacy" "$@"
+        ;;
+esac
+for tool in "$native_root/start.sh" "$native_root/.venv/bin/python" "$native"; do
+    if [[ ! -x "$tool" ]]; then
+        printf 'Missing executable: %s\nSet RTL2LEAN_NATIVE_ROOT to the rtl2lean 4b138ea installation directory.\n' "$tool" >&2
+        exit 2
+    fi
+done
+if [[ ${1:-} == native ]]; then
+    shift
+    exec "$native" "$@"
+fi
+exec "$native_root/start.sh" "$native_root/.venv/bin/python" "$workflow/locked_verify.py" "$native" "$@"

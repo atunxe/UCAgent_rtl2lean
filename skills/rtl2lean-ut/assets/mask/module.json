@@ -1,0 +1,15 @@
+{
+  "top": "Example",
+  "clock": "clock",
+  "defines": [],
+  "spec": "spec.md",
+  "filelist": "filelist.f",
+  "batches": [
+    {
+      "name": "mini",
+      "scope": "full",
+      "lock": "model.lock.json",
+      "inventory": "evidence.json"
+    }
+  ]
+}

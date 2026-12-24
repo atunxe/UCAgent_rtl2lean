@@ -1,0 +1,7 @@
+[
+  {
+    "file": "proof.lean",
+    "property": "goal_mask",
+    "purpose": "[FG-TOP/FC-MASK/CK-MASK] Output requires enable."
+  }
+]
